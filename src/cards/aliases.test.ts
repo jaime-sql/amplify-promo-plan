@@ -37,6 +37,11 @@ describe('card fronts', () => {
     expect(verifiedFaceSrc('BAC', 'Clásica Visa')).toBe('/card-faces/bac-credomatic-visa-clasica.svg');
     expect(verifiedFaceSrc('Cuscatlán', 'Cash Back')).toBe('/card-faces/cuscatlan-cashback-mastercard.svg');
   });
+
+  it('uses the plain template for a generic credit card', () => {
+    expect(verifiedFaceSrc('Banco Agrícola', 'Otra tarjeta de crédito Agrícola')).toBeNull();
+    expect(verifiedFaceSrc('Promerica', 'Otra tarjeta de crédito Promerica')).toBeNull();
+  });
 });
 
 describe('eligibility', () => {
@@ -198,12 +203,31 @@ describe('product catalog', () => {
     registerCatalogAliases([]);
   });
 
-  it('uses the built-in three products when products.json is absent', () => {
+  it('uses the built-in verified products and generic credit cards when products.json is absent', () => {
     const catalog = buildCatalog([], null);
-    expect(catalog.flatMap((bank) => bank.products)).toEqual([
-      'Promerica Libre Gold Visa',
-      'BAC Visa Clásica',
-      'Cuscatlán Cash Back Mastercard',
+    expect(catalog.map((bank) => [bank.bank, bank.products])).toEqual([
+      ['Promerica', ['Promerica Libre Gold Visa', 'Otra tarjeta de crédito Promerica']],
+      ['BAC', ['BAC Visa Clásica', 'Otra tarjeta de crédito BAC']],
+      ['Cuscatlán', ['Cuscatlán Cash Back Mastercard', 'Otra tarjeta de crédito Cuscatlán']],
+      ['Banco Agrícola', ['Otra tarjeta de crédito Agrícola']],
+    ]);
+  });
+
+  it('lists each bank with its verified product first and its generic credit card after it', () => {
+    const catalog = buildCatalog([], [
+      { bank: 'Banco Agrícola', name: 'Otra tarjeta de crédito Agrícola', aliases: [], type: 'credit' },
+      { bank: 'Cuscatlán', name: 'Otra tarjeta de crédito Cuscatlán', aliases: [], type: 'credit' },
+      { bank: 'BAC', name: 'Otra tarjeta de crédito BAC', aliases: [], type: 'credit' },
+      { bank: 'Promerica', name: 'Otra tarjeta de crédito Promerica', aliases: [], type: 'credit' },
+      { bank: 'Cuscatlán', name: 'Cuscatlán Cash Back Mastercard', aliases: ['Cash Back'], type: 'credit' },
+      { bank: 'BAC', name: 'BAC Visa Clásica', aliases: ['Visa Clásica', 'Clásica Visa'], type: 'credit' },
+      { bank: 'Promerica', name: 'Promerica Libre Gold Visa', aliases: ['Visa Libre Gold'], type: 'credit' },
+    ]);
+    expect(catalog.map((bank) => bank.products)).toEqual([
+      ['Promerica Libre Gold Visa', 'Otra tarjeta de crédito Promerica'],
+      ['BAC Visa Clásica', 'Otra tarjeta de crédito BAC'],
+      ['Cuscatlán Cash Back Mastercard', 'Otra tarjeta de crédito Cuscatlán'],
+      ['Otra tarjeta de crédito Agrícola'],
     ]);
   });
 

@@ -23,6 +23,33 @@ export const VERIFIED_PRODUCTS = [
   { bankKey: 'cuscatlan', bank: 'Cuscatlán', product: 'Cuscatlán Cash Back Mastercard', type: 'credit' },
 ] as const;
 
+/** Example picker products used when data/products.json is absent. Not a real catalog. */
+export const GENERIC_CREDIT_PRODUCTS = [
+  { bankKey: 'cuscatlan', bank: 'Cuscatlán', name: 'Otra tarjeta de crédito Cuscatlán', aliases: [], type: 'credit' },
+  { bankKey: 'bac', bank: 'BAC', name: 'Otra tarjeta de crédito BAC', aliases: [], type: 'credit' },
+  { bankKey: 'promerica', bank: 'Promerica', name: 'Otra tarjeta de crédito Promerica', aliases: [], type: 'credit' },
+  { bankKey: 'agricola', bank: 'Banco Agrícola', name: 'Otra tarjeta de crédito Agrícola', aliases: [], type: 'credit' },
+] as const;
+
+export const EXAMPLE_PRODUCTS: ProductRecord[] = [
+  ...VERIFIED_PRODUCTS.map((item) => ({
+    bank: item.bank,
+    name: item.product,
+    aliases: PRODUCT_ALIASES.filter((alias) => alias.product === item.product).map((alias) => alias.alias),
+    type: item.type,
+  })),
+  ...GENERIC_CREDIT_PRODUCTS.map((item) => ({
+    bank: item.bank,
+    name: item.name,
+    aliases: [...item.aliases],
+    type: item.type,
+  })),
+];
+
+export function isGenericCreditProduct(product: string): boolean {
+  return GENERIC_CREDIT_PRODUCTS.some((item) => item.name === product);
+}
+
 let catalogAliases: ProductAlias[] = [];
 let catalogKinds: Array<{ bankKey: BankKey; product: string; type: CardKind }> = [];
 
@@ -63,7 +90,9 @@ export function productKind(bank: string, product: string): CardKind | null {
   const verified = VERIFIED_PRODUCTS.find(
     (item) => item.bankKey === key && (item.product === canonical || item.product === product),
   );
-  return verified?.type ?? null;
+  if (verified) return verified.type;
+  const generic = GENERIC_CREDIT_PRODUCTS.find((item) => item.bankKey === key && item.name === product);
+  return generic?.type ?? null;
 }
 
 export function bankCreditCardsNote(bank: string): string {

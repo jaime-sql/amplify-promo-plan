@@ -1,4 +1,4 @@
-import { canonicalProduct } from './aliases';
+import { canonicalProduct, isGenericCreditProduct } from './aliases';
 
 /** Exact product names that may show a verified card front from the v4 handoff. */
 export const VERIFIED_FACES: Record<string, string> = {
@@ -8,6 +8,7 @@ export const VERIFIED_FACES: Record<string, string> = {
 };
 
 export function verifiedFaceSrc(bank: string, product: string): string | null {
+  if (isGenericCreditProduct(product)) return null;
   return VERIFIED_FACES[canonicalProduct(bank, product)] ?? VERIFIED_FACES[product] ?? null;
 }
 

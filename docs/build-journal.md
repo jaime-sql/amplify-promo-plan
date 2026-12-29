@@ -168,3 +168,7 @@ Added `.github/workflows/ci.yml`. It runs on pull requests and on pushes to `mai
 - When a promo applies through `bank_credit_cards`, the UI shows `Aplica a tarjetas de crédito {banco}` and keeps the original eligibility text.
 - `Clásica Visa` is an exact BAC alias for BAC Visa Clásica.
 
+## 2026-12-29 — Generic credit cards in the picker
+
+No schema change. When `data/products.json` is absent, the picker adds `Otra tarjeta de crédito {banco}` for Cuscatlán, BAC, Promerica, and Agrícola. Those names are example products, type credit, with no aliases. Each bank lists its verified product first and the generic card after it. The generic card uses the plain front, matches same-bank `bank_credit_cards` and `all_cards` promos, and does not match a product-specific promo.
+
