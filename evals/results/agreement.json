@@ -1,0 +1,65 @@
+{
+  "dev": {
+    "percent": {
+      "n": 26,
+      "agree": 26,
+      "agree_correct": 26,
+      "ambiguous": 4
+    },
+    "cap": {
+      "n": 28,
+      "agree": 25,
+      "agree_correct": 25,
+      "disagree": 3,
+      "ambiguous": 2
+    },
+    "minimum": {
+      "n": 30,
+      "agree": 30,
+      "agree_correct": 30
+    },
+    "days": {
+      "n": 29,
+      "agree": 28,
+      "agree_correct": 28,
+      "ambiguous": 1,
+      "disagree": 1
+    },
+    "prior_step": {
+      "n": 30,
+      "agree": 30,
+      "agree_correct": 30
+    }
+  },
+  "test": {
+    "percent": {
+      "ambiguous": 2,
+      "n": 19,
+      "agree": 19,
+      "agree_correct": 19
+    },
+    "cap": {
+      "ambiguous": 2,
+      "n": 19,
+      "agree": 18,
+      "agree_correct": 18,
+      "disagree": 1
+    },
+    "minimum": {
+      "n": 21,
+      "agree": 21,
+      "agree_correct": 21
+    },
+    "days": {
+      "n": 21,
+      "agree": 20,
+      "agree_correct": 20,
+      "disagree": 1
+    },
+    "prior_step": {
+      "n": 21,
+      "agree": 21,
+      "agree_correct": 21
+    }
+  }
+}

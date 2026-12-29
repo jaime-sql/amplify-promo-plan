@@ -1,0 +1,83 @@
+[
+  {
+    "id": "agricola-1249-optica-la-joya-black-infinite",
+    "ambiguous_fields": {
+      "percent": "20% with Black and Infinite cards; 15% with other credit and debit cards."
+    }
+  },
+  {
+    "id": "agricola-1249-optica-la-joya-demas",
+    "ambiguous_fields": {
+      "percent": "20% with Black and Infinite cards; 15% with other credit and debit cards."
+    }
+  },
+  {
+    "id": "cuscatlan-cuponera-p03-krisppys",
+    "ambiguous_fields": {
+      "percent": "10% base discount plus an additional '+5' discount during the customer's birthday month; the additional amount's unit is not explicit.",
+      "cap": "The $50 maximum discount applies only to events; no maximum is stated for general consumption.",
+      "cap_period": "The applicability of the only stated cap is unclear for general consumption."
+    }
+  },
+  {
+    "id": "cuscatlan-cuponera-p25-dilipic-10",
+    "ambiguous_fields": {
+      "percent": "20% and 10% discounts apply to different brands and products."
+    }
+  },
+  {
+    "id": "cuscatlan-cuponera-p25-dilipic-20",
+    "ambiguous_fields": {
+      "percent": "20% and 10% discounts apply to different brands and products."
+    }
+  },
+  {
+    "id": "cuscatlan-cuponera-p29-bnatural-15",
+    "ambiguous_fields": {
+      "percent": "20% on Alisados Orgánicos; 15% on Servicios de Color Orgánicos."
+    }
+  },
+  {
+    "id": "cuscatlan-cuponera-p29-bnatural-20",
+    "ambiguous_fields": {
+      "percent": "20% on Alisados Orgánicos; 15% on Servicios de Color Orgánicos."
+    }
+  },
+  {
+    "id": "cuscatlan-cuponera-p32-body-impact-matricula",
+    "ambiguous_fields": {
+      "percent": "50% on Matrícula, 25% on Plan Max, and 10% on Plan Start."
+    }
+  },
+  {
+    "id": "cuscatlan-cuponera-p32-body-impact-max",
+    "ambiguous_fields": {
+      "percent": "50% on Matrícula, 25% on Plan Max, and 10% on Plan Start."
+    }
+  },
+  {
+    "id": "cuscatlan-cuponera-p32-body-impact-start",
+    "ambiguous_fields": {
+      "percent": "50% on Matrícula, 25% on Plan Max, and 10% on Plan Start."
+    }
+  },
+  {
+    "id": "cuscatlan-cuponera-p39-alla-arriba-restaurante",
+    "ambiguous_fields": {
+      "percent": "20% on hotel stays; 10% at the restaurant.",
+      "days": "Restaurant discount applies every day; hotel stays are Sunday to Thursday in the headline and Thursday to Sunday in the fine print."
+    }
+  },
+  {
+    "id": "cuscatlan-cuponera-p41-koncepto-muebles",
+    "ambiguous_fields": {
+      "percent": "20% in the store and 10% on furniture."
+    }
+  },
+  {
+    "id": "cuscatlan-cuponera-p41-koncepto-tienda",
+    "ambiguous_fields": {
+      "percent": "20% in the store and 10% on furniture."
+    }
+  }
+]
