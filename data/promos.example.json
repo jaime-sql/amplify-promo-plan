@@ -1,0 +1,120 @@
+{
+  "example": true,
+  "promos": [
+    {
+      "bank": "Promerica",
+      "product": "Promerica Libre Gold Visa",
+      "category": "Súper",
+      "merchant": "Súper de ejemplo",
+      "percent": 20,
+      "caps": [{ "amount": 10, "period": "transaction" }],
+      "eligibility": {
+        "all_cards": false,
+        "bank_credit_cards": false,
+        "products": ["Promerica Libre Gold Visa"],
+        "text": "Promerica Libre Gold Visa"
+      },
+      "minimum": null,
+      "days": ["martes"],
+      "valid_from": "2026-12-01",
+      "valid_to": "2027-01-31",
+      "prior_step": "reportar",
+      "exclusions": ["Compras en línea de ejemplo"],
+      "source_url": "https://example.invalid/promo-plan/promos/promerica-super",
+      "retrieved_at": "2026-12-29T00:00:00Z",
+      "example": true
+    },
+    {
+      "bank": "BAC",
+      "product": "BAC Visa Clásica",
+      "category": "Farmacia",
+      "merchant": "Farmacia de ejemplo",
+      "percent": 15,
+      "caps": [{ "amount": 15, "period": "transaction" }],
+      "eligibility": {
+        "all_cards": false,
+        "bank_credit_cards": false,
+        "products": ["BAC Visa Clásica"],
+        "text": "BAC Visa Clásica"
+      },
+      "minimum": null,
+      "days": ["martes"],
+      "valid_from": "2026-12-01",
+      "valid_to": "2027-01-31",
+      "prior_step": "activar",
+      "exclusions": [],
+      "source_url": "https://example.invalid/promo-plan/promos/bac-farmacia",
+      "retrieved_at": "2026-12-29T00:00:00Z",
+      "example": true
+    },
+    {
+      "bank": "BAC",
+      "product": "BAC Visa Clásica",
+      "category": "Combustible",
+      "merchant": "Gasolinera de ejemplo",
+      "percent": 25,
+      "caps": [{ "amount": 12, "period": "transaction" }],
+      "eligibility": {
+        "all_cards": false,
+        "bank_credit_cards": false,
+        "products": ["BAC Visa Clásica"],
+        "text": "BAC Visa Clásica"
+      },
+      "minimum": null,
+      "days": ["jueves"],
+      "valid_from": "2026-12-01",
+      "valid_to": "2027-01-31",
+      "prior_step": "inscribirse",
+      "exclusions": ["Diesel de ejemplo"],
+      "source_url": "https://example.invalid/promo-plan/promos/bac-combustible",
+      "retrieved_at": "2026-12-29T00:00:00Z",
+      "example": true
+    },
+    {
+      "bank": "Cuscatlán",
+      "product": "Cuscatlán Cash Back Mastercard",
+      "category": "Restaurantes",
+      "merchant": "Restaurante de ejemplo",
+      "percent": 20,
+      "caps": [{ "amount": 20, "period": "transaction" }],
+      "eligibility": {
+        "all_cards": false,
+        "bank_credit_cards": false,
+        "products": ["Cuscatlán Cash Back Mastercard"],
+        "text": "Cuscatlán Cash Back Mastercard"
+      },
+      "minimum": 30,
+      "days": ["jueves"],
+      "valid_from": "2026-12-01",
+      "valid_to": "2027-01-31",
+      "prior_step": null,
+      "exclusions": ["Propinas de ejemplo"],
+      "source_url": "https://example.invalid/promo-plan/promos/cuscatlan-restaurantes",
+      "retrieved_at": "2026-12-29T00:00:00Z",
+      "example": true
+    },
+    {
+      "bank": "Promerica",
+      "product": "Promerica Libre Gold Visa",
+      "category": "Cafetería",
+      "merchant": "Cafetería de ejemplo",
+      "percent": 20,
+      "caps": [{ "amount": 10, "period": "transaction" }],
+      "eligibility": {
+        "all_cards": false,
+        "bank_credit_cards": false,
+        "products": ["Visa Libre Gold"],
+        "text": "Visa Libre Gold"
+      },
+      "minimum": null,
+      "days": ["sábado"],
+      "valid_from": "2026-12-01",
+      "valid_to": "2027-01-31",
+      "prior_step": "reportar",
+      "exclusions": [],
+      "source_url": "https://example.invalid/promo-plan/promos/promerica-cafeteria",
+      "retrieved_at": "2026-12-29T00:00:00Z",
+      "example": true
+    }
+  ]
+}
