@@ -39,7 +39,7 @@ The first v1 commits were written without that skill, on an Amplify Gen 2 layout
 
 The app loads `data/promos.json` and `data/products.json`. Every promo record is real, so the **Datos de ejemplo** banner stays off. `data/promos.example.json` is kept only as a fallback when the real promo file is absent, and it is left out of the production bundle while the real file is present.
 
-Retrieval date: every row was retrieved on 2026-12-29, between `2026-12-29T00:40:34-06:00` and `2026-12-29T01:10:40-06:00`. `linked_from_url` is optional. When a row has it, the promo detail shows **Página del banco** next to the source link. The current `data/promos.json` rows do not include that field. Each row keeps its own `source_url` and `retrieved_at`.
+Retrieval date: every row was retrieved on 2026-12-29, between `2026-12-29T00:40:34-06:00` and `2026-12-29T01:10:40-06:00`. `linked_from_url` is optional. When a row has it, the promo detail shows **Página del banco** next to the source link. The 3 BAC rows in `data/promos.json` include `linked_from_url`. Each row keeps its own `source_url` and `retrieved_at`.
 
 Sources:
 

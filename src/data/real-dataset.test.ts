@@ -83,4 +83,13 @@ describe.skipIf(!present)('real dataset', () => {
     const rows = promos.filter((rule) => bankKey(rule.bank) === 'cuscatlan');
     expect(rows).toHaveLength(40);
   });
+
+  it('records linked_from_url on exactly the 3 BAC promos, each an https URL', () => {
+    const linked = dataset.promos.filter((rule) => rule.linked_from_url != null);
+    expect(linked).toHaveLength(3);
+    expect(linked.every((rule) => bankKey(rule.bank) === 'bac')).toBe(true);
+    expect(linked.every((rule) => typeof rule.linked_from_url === 'string' && rule.linked_from_url.startsWith('https://'))).toBe(
+      true,
+    );
+  });
 });
