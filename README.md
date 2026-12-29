@@ -37,7 +37,21 @@ The first v1 commits were written without that skill, on an Amplify Gen 2 layout
 
 ## Data
 
-The app loads `data/promos.json` when that file is present and every record is real. The **Datos de ejemplo** banner stays off for that file. Until the verified dataset arrives, the app loads `data/promos.example.json` and shows the banner. When real data is present at build time, the example file is left out of the production bundle.
+The app loads `data/promos.json` and `data/products.json`. Every promo record is real, so the **Datos de ejemplo** banner stays off. `data/promos.example.json` is kept only as a fallback when the real promo file is absent, and it is left out of the production bundle while the real file is present.
+
+Retrieval date: every row was retrieved on 2026-12-29, between `2026-12-29T00:40:34-06:00` and `2026-12-29T01:10:40-06:00`. These rows do not include `linked_from_url`. Each row keeps its own `source_url` and `retrieved_at`.
+
+Sources:
+
+- 7 rows: https://www.bancoagricola.com/promociones
+- 37 rows: https://multimedia.bancocuscatlan.com/strapi-media/BC_26_cuponera_CUSCATLAN_AGOSTO_copia_3_506f58ec9a.pdf
+- 1 row: https://mipromo.com/sv/deal/58183
+- 1 row: https://mipromo.com/sv/deal/58648
+- 1 row: https://mipromo.com/sv/deal/58786
+- 1 row: https://www.bancocuscatlan.com/tarjetas/promociones/promocion/Banco%20CUSCATLAN/14197
+- 1 row: https://www.bancocuscatlan.com/tarjetas/promociones/promocion/Totto/14229
+- 1 row: https://www.bancocuscatlan.com/tarjetas/promociones/promocion/Banco%20CUSCATLAN/14230
+- 1 row: https://solucionesdigitales.promerica.com.sv/meapuntocomercios/fairfield-y-courtyard
 
 - Schema: `data/schema/promo.schema.json` and `data/schema/promo.ts`
 - Fields: `bank`, `product`, `category`, `merchant`, `percent`, `caps`, `eligibility`, `minimum`, `days`, `valid_from`, `valid_to`, `prior_step`, `prior_step_timing`, `exclusions`, `source_url`, `retrieved_at`
