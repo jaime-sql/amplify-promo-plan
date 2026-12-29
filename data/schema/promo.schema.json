@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jaime-sql/amplify-promo-plan/data/schema/promo.schema.json",
+  "title": "Promo Plan promo dataset",
+  "description": "Verified El Salvador card promotions. Example files must set example=true on the dataset and on every promo. caps, eligibility, and prior_step_timing may be absent; the loader fills safe defaults.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["example", "promos"],
+  "properties": {
+    "example": {
+      "type": "boolean",
+      "description": "True when the file is fictional example data, never real promotions."
+    },
+    "promos": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/promo" }
+    }
+  },
+  "$defs": {
+    "weekday": {
+      "type": "string",
+      "enum": ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"]
+    },
+    "cap": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["amount", "period"],
+      "properties": {
+        "amount": { "type": "number", "minimum": 0 },
+        "period": {
+          "type": "string",
+          "enum": ["transaction", "day", "week", "month", "promo", "card"]
+        }
+      }
+    },
+    "eligibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["all_cards", "products", "text"],
+      "properties": {
+        "all_cards": { "type": "boolean" },
+        "bank_credit_cards": {
+          "type": "boolean",
+          "description": "Optional. True when the promo covers every credit card from the same bank. Missing means false."
+        },
+        "products": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "text": { "type": "string" }
+      }
+    },
+    "promo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bank",
+        "product",
+        "category",
+        "merchant",
+        "percent",
+        "minimum",
+        "days",
+        "valid_from",
+        "valid_to",
+        "prior_step",
+        "exclusions",
+        "source_url",
+        "retrieved_at"
+      ],
+      "properties": {
+        "bank": { "type": "string", "minLength": 1 },
+        "product": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Product name as written on the bank page. Card faces use the card the user picked."
+        },
+        "category": { "type": "string", "minLength": 1 },
+        "merchant": { "type": "string", "minLength": 1 },
+        "percent": { "type": "number", "exclusiveMinimum": 0, "maximum": 100 },
+        "caps": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/cap" },
+          "description": "Every cap that applies. An empty list means no cap."
+        },
+        "eligibility": { "$ref": "#/$defs/eligibility" },
+        "cap": { "type": ["number", "null"], "minimum": 0 },
+        "cap_period": {
+          "type": ["string", "null"],
+          "enum": ["transaction", "day", "week", "month", "promo", "card", null]
+        },
+        "minimum": { "type": ["number", "null"], "minimum": 0 },
+        "days": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/weekday" },
+          "uniqueItems": true,
+          "description": "Valid weekdays. Empty array means every day."
+        },
+        "valid_from": { "type": "string", "format": "date" },
+        "valid_to": { "type": "string", "format": "date" },
+        "prior_step": {
+          "type": ["string", "null"],
+          "enum": ["reportar", "inscribirse", "activar", "appointment", "code", null]
+        },
+        "prior_step_timing": {
+          "type": ["string", "null"],
+          "enum": ["before", "after", null],
+          "description": "before or after paying. Missing timing defaults to after for reportar and before for the other steps."
+        },
+        "exclusions": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "source_url": { "type": "string", "minLength": 1 },
+        "retrieved_at": { "type": "string", "minLength": 1 },
+        "example": {
+          "type": "boolean",
+          "description": "True for fictional example records. Required true in promos.example.json."
+        }
+      }
+    }
+  }
+}
