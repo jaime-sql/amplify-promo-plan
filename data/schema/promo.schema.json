@@ -112,6 +112,12 @@
           "items": { "type": "string" }
         },
         "source_url": { "type": "string", "minLength": 1 },
+        "linked_from_url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://",
+          "description": "Optional https URL of the bank page that links to the source."
+        },
         "retrieved_at": { "type": "string", "minLength": 1 },
         "example": {
           "type": "boolean",

@@ -39,6 +39,7 @@ export interface RankedPurchase {
   caps: PromoCap[];
   minimum: number | null;
   sourceUrl: string;
+  linkedFromUrl: string | null;
   retrievedAt: string;
   validFrom: string;
   validTo: string;

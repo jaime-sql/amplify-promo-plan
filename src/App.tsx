@@ -819,6 +819,14 @@ function PurchaseRow({
                 <a href={purchase.sourceUrl} target="_blank" rel="noreferrer">
                   {purchase.sourceUrl}
                 </a>
+                {purchase.linkedFromUrl ? (
+                  <>
+                    {' · '}
+                    <a href={purchase.linkedFromUrl} target="_blank" rel="noreferrer">
+                      Página del banco
+                    </a>
+                  </>
+                ) : null}
                 {' · '}
                 {purchase.retrievedAt}
               </p>

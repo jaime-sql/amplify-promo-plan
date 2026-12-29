@@ -104,6 +104,7 @@ function toPurchase(
     rank: 0,
     example: rule.example === true,
     sourceUrl: rule.source_url,
+    linkedFromUrl: rule.linked_from_url?.startsWith('https://') ? rule.linked_from_url : null,
     retrievedAt: rule.retrieved_at,
     validFrom: rule.valid_from,
     validTo: rule.valid_to,
