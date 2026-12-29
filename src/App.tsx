@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type MutableRefObject } from 'react';
-import type { PromoRule, SelectedCard } from '../data/schema/promo';
+import type { SelectedCard } from '../data/schema/promo';
 import { CardFace } from './cards/CardFace';
+import { buildCatalog } from './cards/catalog';
 import { cardDisplayName, productChipLabel, shortBank } from './cards/faces';
 import {
   calculatePlan,
@@ -29,19 +30,6 @@ function localToday(): string {
 
 function sameCard(a: SelectedCard, b: SelectedCard): boolean {
   return a.bank === b.bank && a.product === b.product;
-}
-
-function catalogFrom(promos: PromoRule[]): { bank: string; products: string[] }[] {
-  const banks: { bank: string; products: string[] }[] = [];
-  for (const promo of promos) {
-    let entry = banks.find((item) => item.bank === promo.bank);
-    if (!entry) {
-      entry = { bank: promo.bank, products: [] };
-      banks.push(entry);
-    }
-    if (!entry.products.includes(promo.product)) entry.products.push(promo.product);
-  }
-  return banks;
 }
 
 function Money({ value, className }: { value: number; className?: string }) {
@@ -120,14 +108,14 @@ function Icon({ name }: { name: 'lock' | 'check' | 'bell' | 'clip' | 'bolt' | 'd
 
 function priorIcon(step: string | null): 'bell' | 'clip' | 'bolt' | 'check' {
   if (step === 'reportar') return 'bell';
-  if (step === 'inscribirse') return 'clip';
-  if (step === 'activar') return 'bolt';
+  if (step === 'inscribirse' || step === 'appointment') return 'clip';
+  if (step === 'activar' || step === 'code') return 'bolt';
   return 'check';
 }
 
 export default function App() {
   const today = localToday();
-  const catalog = useMemo(() => catalogFrom(loaded.dataset.promos), []);
+  const catalog = useMemo(() => buildCatalog(loaded.dataset.promos), []);
   const saved = useMemo(() => loadSavedState(), []);
   const [cards, setCards] = useState<SelectedCard[]>(saved.cards);
   const [amounts, setAmounts] = useState(saved.amounts);
@@ -210,7 +198,7 @@ export default function App() {
       <main>
         <header className="top wrap">
           <div className="brand">
-            <span className="logo">S</span>
+            <span className="logo">P</span>
             <span className="name">Promo Plan</span>
           </div>
           <span className="country">
@@ -818,6 +806,17 @@ function PurchaseRow({
               <p className="fine">
                 {example ? 'Monto típico de ejemplo' : 'Monto típico'}: {plainMoney(purchase.defaultAmount)}. Tocá el monto de la
                 fila para cambiarlo.
+              </p>
+              <p className="fine">
+                Vigencia: {purchase.validFrom} a {purchase.validTo}.
+              </p>
+              <p className="fine">
+                Fuente:{' '}
+                <a href={purchase.sourceUrl} target="_blank" rel="noreferrer">
+                  {purchase.sourceUrl}
+                </a>
+                {' · '}
+                {purchase.retrievedAt}
               </p>
             </div>
           </div>

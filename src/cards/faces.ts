@@ -1,3 +1,5 @@
+import { canonicalProduct } from './aliases';
+
 /** Exact product names that may show a verified card front from the v4 handoff. */
 export const VERIFIED_FACES: Record<string, string> = {
   'Promerica Libre Gold Visa': '/card-faces/promerica-libre-gold-visa.svg',
@@ -5,38 +7,33 @@ export const VERIFIED_FACES: Record<string, string> = {
   'Cuscatlán Cash Back Mastercard': '/card-faces/cuscatlan-cashback-mastercard.svg',
 };
 
-export const BANK_COLORS: Record<string, string> = {
-  Promerica: '#8E7952',
-  BAC: '#01155E',
-  Cuscatlán: '#003A5D',
-  Agrícola: '#0B6B3A',
-  Davivienda: '#C8102E',
-};
-
-export function verifiedFaceSrc(product: string): string | null {
-  return VERIFIED_FACES[product] ?? null;
-}
-
-export function bankColor(bank: string): string {
-  return BANK_COLORS[bank] ?? '#243056';
+export function verifiedFaceSrc(bank: string, product: string): string | null {
+  return VERIFIED_FACES[canonicalProduct(bank, product)] ?? VERIFIED_FACES[product] ?? null;
 }
 
 export function shortBank(bank: string): string {
   if (bank === 'BAC' || bank.startsWith('BAC ')) return 'BAC';
   if (bank.includes('Cuscatlán')) return 'Cuscatlán';
   if (bank.includes('Promerica')) return 'Promerica';
+  if (bank.includes('Agrícola')) return 'Agrícola';
   return bank;
 }
 
 export function productChipLabel(bank: string, product: string): string {
-  const prefix = `${bank} `;
-  if (product.startsWith(prefix)) return product.slice(prefix.length);
-  if (product.startsWith('Promerica ')) return product.slice('Promerica '.length);
-  if (product.startsWith('BAC ')) return product.slice('BAC '.length);
-  if (product.startsWith('Cuscatlán ')) return product.slice('Cuscatlán '.length);
+  const canonical = canonicalProduct(bank, product);
+  const prefixes = [`${bank} `, 'Promerica ', 'BAC ', 'Cuscatlán '];
+  for (const prefix of prefixes) {
+    if (canonical.startsWith(prefix)) return canonical.slice(prefix.length);
+  }
   return product;
 }
 
 export function cardDisplayName(product: string): string {
   return product;
 }
+
+export const PLAIN_FACE = {
+  c1: 'hsl(232 30% 34%)',
+  c2: 'hsl(232 40% 22%)',
+  fg: 'hsl(42 60% 95%)',
+};

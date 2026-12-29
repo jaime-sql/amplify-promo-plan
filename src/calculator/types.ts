@@ -36,7 +36,12 @@ export interface RankedPurchase {
   defaultAmount: number;
   percent: number;
   cap: number | null;
+  capPeriod: PromoRule['cap_period'];
   minimum: number | null;
+  sourceUrl: string;
+  retrievedAt: string;
+  validFrom: string;
+  validTo: string;
   rawSavings: number;
   savings: number;
   uncappedSavings: number;

@@ -37,6 +37,8 @@ export function priorStepLabel(step: string | null): { kind: string; label: stri
   if (step === 'reportar') return { kind: 'b-report', label: 'Reportar la compra' };
   if (step === 'inscribirse') return { kind: 'b-reg', label: 'Inscribirse' };
   if (step === 'activar') return { kind: 'b-act', label: 'Activar' };
+  if (step === 'appointment') return { kind: 'b-reg', label: 'Pedir cita' };
+  if (step === 'code') return { kind: 'b-act', label: 'Usar el código' };
   return { kind: 'b-none', label: 'Nada que hacer antes' };
 }
 

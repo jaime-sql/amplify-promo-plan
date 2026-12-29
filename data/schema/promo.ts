@@ -8,7 +8,9 @@ export type WeekdayName =
   | 'sábado'
   | 'domingo';
 
-export type PriorStep = 'reportar' | 'inscribirse' | 'activar' | null;
+export type PriorStep = 'reportar' | 'inscribirse' | 'activar' | 'appointment' | 'code' | null;
+
+export type CapPeriod = 'transaction' | 'day' | 'week' | 'month' | 'promo' | null;
 
 /**
  * One verified (or clearly labeled example) card promo.
@@ -23,6 +25,8 @@ export interface PromoRule {
   percent: number;
   /** Maximum savings in USD. `null` means no cap. */
   cap: number | null;
+  /** Cap window. `null` when `cap` is null. Missing period with a cap is treated as `transaction`. */
+  cap_period?: CapPeriod;
   /** Minimum purchase in USD. `null` means no minimum. */
   minimum: number | null;
   days: WeekdayName[];

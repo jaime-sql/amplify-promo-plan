@@ -12,13 +12,30 @@ export function isValidWeekday(date: string, rule: PromoRule): boolean {
   return rule.days.includes(weekdayName(parseISODate(date)));
 }
 
+const CAP_PERIOD_LABEL: Record<string, string> = {
+  transaction: 'por compra',
+  day: 'por día',
+  week: 'por semana',
+  month: 'por mes',
+  promo: 'por promoción',
+};
+
+export function capPeriodOf(rule: PromoRule): NonNullable<PromoRule['cap_period']> | null {
+  if (rule.cap == null) return null;
+  return rule.cap_period ?? 'transaction';
+}
+
 export function finePrintFor(rule: PromoRule): string[] {
   const lines = [`${rule.percent}% de descuento`];
-  if (rule.cap != null) lines.push(`tope $${formatPlain(rule.cap)}`);
+  if (rule.cap != null) {
+    const period = capPeriodOf(rule);
+    const label = period ? CAP_PERIOD_LABEL[period] : '';
+    lines.push(`tope $${formatPlain(rule.cap)}${label ? ` ${label}` : ''}`);
+  }
   if (rule.minimum != null) lines.push(`compra mínima $${formatPlain(rule.minimum)}`);
   if (rule.days.length === 1) lines.push(`solo el ${rule.days[0]}`);
   else if (rule.days.length > 1) lines.push(`solo ${rule.days.join(', ')}`);
-  if (rule.exclusions.length) lines.push(`exclusiones: ${rule.exclusions.join(', ')}`);
+  if (rule.exclusions.length) lines.push(`exclusiones: ${rule.exclusions.join(' · ')}`);
   return lines;
 }
 
@@ -27,7 +44,12 @@ function formatPlain(n: number): string {
   return Number.isInteger(r) ? String(r) : r.toFixed(2);
 }
 
-export function evaluatePromo(rule: PromoRule, amount: number, date: string): EvaluatedPromo {
+export function evaluatePromo(
+  rule: PromoRule,
+  amount: number,
+  date: string,
+  remainingCap?: number | null,
+): EvaluatedPromo {
   const safeAmount = roundCents(Math.max(0, amount));
   const rawSavings = percentOf(safeAmount, rule.percent);
   const finePrint = finePrintFor(rule);
@@ -64,8 +86,9 @@ export function evaluatePromo(rule: PromoRule, amount: number, date: string): Ev
 
   let savings = rawSavings;
   let limitingCondition: LimitingCondition = 'none';
-  if (rule.cap != null && rawSavings > rule.cap) {
-    savings = roundCents(rule.cap);
+  const capLimit = remainingCap === undefined ? rule.cap : remainingCap;
+  if (capLimit != null && rawSavings > capLimit) {
+    savings = roundCents(Math.max(0, capLimit));
     limitingCondition = 'cap';
   }
 

@@ -1,0 +1,91 @@
+import { describe, expect, it } from 'vitest';
+import type { PromoRule, SelectedCard } from '../../data/schema/promo';
+import { calculatePlan } from './calculate';
+
+const CARD: SelectedCard = { bank: 'Promerica', product: 'Promerica Libre Gold Visa' };
+
+function rule(partial: Partial<PromoRule>): PromoRule {
+  return {
+    bank: 'Promerica',
+    product: 'Promerica Libre Gold Visa',
+    category: 'Súper',
+    merchant: 'Súper de prueba',
+    percent: 20,
+    cap: 10,
+    cap_period: 'transaction',
+    minimum: null,
+    days: [],
+    valid_from: '2026-12-01',
+    valid_to: '2027-01-31',
+    prior_step: null,
+    exclusions: [],
+    source_url: 'https://example.invalid/test',
+    retrieved_at: '2026-12-29T00:00:00Z',
+    example: true,
+    ...partial,
+  };
+}
+
+function plan(promo: PromoRule, today: string, horizonDays: number) {
+  return calculatePlan({
+    rules: [promo],
+    cards: [CARD],
+    amounts: { Súper: 40 },
+    today,
+    horizonDays,
+  });
+}
+
+describe('cap_period', () => {
+  it('applies a transaction cap independently on each purchase', () => {
+    const result = plan(rule({ cap: 5, cap_period: 'transaction', percent: 20 }), '2026-12-29', 2);
+    expect(result.purchases.map((item) => item.savings)).toEqual([5, 5]);
+    expect(result.totalSavings).toBe(10);
+  });
+
+  it('shares a daily cap across purchases on the same day and resets the next day', () => {
+    const result = plan(rule({ cap: 10, cap_period: 'day', percent: 20 }), '2026-12-29', 2);
+    // $40 × 20% = $8 each day; daily cap $10 does not bind a single $8 purchase.
+    expect(result.purchases.map((item) => item.savings)).toEqual([8, 8]);
+    expect(result.totalSavings).toBe(16);
+  });
+
+  it('shares a weekly cap and resets on Monday', () => {
+    // Sat 2 Jan and Sun 3 Jan are the same ISO week; Mon 4 Jan starts a new week.
+    const result = plan(rule({ cap: 10, cap_period: 'week', percent: 20 }), '2027-01-02', 3);
+    const byDate = Object.fromEntries(result.purchases.map((item) => [item.date, item.savings]));
+    expect(byDate).toEqual({
+      '2027-01-02': 8,
+      '2027-01-03': 2,
+      '2027-01-04': 8,
+    });
+    expect(result.totalSavings).toBe(18);
+  });
+
+  it('limits a monthly cap across four purchases in the same month', () => {
+    const result = plan(rule({ cap: 10, cap_period: 'month', percent: 20 }), '2026-12-28', 4);
+    expect(result.purchases.map((item) => item.savings)).toEqual([8, 2, 0, 0]);
+    expect(result.totalSavings).toBe(10);
+  });
+
+  it('keeps a promo-wide cap across a month boundary', () => {
+    const result = plan(rule({ cap: 10, cap_period: 'promo', percent: 20 }), '2026-12-31', 2);
+    const byDate = Object.fromEntries(result.purchases.map((item) => [item.date, item.savings]));
+    expect(byDate).toEqual({
+      '2026-12-31': 8,
+      '2027-01-01': 2,
+    });
+    expect(result.totalSavings).toBe(10);
+  });
+});
+
+describe('prior steps', () => {
+  it('keeps appointment and code as required prior steps', () => {
+    const appointment = plan(rule({ prior_step: 'appointment', cap: null, cap_period: null }), '2026-12-29', 1);
+    const code = plan(rule({ prior_step: 'code', cap: null, cap_period: null }), '2026-12-29', 1);
+    expect(appointment.hero?.priorStep).toBe('appointment');
+    expect(code.hero?.priorStep).toBe('code');
+    expect(appointment.hero?.savings).toBe(8);
+    expect(code.hero?.savings).toBe(8);
+  });
+});

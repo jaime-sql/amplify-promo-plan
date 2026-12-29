@@ -9,14 +9,19 @@
       "percent": 20,
       "cap": 10,
       "minimum": null,
-      "days": ["martes"],
+      "days": [
+        "martes"
+      ],
       "valid_from": "2026-12-01",
       "valid_to": "2027-01-31",
       "prior_step": "reportar",
-      "exclusions": ["Compras en línea de ejemplo"],
+      "exclusions": [
+        "Compras en línea de ejemplo"
+      ],
       "source_url": "https://example.invalid/promo-plan/promos/promerica-super",
       "retrieved_at": "2026-12-29T00:00:00Z",
-      "example": true
+      "example": true,
+      "cap_period": "transaction"
     },
     {
       "bank": "BAC",
@@ -26,14 +31,17 @@
       "percent": 15,
       "cap": 15,
       "minimum": null,
-      "days": ["martes"],
+      "days": [
+        "martes"
+      ],
       "valid_from": "2026-12-01",
       "valid_to": "2027-01-31",
       "prior_step": "activar",
       "exclusions": [],
       "source_url": "https://example.invalid/promo-plan/promos/bac-farmacia",
       "retrieved_at": "2026-12-29T00:00:00Z",
-      "example": true
+      "example": true,
+      "cap_period": "transaction"
     },
     {
       "bank": "BAC",
@@ -43,14 +51,19 @@
       "percent": 25,
       "cap": 12,
       "minimum": null,
-      "days": ["jueves"],
+      "days": [
+        "jueves"
+      ],
       "valid_from": "2026-12-01",
       "valid_to": "2027-01-31",
       "prior_step": "inscribirse",
-      "exclusions": ["Diesel de ejemplo"],
+      "exclusions": [
+        "Diesel de ejemplo"
+      ],
       "source_url": "https://example.invalid/promo-plan/promos/bac-combustible",
       "retrieved_at": "2026-12-29T00:00:00Z",
-      "example": true
+      "example": true,
+      "cap_period": "transaction"
     },
     {
       "bank": "Cuscatlán",
@@ -60,14 +73,19 @@
       "percent": 20,
       "cap": 20,
       "minimum": 30,
-      "days": ["jueves"],
+      "days": [
+        "jueves"
+      ],
       "valid_from": "2026-12-01",
       "valid_to": "2027-01-31",
       "prior_step": null,
-      "exclusions": ["Propinas de ejemplo"],
+      "exclusions": [
+        "Propinas de ejemplo"
+      ],
       "source_url": "https://example.invalid/promo-plan/promos/cuscatlan-restaurantes",
       "retrieved_at": "2026-12-29T00:00:00Z",
-      "example": true
+      "example": true,
+      "cap_period": "transaction"
     },
     {
       "bank": "Promerica",
@@ -77,14 +95,17 @@
       "percent": 20,
       "cap": 10,
       "minimum": null,
-      "days": ["sábado"],
+      "days": [
+        "sábado"
+      ],
       "valid_from": "2026-12-01",
       "valid_to": "2027-01-31",
       "prior_step": "reportar",
       "exclusions": [],
       "source_url": "https://example.invalid/promo-plan/promos/promerica-cafeteria",
       "retrieved_at": "2026-12-29T00:00:00Z",
-      "example": true
+      "example": true,
+      "cap_period": "transaction"
     }
   ]
 }

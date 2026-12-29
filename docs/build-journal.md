@@ -113,3 +113,26 @@ npm run build
 ```
 
 No AWS API was called.
+
+## 2026-12-29 — Dataset wiring, cap periods, and card faces
+
+The aws-amplify skill was already installed for the Gen 3 conversion. This change does not deploy and does not call AWS. Hosting stays the static Vite `amplify.jsonc` from that skill.
+
+Decisions:
+
+- The real verified dataset is **not** committed in this PR. It lands in a later PR. The app still loads `data/promos.json` when that file is present, turns the example banner off, and leaves the example file out of the production bundle in that case.
+- Schema adds `cap_period` and allows `appointment` and `code` as `prior_step` values. The current real rows do not yet carry `cap_period`; period and some prior steps were written into exclusion text. Those exclusion strings stay visible in the fine print.
+- The calculator shares a cap across planned purchases of the same promo inside the same day, ISO week, month, or whole promotion.
+- The picker always offers the three verified products, plus products found in the loaded dataset. Alias matching is exact and bank-scoped. Other cards use the neutral plain template.
+
+The dataset validation test skips when `data/promos.json` is absent.
+
+```text
+npm test
+# Tests  52 passed (52)
+npm run build
+# dist/ written
+```
+
+No AWS API was called. `data/promos.json` was not added.
+

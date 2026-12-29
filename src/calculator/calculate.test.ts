@@ -26,6 +26,7 @@ function rule(partial: Partial<PromoRule> & Pick<PromoRule, 'bank' | 'product' |
     merchant: `${partial.category} de prueba`,
     percent: 20,
     cap: 10,
+    cap_period: 'transaction',
     minimum: null,
     days: [],
     valid_from: '2026-12-01',

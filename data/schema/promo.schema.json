@@ -31,6 +31,7 @@
         "merchant",
         "percent",
         "cap",
+        "cap_period",
         "minimum",
         "days",
         "valid_from",
@@ -51,6 +52,11 @@
         "merchant": { "type": "string", "minLength": 1 },
         "percent": { "type": "number", "exclusiveMinimum": 0, "maximum": 100 },
         "cap": { "type": ["number", "null"], "minimum": 0 },
+        "cap_period": {
+          "type": ["string", "null"],
+          "enum": ["transaction", "day", "week", "month", "promo", null],
+          "description": "Cap window. Null when cap is null."
+        },
         "minimum": { "type": ["number", "null"], "minimum": 0 },
         "days": {
           "type": "array",
@@ -62,7 +68,7 @@
         "valid_to": { "type": "string", "format": "date" },
         "prior_step": {
           "type": ["string", "null"],
-          "enum": ["reportar", "inscribirse", "activar", null]
+          "enum": ["reportar", "inscribirse", "activar", "appointment", "code", null]
         },
         "exclusions": {
           "type": "array",
