@@ -211,7 +211,7 @@ export default function App() {
         <header className="top wrap">
           <div className="brand">
             <span className="logo">S</span>
-            <span className="name">SwipeSmart</span>
+            <span className="name">Promo Plan</span>
           </div>
           <span className="country">
             <span className="sv">SV</span>El Salvador

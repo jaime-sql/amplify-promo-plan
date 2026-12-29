@@ -1,6 +1,6 @@
 import type { SelectedCard, TypicalAmounts } from '../data/schema/promo';
 
-const KEY = 'swipesmart.v1';
+const KEY = 'promo-plan.v1';
 
 export interface SavedState {
   cards: SelectedCard[];

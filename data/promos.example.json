@@ -14,7 +14,7 @@
       "valid_to": "2027-01-31",
       "prior_step": "reportar",
       "exclusions": ["Compras en línea de ejemplo"],
-      "source_url": "https://example.invalid/swipesmart/promos/promerica-super",
+      "source_url": "https://example.invalid/promo-plan/promos/promerica-super",
       "retrieved_at": "2026-12-29T00:00:00Z",
       "example": true
     },
@@ -31,7 +31,7 @@
       "valid_to": "2027-01-31",
       "prior_step": "activar",
       "exclusions": [],
-      "source_url": "https://example.invalid/swipesmart/promos/bac-farmacia",
+      "source_url": "https://example.invalid/promo-plan/promos/bac-farmacia",
       "retrieved_at": "2026-12-29T00:00:00Z",
       "example": true
     },
@@ -48,7 +48,7 @@
       "valid_to": "2027-01-31",
       "prior_step": "inscribirse",
       "exclusions": ["Diesel de ejemplo"],
-      "source_url": "https://example.invalid/swipesmart/promos/bac-combustible",
+      "source_url": "https://example.invalid/promo-plan/promos/bac-combustible",
       "retrieved_at": "2026-12-29T00:00:00Z",
       "example": true
     },
@@ -65,7 +65,7 @@
       "valid_to": "2027-01-31",
       "prior_step": null,
       "exclusions": ["Propinas de ejemplo"],
-      "source_url": "https://example.invalid/swipesmart/promos/cuscatlan-restaurantes",
+      "source_url": "https://example.invalid/promo-plan/promos/cuscatlan-restaurantes",
       "retrieved_at": "2026-12-29T00:00:00Z",
       "example": true
     },
@@ -82,7 +82,7 @@
       "valid_to": "2027-01-31",
       "prior_step": "reportar",
       "exclusions": [],
-      "source_url": "https://example.invalid/swipesmart/promos/promerica-cafeteria",
+      "source_url": "https://example.invalid/promo-plan/promos/promerica-cafeteria",
       "retrieved_at": "2026-12-29T00:00:00Z",
       "example": true
     }

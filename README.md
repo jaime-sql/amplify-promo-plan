@@ -1,6 +1,6 @@
-# SwipeSmart
+# Promo Plan
 
-SwipeSmart is a one-screen planner for El Salvador card promotions. You tap a bank and a product — no account, card number, limit, balance, or email — and the app answers **what to buy, which day, and which card**, with the **real savings after the fine print**: caps, minimums, valid days, and any step required before paying (report, enroll, or activate).
+Promo Plan is a one-screen planner for El Salvador card promotions. You tap a bank and a product — no account, card number, limit, balance, or email — and the app answers **what to buy, which day, and which card**, with the **real savings after the fine print**: caps, minimums, valid days, and any step required before paying (report, enroll, or activate).
 
 Selections and typical amounts stay in `localStorage` in this browser.
 
