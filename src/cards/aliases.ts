@@ -1,3 +1,6 @@
+import type { PromoEligibility, ProductRecord } from '../../data/schema/promo';
+import { UNCLEAR_ELIGIBILITY } from '../data/normalize';
+
 export type BankKey = 'promerica' | 'bac' | 'cuscatlan' | 'agricola' | 'davivienda' | string;
 
 export interface ProductAlias {
@@ -19,14 +22,7 @@ export const VERIFIED_PRODUCTS = [
   { bankKey: 'cuscatlan', bank: 'Cuscatlán', product: 'Cuscatlán Cash Back Mastercard' },
 ] as const;
 
-/** Generic bank-wide product labels. Exact match only. */
-export const BANK_WIDE_PRODUCTS = new Set([
-  'Tarjetas de Crédito y Débito',
-  'Tarjetas de Crédito y Débito CUSCATLAN',
-  'Tarjetas de Crédito CUSCATLAN',
-  'Tarjeta de Crédito o Débito de Banco Promerica',
-  'Demás tarjetas de crédito y débito Mastercard Bancoagrícola',
-]);
+let catalogAliases: ProductAlias[] = [];
 
 export function bankKey(bank: string): BankKey {
   const value = bank.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
@@ -38,21 +34,43 @@ export function bankKey(bank: string): BankKey {
   return value;
 }
 
+export function registerCatalogAliases(products: ProductRecord[]): void {
+  catalogAliases = products.flatMap((product) =>
+    (product.aliases ?? []).map((alias) => ({
+      bankKey: bankKey(product.bank),
+      alias,
+      product: product.name,
+    })),
+  );
+}
+
+function aliasTable(): ProductAlias[] {
+  return catalogAliases.length ? [...PRODUCT_ALIASES, ...catalogAliases] : PRODUCT_ALIASES;
+}
+
 export function canonicalProduct(bank: string, product: string): string {
   const key = bankKey(bank);
-  const hit = PRODUCT_ALIASES.find((item) => item.bankKey === key && item.alias === product);
+  const hit = aliasTable().find((item) => item.bankKey === key && item.alias === product);
   return hit ? hit.product : product;
 }
 
-export function isBankWideProduct(product: string): boolean {
-  return BANK_WIDE_PRODUCTS.has(product);
+export function sameProduct(bank: string, left: string, right: string): boolean {
+  return canonicalProduct(bank, left) === canonicalProduct(bank, right);
 }
 
 export function promoAppliesToCard(
-  rule: { bank: string; product: string },
+  rule: { bank: string; product?: string; eligibility?: PromoEligibility | null },
   card: { bank: string; product: string },
 ): boolean {
   if (bankKey(rule.bank) !== bankKey(card.bank)) return false;
-  if (isBankWideProduct(rule.product)) return true;
-  return canonicalProduct(rule.bank, rule.product) === canonicalProduct(card.bank, card.product);
+  const eligibility = rule.eligibility
+    ? {
+        all_cards: rule.eligibility.all_cards === true,
+        products: Array.isArray(rule.eligibility.products) ? rule.eligibility.products : [],
+        text: typeof rule.eligibility.text === 'string' ? rule.eligibility.text : '',
+      }
+    : UNCLEAR_ELIGIBILITY;
+  if (eligibility.all_cards) return true;
+  if (!eligibility.products.length) return false;
+  return eligibility.products.some((name) => sameProduct(card.bank, name, card.product));
 }

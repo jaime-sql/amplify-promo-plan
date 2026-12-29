@@ -25,8 +25,12 @@ function rule(partial: Partial<PromoRule> & Pick<PromoRule, 'bank' | 'product' |
   return {
     merchant: `${partial.category} de prueba`,
     percent: 20,
-    cap: 10,
-    cap_period: 'transaction',
+    caps: [{ amount: 10, period: 'transaction' }],
+    eligibility: {
+      all_cards: false,
+      products: [partial.product],
+      text: partial.product,
+    },
     minimum: null,
     days: [],
     valid_from: '2026-12-01',
@@ -47,7 +51,7 @@ describe('evaluatePromo', () => {
       product: 'Promerica Libre Gold Visa',
       category: 'Súper',
       percent: 20,
-      cap: 10,
+      caps: [{ amount: 10, period: 'transaction' }],
     });
     const result = evaluatePromo(promo, 80, TODAY);
     expect(result.rawSavings).toBe(16);
@@ -62,7 +66,7 @@ describe('evaluatePromo', () => {
       product: 'Cuscatlán Cash Back Mastercard',
       category: 'Restaurantes',
       percent: 20,
-      cap: 20,
+      caps: [{ amount: 20, period: 'transaction' }],
       minimum: 30,
       days: ['martes'],
     });
@@ -92,7 +96,7 @@ describe('evaluatePromo', () => {
       product: 'BAC Visa Clásica',
       category: 'Farmacia',
       percent: 15,
-      cap: 15,
+      caps: [{ amount: 15, period: 'transaction' }],
       prior_step: 'activar',
     });
     const result = evaluatePromo(promo, 40, TODAY);
@@ -107,7 +111,7 @@ describe('evaluatePromo', () => {
       product: 'Promerica Libre Gold Visa',
       category: 'Súper',
       percent: 20,
-      cap: 10,
+      caps: [{ amount: 10, period: 'transaction' }],
     });
     const result = evaluatePromo(promo, 12.5, TODAY);
     expect(result.rawSavings).toBe(2.5);
@@ -149,7 +153,7 @@ describe('calculatePlan', () => {
         category: 'Súper',
         merchant: 'Súper de prueba',
         percent: 20,
-        cap: 5,
+        caps: [{ amount: 5, period: 'transaction' }],
       }),
       rule({
         bank: 'BAC',
@@ -157,7 +161,7 @@ describe('calculatePlan', () => {
         category: 'Súper',
         merchant: 'Súper de prueba',
         percent: 10,
-        cap: 50,
+        caps: [{ amount: 50, period: 'transaction' }],
       }),
     ];
     const plan = calculatePlan({

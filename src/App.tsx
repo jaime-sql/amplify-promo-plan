@@ -12,17 +12,19 @@ import {
   toISODate,
 } from './calculator';
 import type { RankedPurchase } from './calculator';
-import { loadDataset } from './data/loadDataset';
+import { loadDataset, loadProducts } from './data/loadDataset';
 import {
   categoryPhrase,
   limitCopy,
   moneyParts,
   plainMoney,
   priorStepLabel,
+  priorStepTimingWord,
 } from './format';
 import { loadSavedState, saveState } from './storage';
 
 const loaded = loadDataset();
+const loadedProducts = loadProducts();
 
 function localToday(): string {
   return toISODate(new Date());
@@ -115,7 +117,7 @@ function priorIcon(step: string | null): 'bell' | 'clip' | 'bolt' | 'check' {
 
 export default function App() {
   const today = localToday();
-  const catalog = useMemo(() => buildCatalog(loaded.dataset.promos), []);
+  const catalog = useMemo(() => buildCatalog(loaded.dataset.promos, loadedProducts), []);
   const saved = useMemo(() => loadSavedState(), []);
   const [cards, setCards] = useState<SelectedCard[]>(saved.cards);
   const [amounts, setAmounts] = useState(saved.amounts);
@@ -585,7 +587,7 @@ function Hero({
             <div className="hero-meta">
               {item.priorStep ? (
                 <>
-                  <span className="before-k">Antes</span>
+                  <span className="before-k">{priorStepTimingWord(item.priorStep, item.priorStepTiming)}</span>
                   <span className={`badge ${prior.kind}`}>
                     <Icon name={priorIcon(item.priorStep)} />
                     {prior.label}
@@ -742,7 +744,7 @@ function PurchaseRow({
             <b>{cardDisplayName(purchase.product)}</b>
             <span className="muted">{formatDayLong(purchase.date)}</span>
             <span className="k" style={{ marginLeft: 6 }}>
-              Antes
+              {priorStepTimingWord(purchase.priorStep, purchase.priorStepTiming)}
             </span>
             <span className={`badge ${prior.kind}`}>
               <Icon name={priorIcon(purchase.priorStep)} />

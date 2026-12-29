@@ -1,4 +1,4 @@
-import type { PriorStep, PromoRule, SelectedCard, TypicalAmounts } from '../../data/schema/promo';
+import type { PriorStep, PriorStepTiming, PromoCap, PromoRule, SelectedCard, TypicalAmounts } from '../../data/schema/promo';
 
 export type LimitingCondition = 'cap' | 'minimum' | 'wrong_day' | 'none';
 
@@ -36,7 +36,7 @@ export interface RankedPurchase {
   defaultAmount: number;
   percent: number;
   cap: number | null;
-  capPeriod: PromoRule['cap_period'];
+  caps: PromoCap[];
   minimum: number | null;
   sourceUrl: string;
   retrievedAt: string;
@@ -47,6 +47,7 @@ export interface RankedPurchase {
   uncappedSavings: number;
   limitingCondition: LimitingCondition;
   priorStep: PriorStep;
+  priorStepTiming: PriorStepTiming | null;
   finePrint: string[];
   exclusions: string[];
   days: PromoRule['days'];

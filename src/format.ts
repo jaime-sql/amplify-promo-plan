@@ -33,6 +33,15 @@ export function categoryPhrase(category: string): string {
   return phrases[category] ?? `en ${category.toLowerCase()}`;
 }
 
+export function priorStepTimingWord(
+  step: string | null,
+  timing?: 'before' | 'after' | null,
+): 'Antes' | 'Después' {
+  if (timing === 'after' || timing === 'before') return timing === 'after' ? 'Después' : 'Antes';
+  if (step === 'reportar') return 'Después';
+  return 'Antes';
+}
+
 export function priorStepLabel(step: string | null): { kind: string; label: string } {
   if (step === 'reportar') return { kind: 'b-report', label: 'Reportar la compra' };
   if (step === 'inscribirse') return { kind: 'b-reg', label: 'Inscribirse' };

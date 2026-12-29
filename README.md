@@ -27,7 +27,7 @@ The first v1 commits were written without that skill, on an Amplify Gen 2 layout
 
 1. Keep only promos for the selected cards.
 2. For each day in the next 7 days, keep a promo only if `today`/`date` is inside `valid_from`–`valid_to` and the weekday is listed in `days` (an empty `days` list means every day).
-3. Real savings = `percent` of the typical amount, rounded to cents, then limited by `cap`. `cap_period` (`transaction`, `day`, `week`, `month`, `promo`) decides whether that cap resets. A monthly cap is shared by every planned purchase of the same promo in that month.
+3. Real savings = `percent` of the typical amount, rounded to cents, then limited by every entry in `caps`. Each cap has an `amount` and a `period` (`transaction`, `day`, `week`, `month`, `promo`). The calculator keeps the tightest remaining amount and subtracts the paid savings from every period cap. An empty `caps` list means no cap.
 4. If `minimum` is set and the amount is below it, savings are `$0` and the limiting condition is `minimum`.
 5. If two selected cards cover the same category and merchant on the same day, the plan keeps the card with the higher **real** savings after caps and minimums.
 6. Purchases are ranked by real savings. The hero uses today’s highest-saving purchase.
@@ -40,15 +40,17 @@ The first v1 commits were written without that skill, on an Amplify Gen 2 layout
 The app loads `data/promos.json` when that file is present and every record is real. The **Datos de ejemplo** banner stays off for that file. Until the verified dataset arrives, the app loads `data/promos.example.json` and shows the banner. When real data is present at build time, the example file is left out of the production bundle.
 
 - Schema: `data/schema/promo.schema.json` and `data/schema/promo.ts`
-- Fields: `bank`, `product`, `category`, `merchant`, `percent`, `cap`, `cap_period`, `minimum`, `days`, `valid_from`, `valid_to`, `prior_step`, `exclusions`, `source_url`, `retrieved_at`
-- `cap_period`: `transaction`, `day`, `week`, `month`, `promo`, or `null` when there is no cap
+- Fields: `bank`, `product`, `category`, `merchant`, `percent`, `caps`, `eligibility`, `minimum`, `days`, `valid_from`, `valid_to`, `prior_step`, `prior_step_timing`, `exclusions`, `source_url`, `retrieved_at`
+- `caps`: `[{ amount, period }]`. `period` is `transaction`, `day`, `week`, `month`, or `promo`. An empty list means no cap. A missing `caps` field is treated as no cap, or as the legacy single `cap` when that field is present.
+- `eligibility`: `{ all_cards, products, text }`. A promo applies to a picked card only when `all_cards` is true or `products` contains that product, matched exactly or by an alias in the same bank. Unclear eligibility is `all_cards: false` with an empty `products` list, and the promo does not apply. A missing `eligibility` field is treated as unclear.
 - `prior_step`: `reportar`, `inscribirse`, `activar`, `appointment`, `code`, or `null`
+- `prior_step_timing`: `before` or `after`. When it is missing, `reportar` defaults to after paying and the other steps default to before.
 - Every example record is flagged `"example": true`
 - Whenever example data is in use, the UI shows a visible **Datos de ejemplo** banner. Example promos are never presented as real.
 - The expanded row shows **Fuente** with the bank page link and `retrieved_at`. Exclusion text is part of the fine print.
 - Promos outside `valid_from`–`valid_to` for the current day are left out of the plan.
 
-The product picker always includes the three verified cards, plus products found in the loaded dataset. A verified front is shown for those three exact names, and for these bank-scoped aliases only: `Visa Libre Gold` (Promerica), `Visa Clásica` (BAC), `Cash Back` (Cuscatlán). Every other card uses the neutral plain template: app colors, bank and product as text, no logos. Bank-wide promo rows apply to any selected card of that bank.
+The product picker reads `data/products.json` when that file is present. Each entry has a bank, an exact name, and aliases. When the file is absent, the picker uses the three built-in verified products, plus products found in the loaded dataset. A verified front is shown for those three exact names, and for these bank-scoped aliases only: `Visa Libre Gold` (Promerica), `Visa Clásica` (BAC), `Cash Back` (Cuscatlán). `Visa Libre Gold` under Promerica shows the real Promerica Libre Gold Visa front. The same alias under another bank uses the plain template. Every other card uses the neutral plain template: app colors, bank and product as text, no logos. The step badge keeps its style; the word beside it reads **Antes** or **Después**.
 
 ## Run locally
 

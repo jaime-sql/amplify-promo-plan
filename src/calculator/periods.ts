@@ -1,7 +1,7 @@
 import type { CapPeriod } from '../../data/schema/promo';
 import { addDays, parseISODate, toISODate } from './dates';
 
-export function capPeriodKey(period: CapPeriod | undefined, date: string): string | null {
+export function capPeriodKey(period: CapPeriod | null | undefined, date: string): string | null {
   if (!period || period === 'transaction') return null;
   if (period === 'day') return date;
   if (period === 'month') return date.slice(0, 7);

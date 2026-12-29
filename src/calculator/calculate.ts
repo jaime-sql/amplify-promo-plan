@@ -1,7 +1,8 @@
-import type { PromoRule, SelectedCard } from '../../data/schema/promo';
+import type { PromoCap, PromoRule, SelectedCard } from '../../data/schema/promo';
 import { promoAppliesToCard } from '../cards/aliases';
+import { capsOf, normalizeRule, resolvePriorStepTiming } from '../data/normalize';
 import { addDays, parseISODate, toISODate } from './dates';
-import { capPeriodOf, evaluatePromo, purchaseId } from './evaluate';
+import { evaluatePromo, purchaseId, tightestCapAmount } from './evaluate';
 import { roundCents } from './money';
 import { capPeriodKey } from './periods';
 import type { CalculatorInput, DayPlan, PlanResult, RankedPurchase } from './types';
@@ -20,9 +21,7 @@ function amountFor(category: string, amounts: CalculatorInput['amounts']): numbe
 function matchingCard(rule: PromoRule, cards: SelectedCard[]): SelectedCard | null {
   const matches = cards.filter((card) => promoAppliesToCard(rule, card));
   if (!matches.length) return null;
-  const specific = matches.find(
-    (card) => promoAppliesToCard({ bank: rule.bank, product: rule.product }, card) && card.product === rule.product,
-  );
+  const specific = matches.find((card) => card.product === rule.product);
   return specific ?? matches[0];
 }
 
@@ -36,15 +35,48 @@ function betterPurchase(a: RankedPurchase, b: RankedPurchase): RankedPurchase {
 }
 
 function promoIdentity(rule: PromoRule): string {
-  return `${rule.bank}::${rule.product}::${rule.category}::${rule.merchant}::${rule.percent}::${rule.cap ?? ''}`;
+  const caps = capsOf(rule)
+    .map((cap) => `${cap.amount}:${cap.period}`)
+    .join(',');
+  return `${rule.bank}::${rule.product}::${rule.category}::${rule.merchant}::${rule.percent}::${caps}`;
+}
+
+function capMapKey(rule: PromoRule, cap: PromoCap, index: number, date: string): string | null {
+  const window = capPeriodKey(cap.period, date);
+  if (!window) return null;
+  return `${promoIdentity(rule)}::${index}::${cap.period}::${window}`;
+}
+
+function remainingFor(rule: PromoRule, date: string, used: Map<string, number>): number | null {
+  const caps = capsOf(rule);
+  if (!caps.length) return null;
+  let tightest = Number.POSITIVE_INFINITY;
+  caps.forEach((cap, index) => {
+    const key = capMapKey(rule, cap, index, date);
+    const spent = key ? (used.get(key) ?? 0) : 0;
+    const remaining = roundCents(Math.max(0, cap.amount - spent));
+    if (remaining < tightest) tightest = remaining;
+  });
+  return roundCents(tightest);
+}
+
+function consumeCaps(rule: PromoRule, date: string, savings: number, used: Map<string, number>): void {
+  if (savings <= 0) return;
+  capsOf(rule).forEach((cap, index) => {
+    const key = capMapKey(rule, cap, index, date);
+    if (!key) return;
+    used.set(key, roundCents((used.get(key) ?? 0) + savings));
+  });
 }
 
 function toPurchase(
   evaluated: ReturnType<typeof evaluatePromo>,
   defaultAmount: number,
   card: SelectedCard,
+  remainingCap: number | null,
 ): RankedPurchase {
   const { rule } = evaluated;
+  const caps = capsOf(rule);
   return {
     id: purchaseId(evaluated.date, rule.category, rule.merchant),
     date: evaluated.date,
@@ -55,14 +87,15 @@ function toPurchase(
     amount: evaluated.amount,
     defaultAmount,
     percent: rule.percent,
-    cap: rule.cap,
-    capPeriod: rule.cap_period ?? null,
+    cap: remainingCap ?? tightestCapAmount(caps),
+    caps,
     minimum: rule.minimum,
     rawSavings: evaluated.rawSavings,
     savings: evaluated.savings,
     uncappedSavings: evaluated.uncappedSavings,
     limitingCondition: evaluated.limitingCondition,
     priorStep: evaluated.priorStep,
+    priorStepTiming: resolvePriorStepTiming(rule.prior_step, rule.prior_step_timing),
     finePrint: evaluated.finePrint,
     exclusions: rule.exclusions,
     days: rule.days,
@@ -75,32 +108,11 @@ function toPurchase(
   };
 }
 
-function remainingFor(
-  rule: PromoRule,
-  date: string,
-  used: Map<string, number>,
-): number | null {
-  if (rule.cap == null) return null;
-  const period = capPeriodOf(rule);
-  const key = capPeriodKey(period, date);
-  if (!key) return rule.cap;
-  const spent = used.get(`${promoIdentity(rule)}::${key}`) ?? 0;
-  return roundCents(Math.max(0, rule.cap - spent));
-}
-
-function consumeCap(rule: PromoRule, date: string, savings: number, used: Map<string, number>): void {
-  if (rule.cap == null || savings <= 0) return;
-  const period = capPeriodOf(rule);
-  const key = capPeriodKey(period, date);
-  if (!key) return;
-  const mapKey = `${promoIdentity(rule)}::${key}`;
-  used.set(mapKey, roundCents((used.get(mapKey) ?? 0) + savings));
-}
-
 export function calculatePlan(input: CalculatorInput): PlanResult {
   const horizon = input.horizonDays ?? DEFAULT_HORIZON;
   const todayDate = parseISODate(input.today);
   const used = new Map<string, number>();
+  const rules = input.rules.map((rule) => normalizeRule(rule));
 
   const days: DayPlan[] = [];
   const all: RankedPurchase[] = [];
@@ -109,13 +121,14 @@ export function calculatePlan(input: CalculatorInput): PlanResult {
     const date = toISODate(addDays(todayDate, i));
     const bestBySlot = new Map<string, { purchase: RankedPurchase; rule: PromoRule }>();
 
-    for (const rule of input.rules) {
+    for (const rule of rules) {
       const card = matchingCard(rule, input.cards);
       if (!card) continue;
       const defaultAmount = amountFor(rule.category, input.amounts);
-      const evaluated = evaluatePromo(rule, defaultAmount, date, remainingFor(rule, date, used));
+      const remaining = remainingFor(rule, date, used);
+      const evaluated = evaluatePromo(rule, defaultAmount, date, remaining);
       if (!evaluated.applies) continue;
-      const purchase = toPurchase(evaluated, defaultAmount, card);
+      const purchase = toPurchase(evaluated, defaultAmount, card, remaining);
       const slot = `${rule.category}::${rule.merchant}`;
       const current = bestBySlot.get(slot);
       if (!current || betterPurchase(current.purchase, purchase) === purchase) {
@@ -124,7 +137,7 @@ export function calculatePlan(input: CalculatorInput): PlanResult {
     }
 
     const chosen = [...bestBySlot.values()];
-    for (const item of chosen) consumeCap(item.rule, date, item.purchase.savings, used);
+    for (const item of chosen) consumeCaps(item.rule, date, item.purchase.savings, used);
 
     const purchases = chosen
       .map((item) => item.purchase)

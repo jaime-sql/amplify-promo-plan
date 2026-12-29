@@ -1,5 +1,8 @@
-import { describe, expect, it } from 'vitest';
-import { canonicalProduct, promoAppliesToCard } from './aliases';
+import { afterEach, describe, expect, it } from 'vitest';
+import { calculatePlan } from '../calculator/calculate';
+import { canonicalProduct, promoAppliesToCard, registerCatalogAliases } from './aliases';
+import { buildCatalog } from './catalog';
+import { verifiedFaceSrc } from './faces';
 
 describe('product aliases', () => {
   it('maps the three exact aliases only within the same bank', () => {
@@ -8,25 +11,149 @@ describe('product aliases', () => {
     expect(canonicalProduct('Banco Cuscatlán', 'Cash Back')).toBe('Cuscatlán Cash Back Mastercard');
   });
 
-  it('does not fuzzy-match or apply an alias to the wrong bank', () => {
+  it('does not apply an alias to the wrong bank', () => {
     expect(canonicalProduct('BAC', 'Visa Libre Gold')).toBe('Visa Libre Gold');
     expect(canonicalProduct('Promerica', 'Visa Clasica')).toBe('Visa Clasica');
     expect(canonicalProduct('Banco Cuscatlán', 'Cash Back Mastercard')).toBe('Cash Back Mastercard');
     expect(canonicalProduct('Banco Agrícola', 'Cash Back')).toBe('Cash Back');
+    expect(canonicalProduct('Cuscatlán', 'Visa Clásica')).toBe('Visa Clásica');
+  });
+});
+
+describe('card fronts', () => {
+  it('shows the real Promerica front for the exact alias Visa Libre Gold', () => {
+    expect(verifiedFaceSrc('Promerica', 'Visa Libre Gold')).toBe('/card-faces/promerica-libre-gold-visa.svg');
+    expect(verifiedFaceSrc('Promerica', 'Promerica Libre Gold Visa')).toBe(
+      '/card-faces/promerica-libre-gold-visa.svg',
+    );
   });
 
-  it('applies a bank-wide promo to any card of that bank', () => {
+  it('uses the plain template when an alias belongs to another bank', () => {
+    expect(verifiedFaceSrc('Cuscatlán', 'Visa Clásica')).toBeNull();
+    expect(verifiedFaceSrc('BAC', 'Visa Clásica')).toBe('/card-faces/bac-credomatic-visa-clasica.svg');
+    expect(verifiedFaceSrc('Cuscatlán', 'Cash Back')).toBe('/card-faces/cuscatlan-cashback-mastercard.svg');
+  });
+});
+
+describe('eligibility', () => {
+  const card = { bank: 'Promerica', product: 'Promerica Libre Gold Visa' };
+
+  it('applies when all_cards is true', () => {
     expect(
       promoAppliesToCard(
-        { bank: 'Banco Cuscatlán', product: 'Tarjetas de Crédito y Débito CUSCATLAN' },
-        { bank: 'Cuscatlán', product: 'Cuscatlán Cash Back Mastercard' },
+        {
+          bank: 'Promerica',
+          eligibility: { all_cards: true, products: [], text: 'todas las tarjetas' },
+        },
+        card,
+      ),
+    ).toBe(true);
+  });
+
+  it('applies when products contains the picked product or its bank alias', () => {
+    expect(
+      promoAppliesToCard(
+        {
+          bank: 'Promerica',
+          eligibility: { all_cards: false, products: ['Visa Libre Gold'], text: 'Visa Libre Gold' },
+        },
+        card,
       ),
     ).toBe(true);
     expect(
       promoAppliesToCard(
-        { bank: 'Banco Agrícola', product: 'Tarjetas Black e Infinite' },
-        { bank: 'Banco Agrícola', product: 'Tarjetas de Crédito y Débito' },
+        {
+          bank: 'Promerica',
+          eligibility: {
+            all_cards: false,
+            products: ['Promerica Libre Gold Visa'],
+            text: 'Promerica Libre Gold Visa',
+          },
+        },
+        { bank: 'Promerica', product: 'Visa Libre Gold' },
+      ),
+    ).toBe(true);
+  });
+
+  it('does not apply unclear eligibility or a product from another card', () => {
+    expect(
+      promoAppliesToCard(
+        {
+          bank: 'Promerica',
+          eligibility: { all_cards: false, products: [], text: '' },
+        },
+        card,
       ),
     ).toBe(false);
+    expect(
+      promoAppliesToCard(
+        {
+          bank: 'Promerica',
+          eligibility: { all_cards: false, products: ['Otra tarjeta'], text: 'Otra tarjeta' },
+        },
+        card,
+      ),
+    ).toBe(false);
+    expect(
+      promoAppliesToCard(
+        {
+          bank: 'Cuscatlán',
+          eligibility: { all_cards: false, products: ['Visa Clásica'], text: 'Visa Clásica' },
+        },
+        { bank: 'Cuscatlán', product: 'Cuscatlán Cash Back Mastercard' },
+      ),
+    ).toBe(false);
+  });
+
+  it('does not schedule a promo whose eligibility does not cover the picked card', () => {
+    const plan = calculatePlan({
+      rules: [
+        {
+          bank: 'Promerica',
+          product: 'Tarjetas de Crédito',
+          category: 'Súper',
+          merchant: 'Súper de prueba',
+          percent: 20,
+          caps: [],
+          eligibility: { all_cards: false, products: [], text: '' },
+          minimum: null,
+          days: [],
+          valid_from: '2026-12-01',
+          valid_to: '2027-01-31',
+          prior_step: null,
+          exclusions: [],
+          source_url: 'https://example.invalid/test',
+          retrieved_at: '2026-12-29T00:00:00Z',
+        },
+      ],
+      cards: [card],
+      amounts: { Súper: 40 },
+      today: '2026-12-29',
+      horizonDays: 1,
+    });
+    expect(plan.purchases).toHaveLength(0);
+  });
+});
+
+describe('product catalog', () => {
+  afterEach(() => {
+    registerCatalogAliases([]);
+  });
+
+  it('uses the built-in three products when products.json is absent', () => {
+    const catalog = buildCatalog([], null);
+    expect(catalog.flatMap((bank) => bank.products)).toEqual([
+      'Promerica Libre Gold Visa',
+      'BAC Visa Clásica',
+      'Cuscatlán Cash Back Mastercard',
+    ]);
+  });
+
+  it('reads products.json when that catalog is present', () => {
+    const catalog = buildCatalog([], [
+      { bank: 'Banco Agrícola', name: 'Visa Infinite', aliases: ['Infinite'] },
+    ]);
+    expect(catalog).toEqual([{ bank: 'Banco Agrícola', products: ['Visa Infinite'] }]);
+    expect(canonicalProduct('Banco Agrícola', 'Infinite')).toBe('Visa Infinite');
   });
 });

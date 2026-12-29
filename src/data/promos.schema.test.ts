@@ -3,12 +3,14 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { PromoDataset, PromoRule } from '../../data/schema/promo';
 import { calculatePlan } from '../calculator';
+import { normalizeRule } from './normalize';
 
 const PROMOS_PATH = resolve('data/promos.json');
+const PRODUCTS_PATH = resolve('data/products.json');
 const SCHEMA_PATH = resolve('data/schema/promo.schema.json');
 
 const PRIOR_STEPS = new Set(['reportar', 'inscribirse', 'activar', 'appointment', 'code', null]);
-const CAP_PERIODS = new Set(['transaction', 'day', 'week', 'month', 'promo', null]);
+const CAP_PERIODS = new Set(['transaction', 'day', 'week', 'month', 'promo']);
 const WEEKDAYS = new Set(['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo']);
 
 function validateRow(row: PromoRule, index: number): string[] {
@@ -19,7 +21,6 @@ function validateRow(row: PromoRule, index: number): string[] {
     'category',
     'merchant',
     'percent',
-    'cap',
     'minimum',
     'days',
     'valid_from',
@@ -33,8 +34,11 @@ function validateRow(row: PromoRule, index: number): string[] {
     if (!(key in row)) errors.push(`row ${index}: missing ${key}`);
   }
   if (!PRIOR_STEPS.has(row.prior_step)) errors.push(`row ${index}: prior_step`);
-  if (row.cap_period !== undefined && !CAP_PERIODS.has(row.cap_period)) errors.push(`row ${index}: cap_period`);
-  if (row.cap == null && row.cap_period != null) errors.push(`row ${index}: cap_period must be null without a cap`);
+  if (row.prior_step_timing != null && row.prior_step_timing !== 'before' && row.prior_step_timing !== 'after') {
+    errors.push(`row ${index}: prior_step_timing`);
+  }
+  const normalized = normalizeRule(row);
+  if (normalized.caps.some((cap) => !CAP_PERIODS.has(cap.period))) errors.push(`row ${index}: caps`);
   if (!Array.isArray(row.days) || row.days.some((day) => !WEEKDAYS.has(day))) errors.push(`row ${index}: days`);
   if (!row.source_url || !row.retrieved_at) errors.push(`row ${index}: source`);
   return errors;
@@ -45,8 +49,12 @@ describe('verified dataset', () => {
     if (!existsSync(PROMOS_PATH)) {
       return;
     }
-    const schema = JSON.parse(readFileSync(SCHEMA_PATH, 'utf8')) as { $defs: { promo: { required: string[] } } };
-    expect(schema.$defs.promo.required).toContain('cap_period');
+    const schema = JSON.parse(readFileSync(SCHEMA_PATH, 'utf8')) as {
+      $defs: { promo: { properties: Record<string, unknown> } };
+    };
+    expect(schema.$defs.promo.properties.caps).toBeTruthy();
+    expect(schema.$defs.promo.properties.eligibility).toBeTruthy();
+    expect(schema.$defs.promo.properties.prior_step_timing).toBeTruthy();
 
     const dataset = JSON.parse(readFileSync(PROMOS_PATH, 'utf8')) as PromoDataset;
     expect(dataset.example).toBe(false);
@@ -55,14 +63,33 @@ describe('verified dataset', () => {
     const errors = dataset.promos.flatMap((row, index) => validateRow(row, index));
     expect(errors).toEqual([]);
 
-    const cards = [...new Map(dataset.promos.map((row) => [`${row.bank}::${row.product}`, { bank: row.bank, product: row.product }])).values()];
+    const cards = [
+      ...new Map(
+        dataset.promos.map((row) => [`${row.bank}::${row.product}`, { bank: row.bank, product: row.product }]),
+      ).values(),
+    ];
     const plan = calculatePlan({
-      rules: dataset.promos,
+      rules: dataset.promos.map((row) => normalizeRule(row)),
       cards,
       amounts: {},
       today: '2026-12-29',
     });
     expect(plan.today).toBe('2026-12-29');
     expect(Array.isArray(plan.purchases)).toBe(true);
+  });
+
+  it('accepts an optional products.json catalog', () => {
+    if (!existsSync(PRODUCTS_PATH)) {
+      return;
+    }
+    const file = JSON.parse(readFileSync(PRODUCTS_PATH, 'utf8')) as {
+      products: Array<{ bank: string; name: string; aliases: string[] }>;
+    };
+    expect(Array.isArray(file.products)).toBe(true);
+    for (const product of file.products) {
+      expect(product.bank.length).toBeGreaterThan(0);
+      expect(product.name.length).toBeGreaterThan(0);
+      expect(Array.isArray(product.aliases)).toBe(true);
+    }
   });
 });

@@ -32,3 +32,7 @@ amplifyconfiguration*
 .env
 .env.*
 !.env.example
+
+# Real datasets land in a later PR
+data/promos.json
+data/products.json

@@ -1,4 +1,5 @@
-import type { PromoRule } from '../../data/schema/promo';
+import type { PromoCap, PromoRule } from '../../data/schema/promo';
+import { capsOf } from '../data/normalize';
 import { compareISODate, parseISODate, weekdayName } from './dates';
 import { percentOf, roundCents } from './money';
 import type { EvaluatedPromo, LimitingCondition } from './types';
@@ -20,17 +21,11 @@ const CAP_PERIOD_LABEL: Record<string, string> = {
   promo: 'por promoción',
 };
 
-export function capPeriodOf(rule: PromoRule): NonNullable<PromoRule['cap_period']> | null {
-  if (rule.cap == null) return null;
-  return rule.cap_period ?? 'transaction';
-}
-
 export function finePrintFor(rule: PromoRule): string[] {
   const lines = [`${rule.percent}% de descuento`];
-  if (rule.cap != null) {
-    const period = capPeriodOf(rule);
-    const label = period ? CAP_PERIOD_LABEL[period] : '';
-    lines.push(`tope $${formatPlain(rule.cap)}${label ? ` ${label}` : ''}`);
+  for (const cap of capsOf(rule)) {
+    const label = CAP_PERIOD_LABEL[cap.period] ?? '';
+    lines.push(`tope $${formatPlain(cap.amount)}${label ? ` ${label}` : ''}`);
   }
   if (rule.minimum != null) lines.push(`compra mínima $${formatPlain(rule.minimum)}`);
   if (rule.days.length === 1) lines.push(`solo el ${rule.days[0]}`);
@@ -44,6 +39,11 @@ function formatPlain(n: number): string {
   return Number.isInteger(r) ? String(r) : r.toFixed(2);
 }
 
+export function tightestCapAmount(caps: PromoCap[]): number | null {
+  if (!caps.length) return null;
+  return roundCents(Math.min(...caps.map((cap) => cap.amount)));
+}
+
 export function evaluatePromo(
   rule: PromoRule,
   amount: number,
@@ -53,6 +53,7 @@ export function evaluatePromo(
   const safeAmount = roundCents(Math.max(0, amount));
   const rawSavings = percentOf(safeAmount, rule.percent);
   const finePrint = finePrintFor(rule);
+  const caps = capsOf(rule);
 
   if (!isDateInRange(date, rule) || !isValidWeekday(date, rule)) {
     return {
@@ -86,7 +87,7 @@ export function evaluatePromo(
 
   let savings = rawSavings;
   let limitingCondition: LimitingCondition = 'none';
-  const capLimit = remainingCap === undefined ? rule.cap : remainingCap;
+  const capLimit = remainingCap === undefined ? tightestCapAmount(caps) : remainingCap;
   if (capLimit != null && rawSavings > capLimit) {
     savings = roundCents(Math.max(0, capLimit));
     limitingCondition = 'cap';

@@ -136,3 +136,28 @@ npm run build
 
 No AWS API was called. `data/promos.json` was not added.
 
+## 2026-12-29 — Caps list, eligibility, and prior-step timing
+
+The aws-amplify skill was already installed. This change does not deploy and does not call AWS.
+
+Decisions:
+
+- Schema replaces the single `cap` and `cap_period` with `caps: [{ amount, period }]`. The calculator applies every entry and keeps the tightest remaining amount. A first $40-savings purchase under a $25 transaction cap plus a $25 promo cap pays $25; the next purchase pays $0.
+- `eligibility` is `{ all_cards, products, text }`. A promo applies only when `all_cards` is true or `products` names the picked card, exactly or by a same-bank alias. Unclear eligibility does not apply.
+- `prior_step_timing` is `before` or `after`. The badge word is **Antes** or **Después**. Missing timing defaults to Después for `reportar` and Antes for the other steps.
+- `data/products.json` is optional. When it is absent, the picker uses the three built-in verified products. The real promo dataset and the product catalog are not committed in this PR.
+- The loader accepts rows that omit the new fields.
+
+```text
+npm test
+# Tests  69 passed (69)
+npm run build
+# dist/ written
+```
+
+No AWS API was called. `data/promos.json` and `data/products.json` were not added.
+
+## 2026-12-29 — GitHub Actions CI
+
+Added `.github/workflows/ci.yml`. It runs on pull requests and on pushes to `main`, on `ubuntu-latest`, with Node LTS and an npm cache. Steps are `npm ci`, `npm test`, and `npm run build`. Permissions are `contents: read`. The workflow uses no secrets.
+
