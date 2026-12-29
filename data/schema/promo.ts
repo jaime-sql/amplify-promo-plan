@@ -60,6 +60,8 @@ export interface PromoRule {
   prior_step_timing?: PriorStepTiming | null;
   exclusions: string[];
   source_url: string;
+  /** Optional bank page that links to the source. Must be an https URL when present. */
+  linked_from_url?: string;
   retrieved_at: string;
   /** Must be true on every record in the example file. Real records omit this or set false. */
   example?: boolean;

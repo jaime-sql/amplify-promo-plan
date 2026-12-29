@@ -6,11 +6,15 @@ import react from '@vitejs/plugin-react';
 const realPromos = path.resolve('data/promos.json');
 
 function excludeExampleWhenReal() {
+  let exclude = false;
   return {
     name: 'exclude-example-when-real',
     enforce: 'pre' as const,
+    configResolved(config: { command: string }) {
+      exclude = config.command === 'build' && fs.existsSync(realPromos);
+    },
     resolveId(source: string) {
-      if (fs.existsSync(realPromos) && source.includes('promos.example.json')) {
+      if (exclude && source.includes('promos.example.json')) {
         return '\0excluded-example-promos';
       }
       return null;

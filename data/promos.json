@@ -1,0 +1,1411 @@
+{
+  "example": false,
+  "promos": [
+    {
+      "bank": "Banco Agrícola",
+      "product": "Tarjetas de Crédito y Débito",
+      "category": "automotriz",
+      "merchant": "Diparvel",
+      "percent": 28,
+      "caps": [],
+      "eligibility": {
+        "all_cards": false,
+        "bank_credit_cards": true,
+        "products": [],
+        "text": "Tarjetas de Crédito y Débito"
+      },
+      "minimum": null,
+      "days": [],
+      "valid_from": "2026-04-27",
+      "valid_to": "2027-04-21",
+      "prior_step": null,
+      "prior_step_timing": null,
+      "exclusions": [
+        "Solo baterías PREMIUN, CLASSIC y AGM"
+      ],
+      "source_url": "https://www.bancoagricola.com/promociones",
+      "retrieved_at": "2026-12-29T00:46:34-06:00"
+    },
+    {
+      "bank": "Banco Agrícola",
+      "product": "Tarjetas de Crédito y Débito",
+      "category": "automotriz",
+      "merchant": "Diparvel",
+      "percent": 26,
+      "caps": [],
+      "eligibility": {
+        "all_cards": false,
+        "bank_credit_cards": true,
+        "products": [],
+        "text": "Tarjetas de Crédito y Débito"
+      },
+      "minimum": null,
+      "days": [],
+      "valid_from": "2026-04-27",
+      "valid_to": "2027-04-21",
+      "prior_step": null,
+      "prior_step_timing": null,
+      "exclusions": [
+        "Solo llantas Bridgestone, Firestone y Cooper",
+        "Dependiendo de la medida de llanta"
+      ],
+      "source_url": "https://www.bancoagricola.com/promociones",
+      "retrieved_at": "2026-12-29T00:46:34-06:00"
+    },
+    {
+      "bank": "Banco Agrícola",
+      "product": "Tarjetas de Crédito y Débito",
+      "category": "automotriz",
+      "merchant": "Diparvel",
+      "percent": 35,
+      "caps": [],
+      "eligibility": {
+        "all_cards": false,
+        "bank_credit_cards": true,
+        "products": [],
+        "text": "Tarjetas de Crédito y Débito"
+      },
+      "minimum": null,
+      "days": [],
+      "valid_from": "2026-04-27",
+      "valid_to": "2027-04-21",
+      "prior_step": null,
+      "prior_step_timing": null,
+      "exclusions": [
+        "Solo llantas marca Fortune",
+        "Dependiendo de la medida de llanta"
+      ],
+      "source_url": "https://www.bancoagricola.com/promociones",
+      "retrieved_at": "2026-12-29T00:46:34-06:00"
+    },
+    {
+      "bank": "Banco Agrícola",
+      "product": "Tarjetas de Crédito y Débito",
+      "category": "automotriz",
+      "merchant": "Diparvel",
+      "percent": 40,
+      "caps": [],
+      "eligibility": {
+        "all_cards": false,
+        "bank_credit_cards": true,
+        "products": [],
+        "text": "Tarjetas de Crédito y Débito"
+      },
+      "minimum": null,
+      "days": [],
+      "valid_from": "2026-04-27",
+      "valid_to": "2027-04-21",
+      "prior_step": null,
+      "prior_step_timing": null,
+      "exclusions": [
+        "Solo Servicios de Pista"
+      ],
+      "source_url": "https://www.bancoagricola.com/promociones",
+      "retrieved_at": "2026-12-29T00:46:34-06:00"
+    },
+    {
+      "bank": "Banco Agrícola",
+      "product": "Tarjetas de Crédito y Débito",
+      "category": "automotriz",
+      "merchant": "Diparvel",
+      "percent": 35,
+      "caps": [],
+      "eligibility": {
+        "all_cards": false,
+        "bank_credit_cards": true,
+        "products": [],
+        "text": "Tarjetas de Crédito y Débito"
+      },
+      "minimum": null,
+      "days": [],
+      "valid_from": "2026-04-27",
+      "valid_to": "2027-04-21",
+      "prior_step": null,
+      "prior_step_timing": null,
+      "exclusions": [
+        "Solo lubricantes REPSOL"
+      ],
+      "source_url": "https://www.bancoagricola.com/promociones",
+      "retrieved_at": "2026-12-29T00:46:34-06:00"
+    },
+    {
+      "bank": "Banco Agrícola",
+      "product": "Tarjetas Black e Infinite",
+      "category": "salud",
+      "merchant": "Óptica La Joya",
+      "percent": 20,
+      "caps": [],
+      "eligibility": {
+        "all_cards": false,
+        "bank_credit_cards": false,
+        "products": [
+          "Black",
+          "Infinite"
+        ],
+        "text": "al pagar con tarjetas Black e Infinite"
+      },
+      "minimum": null,
+      "days": [],
+      "valid_from": "2026-08-01",
+      "valid_to": "2027-08-01",
+      "prior_step": null,
+      "prior_step_timing": null,
+      "exclusions": [
+        "Solo compra de ARO+LENTE o lentes de sol",
+        "No aplica en lentes de contacto o accesorios"
+      ],
+      "source_url": "https://www.bancoagricola.com/promociones",
+      "retrieved_at": "2026-12-29T00:46:34-06:00"
+    },
+    {
+      "bank": "Banco Agrícola",
+      "product": "Demás tarjetas de crédito y débito Mastercard Bancoagrícola",
+      "category": "salud",
+      "merchant": "Óptica La Joya",
+      "percent": 15,
+      "caps": [],
+      "eligibility": {
+        "all_cards": false,
+        "bank_credit_cards": false,
+        "products": [],
+        "text": "Demás tarjetas de crédito y débito Mastercard Bancoagrícola"
+      },
+      "minimum": null,
+      "days": [],
+      "valid_from": "2026-08-01",
+      "valid_to": "2027-08-01",
+      "prior_step": null,
+      "prior_step_timing": null,
+      "exclusions": [
+        "Solo compra de ARO+LENTE o lentes de sol",
+        "No aplica en lentes de contacto o accesorios"
+      ],
+      "source_url": "https://www.bancoagricola.com/promociones",
+      "retrieved_at": "2026-12-29T00:46:34-06:00"
+    },
+    {
+      "bank": "BAC Credomatic",
+      "product": "Tarjetas American Express® de BAC",
+      "category": "entretenimiento",
+      "merchant": "The American Express Golf Tournament 2027",
+      "percent": 20,
+      "caps": [],
+      "eligibility": {
+        "all_cards": false,
+        "bank_credit_cards": false,
+        "products": [
+          "Tarjetas American Express® de BAC"
+        ],
+        "text": "Los clientes de las Tarjetas American Express® de BAC, reciben un 20% de descuento en todas las entradas"
+      },
+      "minimum": null,
+      "days": [],
+      "valid_from": "2026-11-11",
+      "valid_to": "2027-01-18",
+      "prior_step": null,
+      "prior_step_timing": null,
+      "exclusions": [
+        "hasta agotar existencias",
+        "Las entradas revendidas quedan excluidas de esta oferta",
+        "El descuento no aplica a impuestos ni cargos adicionales",
+        "Las Tarjetas Prepagas American Express® no pueden utilizarse para la compra de entradas"
+      ],
+      "source_url": "https://mipromo.com/sv/deal/58183",
+      "retrieved_at": "2026-12-29T01:10:40-06:00",
+      "linked_from_url": "https://www.baccredomatic.com/es-sv/personas/promociones"
+    },
+    {
+      "bank": "BAC Credomatic",
+      "product": "tarjetas de crédito y débito BAC",
+      "category": "belleza",
+      "merchant": "Bnatural",
+      "percent": 30,
+      "caps": [],
+      "eligibility": {
+        "all_cards": false,
+        "bank_credit_cards": true,
+        "products": [],
+        "text": "tarjetas de crédito y débito BAC"
+      },
+      "minimum": null,
+      "days": [],
+      "valid_from": "2026-12-14",
+      "valid_to": "2027-01-15",
+      "prior_step": null,
+      "prior_step_timing": null,
+      "exclusions": [
+        "Descuento aplica únicamente en alisados orgánico y antifrizz orgánicos",
+        "Aplica únicamente en Bnatural"
+      ],
+      "source_url": "https://mipromo.com/sv/deal/58648",
+      "retrieved_at": "2026-12-29T01:03:06-06:00",
+      "linked_from_url": "https://www.baccredomatic.com/es-sv/personas/promociones"
+    },
+    {
+      "bank": "BAC Credomatic",
+      "product": "tarjeta de crédito BAC",
+      "category": "telecomunicaciones",
+      "merchant": "Movistar",
+      "percent": 20,
+      "caps": [],
+      "eligibility": {
+        "all_cards": false,
+        "bank_credit_cards": true,
+        "products": [],
+        "text": "tarjeta de crédito BAC"
+      },
+      "minimum": null,
+      "days": [],
+      "valid_from": "2026-12-15",
+      "valid_to": "2027-01-31",
+      "prior_step": "inscribirse",
+      "prior_step_timing": "before",
+      "exclusions": [
+        "Aplica únicamente a clientes pospago residencial con servicios móviles",
+        "20% de descuento único sobre el cargo básico del plan en la factura uno o dos meses posterior a la afiliación",
+        "No aplica sobre cuotas de financiamiento de equipos, servicios adicionales ni cargos por mora",
+        "Promoción para afiliaciones nuevas realizadas en BAC",
+        "Máximo 10 servicios de Movistar a incluir por tarjeta"
+      ],
+      "source_url": "https://mipromo.com/sv/deal/58786",
+      "retrieved_at": "2026-12-29T01:04:16-06:00",
+      "linked_from_url": "https://www.baccredomatic.com/es-sv/personas/promociones"
+    },
+    {
+      "bank": "Banco Cuscatlán",
+      "product": "Tarjetas de Crédito CUSCATLAN",
+      "category": "librerias",
+      "merchant": "Librerías del país",
+      "percent": 25,
+      "caps": [
+        {
+          "amount": 25,
+          "period": "promo"
+        }
+      ],
+      "eligibility": {
+        "all_cards": false,
+        "bank_credit_cards": true,
+        "products": [],
+        "text": "Tarjetas de Crédito CUSCATLAN"
+      },
+      "minimum": null,
+      "days": [],
+      "valid_from": "2027-01-08",
+      "valid_to": "2027-01-10",
+      "prior_step": "reportar",
+      "prior_step_timing": "after",
+      "exclusions": [
+        "Equivale a una compra máxima sujeta a descuento de $100.00",
+        "No participan compras con Tarjetas Corporativas ni Empresariales",
+        "No aplica para pagos con Tarjetas de Débito CUSCATLAN",
+        "Periodo de reporte de compra del 8 al 14 de enero de 2027"
+      ],
+      "source_url": "https://www.bancocuscatlan.com/tarjetas/promociones/promocion/Banco%20CUSCATLAN/14197",
+      "retrieved_at": "2026-12-29T00:43:41-06:00"
+    },
+    {
+      "bank": "Banco Cuscatlán",
+      "product": "Tarjetas de Crédito CUSCATLAN",
+      "category": "ropa",
+      "merchant": "TOTTO",
+      "percent": 30,
+      "caps": [
+        {
+          "amount": 30,
+          "period": "promo"
+        }
+      ],
+      "eligibility": {
+        "all_cards": false,
+        "bank_credit_cards": true,
+        "products": [],
+        "text": "Tarjetas de Crédito CUSCATLAN"
+      },
+      "minimum": null,
+      "days": [],
+      "valid_from": "2027-01-16",
+      "valid_to": "2027-01-16",
+      "prior_step": null,
+      "prior_step_timing": null,
+      "exclusions": [
+        "Aplica exclusivamente en productos a precio regular",
+        "Válido únicamente en puntos de venta TOTTO",
+        "No aplica en licencias de Disney, Universal y Real Madrid",
+        "No participan compras con Tarjetas Corporativas ni Empresariales",
+        "No aplica en conjunto con otras promociones o descuentos",
+        "Equivale a un monto máximo de compra sujeta a descuento de $100.00",
+        "Productos con descuento no tienen cambio ni devolución"
+      ],
+      "source_url": "https://www.bancocuscatlan.com/tarjetas/promociones/promocion/Totto/14229",
+      "retrieved_at": "2026-12-29T00:43:48-06:00"
+    },
+    {
+      "bank": "Banco Cuscatlán",
+      "product": "Tarjetas de Crédito CUSCATLAN",
+      "category": "calzado",
+      "merchant": "Zapaterías del país",
+      "percent": 25,
+      "caps": [
+        {
+          "amount": 25,
+          "period": "transaction"
+        },
+        {
+          "amount": 25,
+          "period": "promo"
+        }
+      ],
+      "eligibility": {
+        "all_cards": false,
+        "bank_credit_cards": true,
+        "products": [],
+        "text": "Tarjetas de Crédito CUSCATLAN"
+      },
+      "minimum": null,
+      "days": [],
+      "valid_from": "2027-01-09",
+      "valid_to": "2027-01-10",
+      "prior_step": "reportar",
+      "prior_step_timing": "after",
+      "exclusions": [
+        "Equivale a una compra máxima sujeta a descuento de $100.00",
+        "No participan compras con Tarjetas Corporativas ni Empresariales",
+        "No aplica para pagos con Tarjetas de Débito CUSCATLAN",
+        "Periodo de reporte de compra del 9 al 14 de enero de 2027"
+      ],
+      "source_url": "https://www.bancocuscatlan.com/tarjetas/promociones/promocion/Banco%20CUSCATLAN/14230",
+      "retrieved_at": "2026-12-29T00:43:47-06:00"
+    },
+    {
+      "bank": "Banco Cuscatlán",
+      "product": "Tarjetas de Crédito y Débito CUSCATLAN",
+      "category": "restaurantes",
+      "merchant": "Pizzeria Krisppy's",
+      "percent": 10,
+      "caps": [],
+      "eligibility": {
+        "all_cards": false,
+        "bank_credit_cards": true,
+        "products": [],
+        "text": "Tarjetas de Crédito y Débito CUSCATLAN"
+      },
+      "minimum": null,
+      "days": [],
+      "valid_from": "2026-09-22",
+      "valid_to": "2027-07-31",
+      "prior_step": null,
+      "prior_step_timing": null,
+      "exclusions": [
+        "No aplica a domicilio",
+        "No aplica en conjunto con otras promociones y descuentos",
+        "Máximo de descuento para eventos de $50.00",
+        "El mes de tu cumpleaños recibe 5% de descuento adicional (no incluido en percent)"
+      ],
+      "source_url": "https://multimedia.bancocuscatlan.com/strapi-media/BC_26_cuponera_CUSCATLAN_AGOSTO_copia_3_506f58ec9a.pdf",
+      "retrieved_at": "2026-12-29T00:44:34-06:00"
+    },
+    {
+      "bank": "Banco Cuscatlán",
+      "product": "Tarjetas de Crédito y Débito CUSCATLAN",
+      "category": "restaurantes",
+      "merchant": "Tacology",
+      "percent": 10,
+      "caps": [],
+      "eligibility": {
+        "all_cards": false,
+        "bank_credit_cards": true,
+        "products": [],
+        "text": "Tarjetas de Crédito y Débito CUSCATLAN"
+      },
+      "minimum": null,
+      "days": [],
+      "valid_from": "2026-09-22",
+      "valid_to": "2027-07-31",
+      "prior_step": null,
+      "prior_step_timing": null,
+      "exclusions": [
+        "Aplica únicamente para comer en restaurantes",
+        "No aplica para llevar, delivery ni servicio a domicilio",
+        "No aplica en conjunto con otras promociones, descuentos ni banquetes familiares"
+      ],
+      "source_url": "https://multimedia.bancocuscatlan.com/strapi-media/BC_26_cuponera_CUSCATLAN_AGOSTO_copia_3_506f58ec9a.pdf",
+      "retrieved_at": "2026-12-29T00:44:34-06:00"
+    },
+    {
+      "bank": "Banco Cuscatlán",
+      "product": "Tarjetas de Crédito y Débito CUSCATLAN",
+      "category": "restaurantes",
+      "merchant": "Olive Garden",
+      "percent": 10,
+      "caps": [],
+      "eligibility": {
+        "all_cards": false,
+        "bank_credit_cards": true,
+        "products": [],
+        "text": "Tarjetas de Crédito y Débito CUSCATLAN"
+      },
+      "minimum": null,
+      "days": [],
+      "valid_from": "2026-09-22",
+      "valid_to": "2027-07-31",
+      "prior_step": null,
+      "prior_step_timing": null,
+      "exclusions": [
+        "Aplica únicamente para comer en restaurantes",
+        "No aplica para llevar, delivery ni servicio a domicilio",
+        "No aplica en conjunto con otras promociones, descuentos ni banquetes familiares"
+      ],
+      "source_url": "https://multimedia.bancocuscatlan.com/strapi-media/BC_26_cuponera_CUSCATLAN_AGOSTO_copia_3_506f58ec9a.pdf",
+      "retrieved_at": "2026-12-29T00:44:34-06:00"
+    },
+    {
+      "bank": "Banco Cuscatlán",
+      "product": "Tarjetas de Crédito y Débito CUSCATLAN",
+      "category": "restaurantes",
+      "merchant": "Papa Johns",
+      "percent": 15,
+      "caps": [],
+      "eligibility": {
+        "all_cards": false,
+        "bank_credit_cards": true,
+        "products": [],
+        "text": "Tarjetas de Crédito y Débito CUSCATLAN"
+      },
+      "minimum": null,
+      "days": [],
+      "valid_from": "2026-09-22",
+      "valid_to": "2027-07-31",
+      "prior_step": null,
+      "prior_step_timing": null,
+      "exclusions": [
+        "Válido exclusivamente en productos a precio regular",
+        "No aplica en pedidos a domicilio, en línea (sitio web y app)",
+        "No aplica en conjunto con otras promociones o descuentos"
+      ],
+      "source_url": "https://multimedia.bancocuscatlan.com/strapi-media/BC_26_cuponera_CUSCATLAN_AGOSTO_copia_3_506f58ec9a.pdf",
+      "retrieved_at": "2026-12-29T00:44:34-06:00"
+    },
+    {
+      "bank": "Banco Cuscatlán",
+      "product": "Tarjetas de Crédito y Débito CUSCATLAN",
+      "category": "restaurantes",
+      "merchant": "Sal y Pimienta",
+      "percent": 10,
+      "caps": [],
+      "eligibility": {
+        "all_cards": false,
+        "bank_credit_cards": true,
+        "products": [],
+        "text": "Tarjetas de Crédito y Débito CUSCATLAN"
+      },
+      "minimum": null,
+      "days": [],
+      "valid_from": "2026-09-22",
+      "valid_to": "2027-07-31",
+      "prior_step": null,
+      "prior_step_timing": null,
+      "exclusions": [
+        "No aplica en cuentas separadas",
+        "No aplica descuento en delivery ni en compra de gift card",
+        "No aplica en parrilladas para compartir",
+        "No aplica en conjunto con otras promociones o descuentos"
+      ],
+      "source_url": "https://multimedia.bancocuscatlan.com/strapi-media/BC_26_cuponera_CUSCATLAN_AGOSTO_copia_3_506f58ec9a.pdf",
+      "retrieved_at": "2026-12-29T00:44:34-06:00"
+    },
+    {
+      "bank": "Banco Cuscatlán",
+      "product": "Tarjetas de Crédito y Débito CUSCATLAN",
+      "category": "restaurantes",
+      "merchant": "Cilantro Mexican Grill",
+      "percent": 10,
+      "caps": [],
+      "eligibility": {
+        "all_cards": false,
+        "bank_credit_cards": true,
+        "products": [],
+        "text": "Tarjetas de Crédito y Débito CUSCATLAN"
+      },
+      "minimum": null,
+      "days": [
+        "martes",
+        "jueves"
+      ],
+      "valid_from": "2026-09-22",
+      "valid_to": "2027-07-31",
+      "prior_step": null,
+      "prior_step_timing": null,
+      "exclusions": [
+        "Aplica exclusivamente en menú regular",
+        "No aplica en conjunto con otras promociones o descuentos"
+      ],
+      "source_url": "https://multimedia.bancocuscatlan.com/strapi-media/BC_26_cuponera_CUSCATLAN_AGOSTO_copia_3_506f58ec9a.pdf",
+      "retrieved_at": "2026-12-29T00:44:34-06:00"
+    },
+    {
+      "bank": "Banco Cuscatlán",
+      "product": "Tarjetas de Crédito y Débito CUSCATLAN",
+      "category": "restaurantes",
+      "merchant": "La Pampa",
+      "percent": 10,
+      "caps": [],
+      "eligibility": {
+        "all_cards": false,
+        "bank_credit_cards": true,
+        "products": [],
+        "text": "Tarjetas de Crédito y Débito CUSCATLAN"
+      },
+      "minimum": null,
+      "days": [],
+      "valid_from": "2026-09-22",
+      "valid_to": "2027-07-31",
+      "prior_step": null,
+      "prior_step_timing": null,
+      "exclusions": [
+        "Aplica exclusivamente en menú a precio regular",
+        "No aplica en cuentas separadas",
+        "No aplica descuento en delivery ni en compra de gift card",
+        "No aplica en parrilladas para compartir"
+      ],
+      "source_url": "https://multimedia.bancocuscatlan.com/strapi-media/BC_26_cuponera_CUSCATLAN_AGOSTO_copia_3_506f58ec9a.pdf",
+      "retrieved_at": "2026-12-29T00:44:34-06:00"
+    },
+    {
+      "bank": "Banco Cuscatlán",
+      "product": "Tarjetas de Crédito y Débito CUSCATLAN",
+      "category": "restaurantes",
+      "merchant": "Súper Marino",
+      "percent": 10,
+      "caps": [],
+      "eligibility": {
+        "all_cards": false,
+        "bank_credit_cards": true,
+        "products": [],
+        "text": "Tarjetas de Crédito y Débito CUSCATLAN"
+      },
+      "minimum": null,
+      "days": [
+        "martes"
+      ],
+      "valid_from": "2026-09-22",
+      "valid_to": "2027-07-31",
+      "prior_step": null,
+      "prior_step_timing": null,
+      "exclusions": [
+        "Aplica en categoría ceviches y cocteles",
+        "No aplica en las fechas 15 de septiembre de 2026 y 23 de marzo de 2027",
+        "No aplica en conjunto con otras promociones y descuentos"
+      ],
+      "source_url": "https://multimedia.bancocuscatlan.com/strapi-media/BC_26_cuponera_CUSCATLAN_AGOSTO_copia_3_506f58ec9a.pdf",
+      "retrieved_at": "2026-12-29T00:44:34-06:00"
+    },
+    {
+      "bank": "Banco Cuscatlán",
+      "product": "Tarjetas de Crédito y Débito CUSCATLAN",
+      "category": "restaurantes",
+      "merchant": "Soho",
+      "percent": 10,
+      "caps": [],
+      "eligibility": {
+        "all_cards": false,
+        "bank_credit_cards": true,
+        "products": [],
+        "text": "Tarjetas de Crédito y Débito CUSCATLAN"
+      },
+      "minimum": null,
+      "days": [],
+      "valid_from": "2026-09-22",
+      "valid_to": "2027-07-31",
+      "prior_step": null,
+      "prior_step_timing": null,
+      "exclusions": [
+        "Aplica únicamente para comer en restaurantes",
+        "No aplica para llevar, delivery ni servicio a domicilio"
+      ],
+      "source_url": "https://multimedia.bancocuscatlan.com/strapi-media/BC_26_cuponera_CUSCATLAN_AGOSTO_copia_3_506f58ec9a.pdf",
+      "retrieved_at": "2026-12-29T00:44:34-06:00"
+    },
+    {
+      "bank": "Banco Cuscatlán",
+      "product": "Tarjetas de Crédito y Débito CUSCATLAN",
+      "category": "restaurantes",
+      "merchant": "Ribs & Bones",
+      "percent": 10,
+      "caps": [],
+      "eligibility": {
+        "all_cards": false,
+        "bank_credit_cards": true,
+        "products": [],
+        "text": "Tarjetas de Crédito y Débito CUSCATLAN"
+      },
+      "minimum": null,
+      "days": [],
+      "valid_from": "2026-09-22",
+      "valid_to": "2027-07-31",
+      "prior_step": null,
+      "prior_step_timing": null,
+      "exclusions": [
+        "Aplica únicamente para comer en restaurantes",
+        "No aplica para llevar, delivery ni servicio a domicilio"
+      ],
+      "source_url": "https://multimedia.bancocuscatlan.com/strapi-media/BC_26_cuponera_CUSCATLAN_AGOSTO_copia_3_506f58ec9a.pdf",
+      "retrieved_at": "2026-12-29T00:44:34-06:00"
+    },
+    {
+      "bank": "Banco Cuscatlán",
+      "product": "Tarjetas de Crédito y Débito CUSCATLAN",
+      "category": "restaurantes",
+      "merchant": "Wings",
+      "percent": 10,
+      "caps": [],
+      "eligibility": {
+        "all_cards": false,
+        "bank_credit_cards": true,
+        "products": [],
+        "text": "Tarjetas de Crédito y Débito CUSCATLAN"
+      },
+      "minimum": null,
+      "days": [],
+      "valid_from": "2026-09-22",
+      "valid_to": "2027-07-31",
+      "prior_step": null,
+      "prior_step_timing": null,
+      "exclusions": [
+        "Aplica únicamente para comer en restaurantes",
+        "No aplica para llevar, delivery ni servicio a domicilio"
+      ],
+      "source_url": "https://multimedia.bancocuscatlan.com/strapi-media/BC_26_cuponera_CUSCATLAN_AGOSTO_copia_3_506f58ec9a.pdf",
+      "retrieved_at": "2026-12-29T00:44:34-06:00"
+    },
+    {
+      "bank": "Banco Cuscatlán",
+      "product": "Tarjetas de Crédito y Débito CUSCATLAN",
+      "category": "restaurantes",
+      "merchant": "Benihana",
+      "percent": 10,
+      "caps": [],
+      "eligibility": {
+        "all_cards": false,
+        "bank_credit_cards": true,
+        "products": [],
+        "text": "Tarjetas de Crédito y Débito CUSCATLAN"
+      },
+      "minimum": null,
+      "days": [],
+      "valid_from": "2026-09-22",
+      "valid_to": "2027-07-31",
+      "prior_step": null,
+      "prior_step_timing": null,
+      "exclusions": [
+        "Aplica únicamente para comer en restaurantes",
+        "No aplica para llevar, delivery ni servicio a domicilio"
+      ],
+      "source_url": "https://multimedia.bancocuscatlan.com/strapi-media/BC_26_cuponera_CUSCATLAN_AGOSTO_copia_3_506f58ec9a.pdf",
+      "retrieved_at": "2026-12-29T00:44:34-06:00"
+    },
+    {
+      "bank": "Banco Cuscatlán",
+      "product": "Tarjetas de Crédito y Débito CUSCATLAN",
+      "category": "cafeteria",
+      "merchant": "The Coffee Cup",
+      "percent": 10,
+      "caps": [],
+      "eligibility": {
+        "all_cards": false,
+        "bank_credit_cards": true,
+        "products": [],
+        "text": "Tarjetas de Crédito y Débito CUSCATLAN"
+      },
+      "minimum": null,
+      "days": [],
+      "valid_from": "2026-09-22",
+      "valid_to": "2027-07-31",
+      "prior_step": null,
+      "prior_step_timing": null,
+      "exclusions": [
+        "Aplica exclusivamente en bebidas a base de café",
+        "Descuento aplica en una sola bebida (la de menor valor)",
+        "No aplica servicio a domicilio",
+        "No aplica en sucursal The Coffee Cup Aeropuerto",
+        "No aplica en ferias, eventos, bares móviles ni The Coffee Cup \"ON THE GO\""
+      ],
+      "source_url": "https://multimedia.bancocuscatlan.com/strapi-media/BC_26_cuponera_CUSCATLAN_AGOSTO_copia_3_506f58ec9a.pdf",
+      "retrieved_at": "2026-12-29T00:44:34-06:00"
+    },
+    {
+      "bank": "Banco Cuscatlán",
+      "product": "Tarjetas de Crédito y Débito CUSCATLAN",
+      "category": "restaurantes",
+      "merchant": "La Burrata",
+      "percent": 10,
+      "caps": [],
+      "eligibility": {
+        "all_cards": false,
+        "bank_credit_cards": true,
+        "products": [],
+        "text": "Tarjetas de Crédito y Débito CUSCATLAN"
+      },
+      "minimum": null,
+      "days": [],
+      "valid_from": "2026-09-22",
+      "valid_to": "2027-07-31",
+      "prior_step": null,
+      "prior_step_timing": null,
+      "exclusions": [
+        "Válido en menú almuerzo y cena",
+        "No aplica en conjunto con otras promociones o descuentos"
+      ],
+      "source_url": "https://multimedia.bancocuscatlan.com/strapi-media/BC_26_cuponera_CUSCATLAN_AGOSTO_copia_3_506f58ec9a.pdf",
+      "retrieved_at": "2026-12-29T00:44:34-06:00"
+    },
+    {
+      "bank": "Banco Cuscatlán",
+      "product": "Tarjetas de Crédito y Débito CUSCATLAN",
+      "category": "restaurantes",
+      "merchant": "Bennigan's",
+      "percent": 10,
+      "caps": [],
+      "eligibility": {
+        "all_cards": false,
+        "bank_credit_cards": true,
+        "products": [],
+        "text": "Tarjetas de Crédito y Débito CUSCATLAN"
+      },
+      "minimum": null,
+      "days": [],
+      "valid_from": "2026-09-22",
+      "valid_to": "2027-07-31",
+      "prior_step": null,
+      "prior_step_timing": null,
+      "exclusions": [
+        "Aplica únicamente para comer en restaurantes",
+        "No aplica para llevar, delivery ni servicio a domicilio"
+      ],
+      "source_url": "https://multimedia.bancocuscatlan.com/strapi-media/BC_26_cuponera_CUSCATLAN_AGOSTO_copia_3_506f58ec9a.pdf",
+      "retrieved_at": "2026-12-29T00:44:34-06:00"
+    },
+    {
+      "bank": "Banco Cuscatlán",
+      "product": "Tarjetas de Crédito y Débito CUSCATLAN",
+      "category": "restaurantes",
+      "merchant": "Los Ranchos",
+      "percent": 50,
+      "caps": [],
+      "eligibility": {
+        "all_cards": false,
+        "bank_credit_cards": true,
+        "products": [],
+        "text": "Tarjetas de Crédito y Débito CUSCATLAN"
+      },
+      "minimum": null,
+      "days": [
+        "martes",
+        "miércoles",
+        "jueves",
+        "viernes"
+      ],
+      "valid_from": "2026-09-22",
+      "valid_to": "2027-07-31",
+      "prior_step": null,
+      "prior_step_timing": null,
+      "exclusions": [
+        "Aplica solo sobre el desayuno de menor valor entre los dos ordenados",
+        "No aplica en compras de un solo desayuno",
+        "Horario 7:00 a.m. a 11:00 a.m.",
+        "No aplica en propina, días feriados, reservas de salón privado"
+      ],
+      "source_url": "https://multimedia.bancocuscatlan.com/strapi-media/BC_26_cuponera_CUSCATLAN_AGOSTO_copia_3_506f58ec9a.pdf",
+      "retrieved_at": "2026-12-29T00:44:34-06:00"
+    },
+    {
+      "bank": "Banco Cuscatlán",
+      "product": "Tarjetas de Crédito y Débito CUSCATLAN",
+      "category": "restaurantes",
+      "merchant": "Tony Roma's",
+      "percent": 10,
+      "caps": [],
+      "eligibility": {
+        "all_cards": false,
+        "bank_credit_cards": true,
+        "products": [],
+        "text": "Tarjetas de Crédito y Débito CUSCATLAN"
+      },
+      "minimum": null,
+      "days": [],
+      "valid_from": "2026-09-22",
+      "valid_to": "2027-07-31",
+      "prior_step": null,
+      "prior_step_timing": null,
+      "exclusions": [
+        "Aplica únicamente para comer en restaurantes",
+        "No aplica para llevar, delivery ni servicio a domicilio"
+      ],
+      "source_url": "https://multimedia.bancocuscatlan.com/strapi-media/BC_26_cuponera_CUSCATLAN_AGOSTO_copia_3_506f58ec9a.pdf",
+      "retrieved_at": "2026-12-29T00:44:34-06:00"
+    },
+    {
+      "bank": "Banco Cuscatlán",
+      "product": "Tarjetas de Crédito y Débito CUSCATLAN",
+      "category": "ropa",
+      "merchant": "April Store",
+      "percent": 25,
+      "caps": [],
+      "eligibility": {
+        "all_cards": false,
+        "bank_credit_cards": true,
+        "products": [],
+        "text": "Tarjetas de Crédito y Débito CUSCATLAN"
+      },
+      "minimum": null,
+      "days": [
+        "lunes",
+        "martes"
+      ],
+      "valid_from": "2026-09-22",
+      "valid_to": "2027-07-31",
+      "prior_step": null,
+      "prior_step_timing": null,
+      "exclusions": [
+        "Aplica exclusivamente en nueva colección",
+        "No aplica en cambios ni devoluciones",
+        "No aplica en conjunto con otras promociones o descuentos"
+      ],
+      "source_url": "https://multimedia.bancocuscatlan.com/strapi-media/BC_26_cuponera_CUSCATLAN_AGOSTO_copia_3_506f58ec9a.pdf",
+      "retrieved_at": "2026-12-29T00:44:34-06:00"
+    },
+    {
+      "bank": "Banco Cuscatlán",
+      "product": "Tarjetas de Crédito y Débito CUSCATLAN",
+      "category": "calzado",
+      "merchant": "Payless",
+      "percent": 20,
+      "caps": [],
+      "eligibility": {
+        "all_cards": false,
+        "bank_credit_cards": true,
+        "products": [],
+        "text": "Tarjetas de Crédito y Débito CUSCATLAN"
+      },
+      "minimum": null,
+      "days": [],
+      "valid_from": "2026-09-22",
+      "valid_to": "2027-07-31",
+      "prior_step": null,
+      "prior_step_timing": null,
+      "exclusions": [
+        "Aplica exclusivamente en calzado de niños a precio regular",
+        "Válido únicamente en tienda física",
+        "No aplica en conjunto con otras promociones o descuentos"
+      ],
+      "source_url": "https://multimedia.bancocuscatlan.com/strapi-media/BC_26_cuponera_CUSCATLAN_AGOSTO_copia_3_506f58ec9a.pdf",
+      "retrieved_at": "2026-12-29T00:44:34-06:00"
+    },
+    {
+      "bank": "Banco Cuscatlán",
+      "product": "Tarjetas de Crédito y Débito CUSCATLAN",
+      "category": "ropa",
+      "merchant": "LUHO",
+      "percent": 10,
+      "caps": [],
+      "eligibility": {
+        "all_cards": false,
+        "bank_credit_cards": true,
+        "products": [],
+        "text": "Tarjetas de Crédito y Débito CUSCATLAN"
+      },
+      "minimum": null,
+      "days": [],
+      "valid_from": "2026-09-22",
+      "valid_to": "2027-07-31",
+      "prior_step": null,
+      "prior_step_timing": null,
+      "exclusions": [
+        "No aplica en LUHO Rental, trajes y accesorios",
+        "No aplica en conjunto con otras promociones o descuentos"
+      ],
+      "source_url": "https://multimedia.bancocuscatlan.com/strapi-media/BC_26_cuponera_CUSCATLAN_AGOSTO_copia_3_506f58ec9a.pdf",
+      "retrieved_at": "2026-12-29T00:44:34-06:00"
+    },
+    {
+      "bank": "Banco Cuscatlán",
+      "product": "Tarjetas de Crédito y Débito CUSCATLAN",
+      "category": "calzado",
+      "merchant": "Dilipic",
+      "percent": 10,
+      "caps": [],
+      "eligibility": {
+        "all_cards": false,
+        "bank_credit_cards": true,
+        "products": [],
+        "text": "Tarjetas de Crédito y Débito CUSCATLAN"
+      },
+      "minimum": null,
+      "days": [],
+      "valid_from": "2026-09-22",
+      "valid_to": "2027-07-31",
+      "prior_step": null,
+      "prior_step_timing": null,
+      "exclusions": [
+        "Solo accesorios y calzado marca JORGE BISCHOFF"
+      ],
+      "source_url": "https://multimedia.bancocuscatlan.com/strapi-media/BC_26_cuponera_CUSCATLAN_AGOSTO_copia_3_506f58ec9a.pdf",
+      "retrieved_at": "2026-12-29T00:44:34-06:00"
+    },
+    {
+      "bank": "Banco Cuscatlán",
+      "product": "Tarjetas de Crédito y Débito CUSCATLAN",
+      "category": "calzado",
+      "merchant": "Dilipic",
+      "percent": 20,
+      "caps": [],
+      "eligibility": {
+        "all_cards": false,
+        "bank_credit_cards": true,
+        "products": [],
+        "text": "Tarjetas de Crédito y Débito CUSCATLAN"
+      },
+      "minimum": null,
+      "days": [],
+      "valid_from": "2026-09-22",
+      "valid_to": "2027-07-31",
+      "prior_step": null,
+      "prior_step_timing": null,
+      "exclusions": [
+        "Solo calzados marca PICCADILY, BEBECÉ, RAMARIM y carteras importadas y marca RAFITTHY"
+      ],
+      "source_url": "https://multimedia.bancocuscatlan.com/strapi-media/BC_26_cuponera_CUSCATLAN_AGOSTO_copia_3_506f58ec9a.pdf",
+      "retrieved_at": "2026-12-29T00:44:34-06:00"
+    },
+    {
+      "bank": "Banco Cuscatlán",
+      "product": "Tarjetas de Crédito y Débito CUSCATLAN",
+      "category": "ropa",
+      "merchant": "Lili Pink",
+      "percent": 30,
+      "caps": [],
+      "eligibility": {
+        "all_cards": false,
+        "bank_credit_cards": true,
+        "products": [],
+        "text": "Tarjetas de Crédito y Débito CUSCATLAN"
+      },
+      "minimum": 35,
+      "days": [],
+      "valid_from": "2026-09-22",
+      "valid_to": "2027-07-31",
+      "prior_step": null,
+      "prior_step_timing": null,
+      "exclusions": [
+        "Aplica un descuento por factura",
+        "No aplica en conjunto con otras promociones o descuentos"
+      ],
+      "source_url": "https://multimedia.bancocuscatlan.com/strapi-media/BC_26_cuponera_CUSCATLAN_AGOSTO_copia_3_506f58ec9a.pdf",
+      "retrieved_at": "2026-12-29T00:44:34-06:00"
+    },
+    {
+      "bank": "Banco Cuscatlán",
+      "product": "Tarjetas de Crédito y Débito CUSCATLAN",
+      "category": "belleza",
+      "merchant": "Bnatural",
+      "percent": 15,
+      "caps": [],
+      "eligibility": {
+        "all_cards": false,
+        "bank_credit_cards": true,
+        "products": [],
+        "text": "Tarjetas de Crédito y Débito CUSCATLAN"
+      },
+      "minimum": null,
+      "days": [],
+      "valid_from": "2026-09-22",
+      "valid_to": "2027-07-31",
+      "prior_step": "appointment",
+      "prior_step_timing": "before",
+      "exclusions": [
+        "Solo Servicios de Color Orgánicos a precio regular"
+      ],
+      "source_url": "https://multimedia.bancocuscatlan.com/strapi-media/BC_26_cuponera_CUSCATLAN_AGOSTO_copia_3_506f58ec9a.pdf",
+      "retrieved_at": "2026-12-29T00:44:34-06:00"
+    },
+    {
+      "bank": "Banco Cuscatlán",
+      "product": "Tarjetas de Crédito y Débito CUSCATLAN",
+      "category": "belleza",
+      "merchant": "Bnatural",
+      "percent": 20,
+      "caps": [],
+      "eligibility": {
+        "all_cards": false,
+        "bank_credit_cards": true,
+        "products": [],
+        "text": "Tarjetas de Crédito y Débito CUSCATLAN"
+      },
+      "minimum": null,
+      "days": [],
+      "valid_from": "2026-09-22",
+      "valid_to": "2027-07-31",
+      "prior_step": "appointment",
+      "prior_step_timing": "before",
+      "exclusions": [
+        "Solo Alisados Orgánicos a precio regular"
+      ],
+      "source_url": "https://multimedia.bancocuscatlan.com/strapi-media/BC_26_cuponera_CUSCATLAN_AGOSTO_copia_3_506f58ec9a.pdf",
+      "retrieved_at": "2026-12-29T00:44:34-06:00"
+    },
+    {
+      "bank": "Banco Cuscatlán",
+      "product": "Tarjetas de Crédito y Débito CUSCATLAN",
+      "category": "belleza",
+      "merchant": "Petite The Nail Atelier",
+      "percent": 15,
+      "caps": [],
+      "eligibility": {
+        "all_cards": false,
+        "bank_credit_cards": true,
+        "products": [],
+        "text": "Tarjetas de Crédito y Débito CUSCATLAN"
+      },
+      "minimum": null,
+      "days": [
+        "lunes",
+        "martes",
+        "miércoles",
+        "jueves",
+        "viernes"
+      ],
+      "valid_from": "2026-09-22",
+      "valid_to": "2027-07-31",
+      "prior_step": null,
+      "prior_step_timing": null,
+      "exclusions": [
+        "Válido exclusivamente en servicio de Manicure Express+Esmalte permanente"
+      ],
+      "source_url": "https://multimedia.bancocuscatlan.com/strapi-media/BC_26_cuponera_CUSCATLAN_AGOSTO_copia_3_506f58ec9a.pdf",
+      "retrieved_at": "2026-12-29T00:44:34-06:00"
+    },
+    {
+      "bank": "Banco Cuscatlán",
+      "product": "Tarjetas de Crédito y Débito CUSCATLAN",
+      "category": "gimnasio",
+      "merchant": "Body Impact",
+      "percent": 50,
+      "caps": [],
+      "eligibility": {
+        "all_cards": false,
+        "bank_credit_cards": true,
+        "products": [],
+        "text": "Tarjetas de Crédito y Débito CUSCATLAN"
+      },
+      "minimum": null,
+      "days": [],
+      "valid_from": "2026-09-22",
+      "valid_to": "2027-07-31",
+      "prior_step": null,
+      "prior_step_timing": null,
+      "exclusions": [
+        "Aplica exclusivamente en pago de matrícula anual"
+      ],
+      "source_url": "https://multimedia.bancocuscatlan.com/strapi-media/BC_26_cuponera_CUSCATLAN_AGOSTO_copia_3_506f58ec9a.pdf",
+      "retrieved_at": "2026-12-29T00:44:34-06:00"
+    },
+    {
+      "bank": "Banco Cuscatlán",
+      "product": "Tarjetas de Crédito y Débito CUSCATLAN",
+      "category": "gimnasio",
+      "merchant": "Body Impact",
+      "percent": 25,
+      "caps": [],
+      "eligibility": {
+        "all_cards": false,
+        "bank_credit_cards": true,
+        "products": [],
+        "text": "Tarjetas de Crédito y Débito CUSCATLAN"
+      },
+      "minimum": null,
+      "days": [],
+      "valid_from": "2026-09-22",
+      "valid_to": "2027-07-31",
+      "prior_step": null,
+      "prior_step_timing": null,
+      "exclusions": [
+        "Solo Plan Max",
+        "Sucursal La Joya"
+      ],
+      "source_url": "https://multimedia.bancocuscatlan.com/strapi-media/BC_26_cuponera_CUSCATLAN_AGOSTO_copia_3_506f58ec9a.pdf",
+      "retrieved_at": "2026-12-29T00:44:34-06:00"
+    },
+    {
+      "bank": "Banco Cuscatlán",
+      "product": "Tarjetas de Crédito y Débito CUSCATLAN",
+      "category": "gimnasio",
+      "merchant": "Body Impact",
+      "percent": 10,
+      "caps": [],
+      "eligibility": {
+        "all_cards": false,
+        "bank_credit_cards": true,
+        "products": [],
+        "text": "Tarjetas de Crédito y Débito CUSCATLAN"
+      },
+      "minimum": null,
+      "days": [],
+      "valid_from": "2026-09-22",
+      "valid_to": "2027-07-31",
+      "prior_step": null,
+      "prior_step_timing": null,
+      "exclusions": [
+        "Solo Plan Start",
+        "Sucursal La Joya"
+      ],
+      "source_url": "https://multimedia.bancocuscatlan.com/strapi-media/BC_26_cuponera_CUSCATLAN_AGOSTO_copia_3_506f58ec9a.pdf",
+      "retrieved_at": "2026-12-29T00:44:34-06:00"
+    },
+    {
+      "bank": "Banco Cuscatlán",
+      "product": "Tarjetas de Crédito y Débito CUSCATLAN",
+      "category": "gimnasio",
+      "merchant": "Revolution Pilates Studio",
+      "percent": 50,
+      "caps": [],
+      "eligibility": {
+        "all_cards": false,
+        "bank_credit_cards": true,
+        "products": [],
+        "text": "Tarjetas de Crédito y Débito CUSCATLAN"
+      },
+      "minimum": null,
+      "days": [],
+      "valid_from": "2026-09-22",
+      "valid_to": "2027-07-31",
+      "prior_step": null,
+      "prior_step_timing": null,
+      "exclusions": [
+        "Solo paquetes mensuales CORE y POWER MODE",
+        "No aplica en membresía ni otros paquetes"
+      ],
+      "source_url": "https://multimedia.bancocuscatlan.com/strapi-media/BC_26_cuponera_CUSCATLAN_AGOSTO_copia_3_506f58ec9a.pdf",
+      "retrieved_at": "2026-12-29T00:44:34-06:00"
+    },
+    {
+      "bank": "Banco Cuscatlán",
+      "product": "Tarjetas de Crédito y Débito CUSCATLAN",
+      "category": "otros",
+      "merchant": "Tupreciosv",
+      "percent": 10,
+      "caps": [],
+      "eligibility": {
+        "all_cards": false,
+        "bank_credit_cards": true,
+        "products": [],
+        "text": "Tarjetas de Crédito y Débito CUSCATLAN"
+      },
+      "minimum": null,
+      "days": [],
+      "valid_from": "2026-09-22",
+      "valid_to": "2027-07-31",
+      "prior_step": "code",
+      "prior_step_timing": "before",
+      "exclusions": [
+        "Válido exclusivamente en categoría favoritos a precio regular"
+      ],
+      "source_url": "https://multimedia.bancocuscatlan.com/strapi-media/BC_26_cuponera_CUSCATLAN_AGOSTO_copia_3_506f58ec9a.pdf",
+      "retrieved_at": "2026-12-29T00:44:34-06:00"
+    },
+    {
+      "bank": "Banco Cuscatlán",
+      "product": "Tarjetas de Crédito y Débito CUSCATLAN",
+      "category": "hoteles",
+      "merchant": "1961 Los Naranjos Hotel",
+      "percent": 10,
+      "caps": [],
+      "eligibility": {
+        "all_cards": false,
+        "bank_credit_cards": true,
+        "products": [],
+        "text": "Tarjetas de Crédito y Débito CUSCATLAN"
+      },
+      "minimum": null,
+      "days": [],
+      "valid_from": "2026-09-22",
+      "valid_to": "2027-07-31",
+      "prior_step": null,
+      "prior_step_timing": null,
+      "exclusions": [
+        "Solo estadías desde una noche"
+      ],
+      "source_url": "https://multimedia.bancocuscatlan.com/strapi-media/BC_26_cuponera_CUSCATLAN_AGOSTO_copia_3_506f58ec9a.pdf",
+      "retrieved_at": "2026-12-29T00:44:34-06:00"
+    },
+    {
+      "bank": "Banco Cuscatlán",
+      "product": "Tarjetas de Crédito y Débito CUSCATLAN",
+      "category": "restaurantes",
+      "merchant": "1961 Los Naranjos Hotel",
+      "percent": 10,
+      "caps": [],
+      "eligibility": {
+        "all_cards": false,
+        "bank_credit_cards": true,
+        "products": [],
+        "text": "Tarjetas de Crédito y Débito CUSCATLAN"
+      },
+      "minimum": null,
+      "days": [],
+      "valid_from": "2026-09-22",
+      "valid_to": "2027-07-31",
+      "prior_step": null,
+      "prior_step_timing": null,
+      "exclusions": [
+        "En restaurante aplica en menú a precio regular"
+      ],
+      "source_url": "https://multimedia.bancocuscatlan.com/strapi-media/BC_26_cuponera_CUSCATLAN_AGOSTO_copia_3_506f58ec9a.pdf",
+      "retrieved_at": "2026-12-29T00:44:34-06:00"
+    },
+    {
+      "bank": "Banco Cuscatlán",
+      "product": "Tarjetas de Crédito y Débito CUSCATLAN",
+      "category": "restaurantes",
+      "merchant": "Allá Arriba",
+      "percent": 10,
+      "caps": [],
+      "eligibility": {
+        "all_cards": false,
+        "bank_credit_cards": true,
+        "products": [],
+        "text": "Tarjetas de Crédito y Débito CUSCATLAN"
+      },
+      "minimum": null,
+      "days": [],
+      "valid_from": "2026-09-22",
+      "valid_to": "2027-07-31",
+      "prior_step": null,
+      "prior_step_timing": null,
+      "exclusions": [
+        "Solo consumo en restaurante"
+      ],
+      "source_url": "https://multimedia.bancocuscatlan.com/strapi-media/BC_26_cuponera_CUSCATLAN_AGOSTO_copia_3_506f58ec9a.pdf",
+      "retrieved_at": "2026-12-29T00:44:34-06:00"
+    },
+    {
+      "bank": "Banco Cuscatlán",
+      "product": "Tarjetas de Crédito y Débito CUSCATLAN",
+      "category": "hogar",
+      "merchant": "Koncepto",
+      "percent": 10,
+      "caps": [
+        {
+          "amount": 80,
+          "period": "day"
+        }
+      ],
+      "eligibility": {
+        "all_cards": false,
+        "bank_credit_cards": true,
+        "products": [],
+        "text": "Tarjetas de Crédito y Débito CUSCATLAN"
+      },
+      "minimum": null,
+      "days": [
+        "miércoles",
+        "viernes"
+      ],
+      "valid_from": "2026-09-22",
+      "valid_to": "2027-07-31",
+      "prior_step": null,
+      "prior_step_timing": null,
+      "exclusions": [
+        "Solo muebles, productos a precio regular",
+        "No aplica en producto nuevo o recién ingresado",
+        "No aplica para marcas nacionales ni certificados de regalo"
+      ],
+      "source_url": "https://multimedia.bancocuscatlan.com/strapi-media/BC_26_cuponera_CUSCATLAN_AGOSTO_copia_3_506f58ec9a.pdf",
+      "retrieved_at": "2026-12-29T00:44:34-06:00"
+    },
+    {
+      "bank": "Banco Cuscatlán",
+      "product": "Tarjetas de Crédito y Débito CUSCATLAN",
+      "category": "hogar",
+      "merchant": "Koncepto",
+      "percent": 20,
+      "caps": [],
+      "eligibility": {
+        "all_cards": false,
+        "bank_credit_cards": true,
+        "products": [],
+        "text": "Tarjetas de Crédito y Débito CUSCATLAN"
+      },
+      "minimum": null,
+      "days": [],
+      "valid_from": "2026-09-22",
+      "valid_to": "2027-07-31",
+      "prior_step": null,
+      "prior_step_timing": null,
+      "exclusions": [
+        "Toda la tienda excepto muebles"
+      ],
+      "source_url": "https://multimedia.bancocuscatlan.com/strapi-media/BC_26_cuponera_CUSCATLAN_AGOSTO_copia_3_506f58ec9a.pdf",
+      "retrieved_at": "2026-12-29T00:44:34-06:00"
+    },
+    {
+      "bank": "Banco Cuscatlán",
+      "product": "Tarjetas de Crédito y Débito CUSCATLAN",
+      "category": "floristeria",
+      "merchant": "Pecke's",
+      "percent": 10,
+      "caps": [],
+      "eligibility": {
+        "all_cards": false,
+        "bank_credit_cards": true,
+        "products": [],
+        "text": "Tarjetas de Crédito y Débito CUSCATLAN"
+      },
+      "minimum": null,
+      "days": [],
+      "valid_from": "2026-09-22",
+      "valid_to": "2027-07-31",
+      "prior_step": null,
+      "prior_step_timing": null,
+      "exclusions": [
+        "Solo sucursal física Metrocentro San Salvador, 7.ª Etapa",
+        "Solo ramos de línea premium de 6 o 12 rosas ecuatorianas",
+        "No aplica en fechas del 5 al 20 de febrero, 1 al 15 de mayo, ni en temporadas de flores amarillas"
+      ],
+      "source_url": "https://multimedia.bancocuscatlan.com/strapi-media/BC_26_cuponera_CUSCATLAN_AGOSTO_copia_3_506f58ec9a.pdf",
+      "retrieved_at": "2026-12-29T00:44:34-06:00"
+    },
+    {
+      "bank": "Promerica",
+      "product": "Tarjeta de Crédito o Débito de Banco Promerica",
+      "category": "restaurantes",
+      "merchant": "Courtyard y Fairfield by Marriott San Salvador",
+      "percent": 25,
+      "caps": [
+        {
+          "amount": 25,
+          "period": "card"
+        }
+      ],
+      "eligibility": {
+        "all_cards": false,
+        "bank_credit_cards": true,
+        "products": [],
+        "text": "Tarjeta de Crédito o Débito de Banco Promerica"
+      },
+      "minimum": null,
+      "days": [],
+      "valid_from": "2026-12-01",
+      "valid_to": "2027-02-28",
+      "prior_step": null,
+      "prior_step_timing": null,
+      "exclusions": [
+        "Aplica en menú a precio regular para consumo en restaurante",
+        "Aplica 1 transacción por Tarjeta Promerica",
+        "No aplica con otras promociones o descuentos vigentes",
+        "No es canjeable por dinero en efectivo"
+      ],
+      "source_url": "https://solucionesdigitales.promerica.com.sv/meapuntocomercios/fairfield-y-courtyard",
+      "retrieved_at": "2026-12-29T00:40:34-06:00"
+    }
+  ]
+}
