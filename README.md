@@ -6,6 +6,12 @@ Selections and typical amounts stay in `localStorage` in this browser.
 
 This repository is the v1 static front end for the AWS Amplify **Your Ideas** hackathon.
 
+## Built with
+
+Promo Plan is built with **AWS Amplify Gen 3** and the **aws-amplify skill (v3)** from the AWS Agent Toolkit. The proof is in [docs/build-journal.md](docs/build-journal.md).
+
+The first v1 commits were written without that skill, on an Amplify Gen 2 layout (`amplify/backend.ts`, `@aws-amplify/backend`). The Gen 3 conversion and everything after it use the skill.
+
 ## How the calculator works
 
 `src/calculator/` is a pure TypeScript module. It does not touch the DOM or the network.
@@ -50,13 +56,33 @@ npm test
 
 `npm run build` writes the static site to `dist/`.
 
-## Deploy on Amplify Hosting
+## Deploy on Amplify Gen 3
 
-Do not deploy from this change set unless you choose to later. When you do:
+Do not deploy from this change set unless you choose to later. This environment has no AWS credentials, and the conversion did not call AWS.
 
-1. Connect this repository to AWS Amplify Hosting.
-2. Amplify reads `amplify.yml`, runs `npm ci` and `npm run build`, and publishes the `dist` artifact.
-3. v1 has no backend resources. `amplify/backend.ts` is an empty Gen 2 backend so the project layout stays valid. No Bedrock, paid APIs, or runtime LLM calls.
+When you do deploy, use the Gen 3 CLI from the aws-amplify skill. Stay on the free **Basic** plan. The app is a static Vite site: `amplify.jsonc` sets `npm ci`, `npm run build`, and output `dist`. There is no backend.
+
+```bash
+# Latest AWS CLI v2, with aws amplifygen3
+aws amplifygen3 app list
+aws amplifygen3 create --name promo-plan
+npm run build
+aws amplifygen3 deploy
+```
+
+`deploy` targets `preview` by default. A production deploy waits for an explicit yes:
+
+```bash
+aws amplifygen3 deploy -e production
+```
+
+Optional git deploys, after the repository is authorized:
+
+```bash
+aws amplifygen3 app edit --git . --git-branch main
+```
+
+The CLI creates each environment's IAM role. On the default path that role carries `PowerUserAccess`. A static app with no backend still needs the build log permissions the skill lists for every app.
 
 ## Data sources policy
 
