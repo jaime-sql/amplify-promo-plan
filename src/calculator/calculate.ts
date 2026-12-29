@@ -1,5 +1,5 @@
 import type { PromoCap, PromoRule, SelectedCard } from '../../data/schema/promo';
-import { promoAppliesToCard } from '../cards/aliases';
+import { appliesViaBankCreditCards, bankCreditCardsNote, promoAppliesToCard } from '../cards/aliases';
 import { capsOf, normalizeRule, resolvePriorStepTiming } from '../data/normalize';
 import { addDays, parseISODate, toISODate } from './dates';
 import { evaluatePromo, purchaseId, tightestCapAmount } from './evaluate';
@@ -96,6 +96,8 @@ function toPurchase(
     limitingCondition: evaluated.limitingCondition,
     priorStep: evaluated.priorStep,
     priorStepTiming: resolvePriorStepTiming(rule.prior_step, rule.prior_step_timing),
+    eligibilityText: rule.eligibility?.text ?? '',
+    creditCardNote: appliesViaBankCreditCards(rule, card) ? bankCreditCardsNote(rule.bank) : null,
     finePrint: evaluated.finePrint,
     exclusions: rule.exclusions,
     days: rule.days,

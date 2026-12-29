@@ -5,7 +5,7 @@ export function capPeriodKey(period: CapPeriod | null | undefined, date: string)
   if (!period || period === 'transaction') return null;
   if (period === 'day') return date;
   if (period === 'month') return date.slice(0, 7);
-  if (period === 'promo') return 'promo';
+  if (period === 'promo' || period === 'card') return period;
   const parsed = parseISODate(date);
   const weekday = parsed.getDay();
   const iso = weekday === 0 ? 7 : weekday;

@@ -29,7 +29,7 @@
         "amount": { "type": "number", "minimum": 0 },
         "period": {
           "type": "string",
-          "enum": ["transaction", "day", "week", "month", "promo"]
+          "enum": ["transaction", "day", "week", "month", "promo", "card"]
         }
       }
     },
@@ -39,6 +39,10 @@
       "required": ["all_cards", "products", "text"],
       "properties": {
         "all_cards": { "type": "boolean" },
+        "bank_credit_cards": {
+          "type": "boolean",
+          "description": "Optional. True when the promo covers every credit card from the same bank. Missing means false."
+        },
         "products": {
           "type": "array",
           "items": { "type": "string", "minLength": 1 }
@@ -83,7 +87,7 @@
         "cap": { "type": ["number", "null"], "minimum": 0 },
         "cap_period": {
           "type": ["string", "null"],
-          "enum": ["transaction", "day", "week", "month", "promo", null]
+          "enum": ["transaction", "day", "week", "month", "promo", "card", null]
         },
         "minimum": { "type": ["number", "null"], "minimum": 0 },
         "days": {

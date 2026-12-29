@@ -48,6 +48,8 @@ export interface RankedPurchase {
   limitingCondition: LimitingCondition;
   priorStep: PriorStep;
   priorStepTiming: PriorStepTiming | null;
+  eligibilityText: string;
+  creditCardNote: string | null;
   finePrint: string[];
   exclusions: string[];
   days: PromoRule['days'];

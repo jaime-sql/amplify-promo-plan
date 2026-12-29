@@ -12,7 +12,9 @@ export type PriorStep = 'reportar' | 'inscribirse' | 'activar' | 'appointment' |
 
 export type PriorStepTiming = 'before' | 'after';
 
-export type CapPeriod = 'transaction' | 'day' | 'week' | 'month' | 'promo';
+export type CapPeriod = 'transaction' | 'day' | 'week' | 'month' | 'promo' | 'card';
+
+export type CardKind = 'credit' | 'debit';
 
 export interface PromoCap {
   amount: number;
@@ -22,9 +24,11 @@ export interface PromoCap {
 export interface PromoEligibility {
   /** True only when the bank page says the promo covers every card. */
   all_cards: boolean;
+  /** True when the promo covers every credit card from the same bank. Missing means false. */
+  bank_credit_cards?: boolean;
   /** Exact product names, or bank-scoped aliases, that the promo covers. */
   products: string[];
-  /** Bank wording kept for display. Matching uses `all_cards` and `products` only. */
+  /** Bank wording kept for display. */
   text: string;
 }
 
@@ -80,6 +84,8 @@ export interface ProductRecord {
   bank: string;
   name: string;
   aliases: string[];
+  /** Credit or debit. The three verified products are credit cards. */
+  type: CardKind;
 }
 
 export interface ProductCatalogFile {

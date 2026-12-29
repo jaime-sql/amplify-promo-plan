@@ -26,7 +26,8 @@ describe('normalize', () => {
   });
 
   it('treats missing eligibility as unclear', () => {
-    expect(eligibilityOf({})).toEqual({ all_cards: false, products: [], text: '' });
+    expect(eligibilityOf({})).toEqual({ all_cards: false, bank_credit_cards: false, products: [], text: '' });
+    expect(eligibilityOf({ eligibility: { all_cards: false, products: [], text: 'x' } }).bank_credit_cards).toBe(false);
   });
 
   it('defaults prior_step_timing when the field is absent', () => {

@@ -800,6 +800,8 @@ function PurchaseRow({
               <p className="fine" style={{ marginTop: 6 }}>
                 {purchase.finePrint.join(' · ')}.
               </p>
+              {purchase.creditCardNote ? <p className="fine">{purchase.creditCardNote}</p> : null}
+              {purchase.eligibilityText ? <p className="fine">Elegibilidad: {purchase.eligibilityText}</p> : null}
               {purchase.limitingCondition === 'cap' ? (
                 <p className="fine">
                   Sin el tope serían <s>{plainMoney(purchase.rawSavings)}</s>.

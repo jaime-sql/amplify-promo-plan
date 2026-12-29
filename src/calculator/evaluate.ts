@@ -19,6 +19,7 @@ const CAP_PERIOD_LABEL: Record<string, string> = {
   week: 'por semana',
   month: 'por mes',
   promo: 'por promoción',
+  card: 'por tarjeta',
 };
 
 export function finePrintFor(rule: PromoRule): string[] {

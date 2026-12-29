@@ -10,7 +10,7 @@ const PRODUCTS_PATH = resolve('data/products.json');
 const SCHEMA_PATH = resolve('data/schema/promo.schema.json');
 
 const PRIOR_STEPS = new Set(['reportar', 'inscribirse', 'activar', 'appointment', 'code', null]);
-const CAP_PERIODS = new Set(['transaction', 'day', 'week', 'month', 'promo']);
+const CAP_PERIODS = new Set(['transaction', 'day', 'week', 'month', 'promo', 'card']);
 const WEEKDAYS = new Set(['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo']);
 
 function validateRow(row: PromoRule, index: number): string[] {
@@ -83,13 +83,14 @@ describe('verified dataset', () => {
       return;
     }
     const file = JSON.parse(readFileSync(PRODUCTS_PATH, 'utf8')) as {
-      products: Array<{ bank: string; name: string; aliases: string[] }>;
+      products: Array<{ bank: string; name: string; aliases: string[]; type: string }>;
     };
     expect(Array.isArray(file.products)).toBe(true);
     for (const product of file.products) {
       expect(product.bank.length).toBeGreaterThan(0);
       expect(product.name.length).toBeGreaterThan(0);
       expect(Array.isArray(product.aliases)).toBe(true);
+      expect(product.type === 'credit' || product.type === 'debit').toBe(true);
     }
   });
 });

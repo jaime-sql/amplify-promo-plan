@@ -10,6 +10,7 @@
       "caps": [{ "amount": 10, "period": "transaction" }],
       "eligibility": {
         "all_cards": false,
+        "bank_credit_cards": false,
         "products": ["Promerica Libre Gold Visa"],
         "text": "Promerica Libre Gold Visa"
       },
@@ -32,6 +33,7 @@
       "caps": [{ "amount": 15, "period": "transaction" }],
       "eligibility": {
         "all_cards": false,
+        "bank_credit_cards": false,
         "products": ["BAC Visa Clásica"],
         "text": "BAC Visa Clásica"
       },
@@ -54,6 +56,7 @@
       "caps": [{ "amount": 12, "period": "transaction" }],
       "eligibility": {
         "all_cards": false,
+        "bank_credit_cards": false,
         "products": ["BAC Visa Clásica"],
         "text": "BAC Visa Clásica"
       },
@@ -76,6 +79,7 @@
       "caps": [{ "amount": 20, "period": "transaction" }],
       "eligibility": {
         "all_cards": false,
+        "bank_credit_cards": false,
         "products": ["Cuscatlán Cash Back Mastercard"],
         "text": "Cuscatlán Cash Back Mastercard"
       },
@@ -98,6 +102,7 @@
       "caps": [{ "amount": 10, "period": "transaction" }],
       "eligibility": {
         "all_cards": false,
+        "bank_credit_cards": false,
         "products": ["Visa Libre Gold"],
         "text": "Visa Libre Gold"
       },

@@ -8,6 +8,7 @@ describe('product aliases', () => {
   it('maps the three exact aliases only within the same bank', () => {
     expect(canonicalProduct('Promerica', 'Visa Libre Gold')).toBe('Promerica Libre Gold Visa');
     expect(canonicalProduct('BAC', 'Visa Clásica')).toBe('BAC Visa Clásica');
+    expect(canonicalProduct('BAC', 'Clásica Visa')).toBe('BAC Visa Clásica');
     expect(canonicalProduct('Banco Cuscatlán', 'Cash Back')).toBe('Cuscatlán Cash Back Mastercard');
   });
 
@@ -17,6 +18,8 @@ describe('product aliases', () => {
     expect(canonicalProduct('Banco Cuscatlán', 'Cash Back Mastercard')).toBe('Cash Back Mastercard');
     expect(canonicalProduct('Banco Agrícola', 'Cash Back')).toBe('Cash Back');
     expect(canonicalProduct('Cuscatlán', 'Visa Clásica')).toBe('Visa Clásica');
+    expect(canonicalProduct('Cuscatlán', 'Clásica Visa')).toBe('Clásica Visa');
+    expect(canonicalProduct('Promerica', 'Clásica Visa')).toBe('Clásica Visa');
   });
 });
 
@@ -31,6 +34,7 @@ describe('card fronts', () => {
   it('uses the plain template when an alias belongs to another bank', () => {
     expect(verifiedFaceSrc('Cuscatlán', 'Visa Clásica')).toBeNull();
     expect(verifiedFaceSrc('BAC', 'Visa Clásica')).toBe('/card-faces/bac-credomatic-visa-clasica.svg');
+    expect(verifiedFaceSrc('BAC', 'Clásica Visa')).toBe('/card-faces/bac-credomatic-visa-clasica.svg');
     expect(verifiedFaceSrc('Cuscatlán', 'Cash Back')).toBe('/card-faces/cuscatlan-cashback-mastercard.svg');
   });
 });
@@ -105,6 +109,60 @@ describe('eligibility', () => {
     ).toBe(false);
   });
 
+  it('applies bank_credit_cards to a same-bank credit card only', () => {
+    const promo = {
+      bank: 'Promerica',
+      eligibility: {
+        all_cards: false,
+        bank_credit_cards: true,
+        products: [],
+        text: 'tarjetas de crédito Promerica',
+      },
+    };
+    expect(promoAppliesToCard(promo, { bank: 'Promerica', product: 'Promerica Libre Gold Visa' })).toBe(true);
+    expect(promoAppliesToCard(promo, { bank: 'BAC', product: 'BAC Visa Clásica' })).toBe(false);
+    registerCatalogAliases([
+      { bank: 'Promerica', name: 'Promerica Débito', aliases: [], type: 'debit' },
+    ]);
+    expect(promoAppliesToCard(promo, { bank: 'Promerica', product: 'Promerica Débito' })).toBe(false);
+    registerCatalogAliases([]);
+  });
+
+  it('shows the credit-card note and keeps the original eligibility text', () => {
+    const plan = calculatePlan({
+      rules: [
+        {
+          bank: 'Promerica',
+          product: 'Tarjetas de crédito',
+          category: 'Súper',
+          merchant: 'Súper de prueba',
+          percent: 20,
+          caps: [],
+          eligibility: {
+            all_cards: false,
+            bank_credit_cards: true,
+            products: [],
+            text: 'Válido en tarjetas de crédito del banco',
+          },
+          minimum: null,
+          days: [],
+          valid_from: '2026-12-01',
+          valid_to: '2027-01-31',
+          prior_step: null,
+          exclusions: [],
+          source_url: 'https://example.invalid/test',
+          retrieved_at: '2026-12-29T00:00:00Z',
+        },
+      ],
+      cards: [card],
+      amounts: { Súper: 40 },
+      today: '2026-12-29',
+      horizonDays: 1,
+    });
+    expect(plan.hero?.creditCardNote).toBe('Aplica a tarjetas de crédito Promerica');
+    expect(plan.hero?.eligibilityText).toBe('Válido en tarjetas de crédito del banco');
+  });
+
   it('does not schedule a promo whose eligibility does not cover the picked card', () => {
     const plan = calculatePlan({
       rules: [
@@ -151,7 +209,7 @@ describe('product catalog', () => {
 
   it('reads products.json when that catalog is present', () => {
     const catalog = buildCatalog([], [
-      { bank: 'Banco Agrícola', name: 'Visa Infinite', aliases: ['Infinite'] },
+      { bank: 'Banco Agrícola', name: 'Visa Infinite', aliases: ['Infinite'], type: 'credit' },
     ]);
     expect(catalog).toEqual([{ bank: 'Banco Agrícola', products: ['Visa Infinite'] }]);
     expect(canonicalProduct('Banco Agrícola', 'Infinite')).toBe('Visa Infinite');

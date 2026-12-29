@@ -6,10 +6,11 @@ import type {
   PromoRule,
 } from '../../data/schema/promo';
 
-const CAP_PERIODS = new Set<CapPeriod>(['transaction', 'day', 'week', 'month', 'promo']);
+const CAP_PERIODS = new Set<CapPeriod>(['transaction', 'day', 'week', 'month', 'promo', 'card']);
 
 export const UNCLEAR_ELIGIBILITY: PromoEligibility = {
   all_cards: false,
+  bank_credit_cards: false,
   products: [],
   text: '',
 };
@@ -36,6 +37,7 @@ export function eligibilityOf(rule: Pick<PromoRule, 'eligibility'>): PromoEligib
   if (!value || typeof value !== 'object') return { ...UNCLEAR_ELIGIBILITY };
   return {
     all_cards: value.all_cards === true,
+    bank_credit_cards: value.bank_credit_cards === true,
     products: Array.isArray(value.products)
       ? value.products.filter((item) => typeof item === 'string' && item.length > 0)
       : [],

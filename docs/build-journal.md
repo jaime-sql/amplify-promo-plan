@@ -161,3 +161,10 @@ No AWS API was called. `data/promos.json` and `data/products.json` were not adde
 
 Added `.github/workflows/ci.yml`. It runs on pull requests and on pushes to `main`, on `ubuntu-latest`, with Node LTS and an npm cache. Steps are `npm ci`, `npm test`, and `npm run build`. Permissions are `contents: read`. The workflow uses no secrets.
 
+## 2026-12-29 — Card caps, bank credit cards, and a BAC alias
+
+- `caps[].period` now includes `card`. The calculator treats a card cap like a promo cap: it lasts for the whole promotion. A $25 card cap across two purchases pays $25 total.
+- `eligibility.bank_credit_cards` is optional and defaults to false. A promo applies when `all_cards` is true, or when `bank_credit_cards` is true and the picked card is a same-bank credit card, or when `products` names the card. Product records carry `type: credit | debit`. The three verified products are credit cards.
+- When a promo applies through `bank_credit_cards`, the UI shows `Aplica a tarjetas de crédito {banco}` and keeps the original eligibility text.
+- `Clásica Visa` is an exact BAC alias for BAC Visa Clásica.
+

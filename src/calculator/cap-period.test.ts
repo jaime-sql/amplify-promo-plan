@@ -114,6 +114,20 @@ describe('caps', () => {
     expect(result.totalSavings).toBe(12);
   });
 
+  it('treats a card cap like a promo cap across purchases', () => {
+    const result = plan(
+      rule({
+        percent: 100,
+        caps: [{ amount: 25, period: 'card' }],
+      }),
+      '2026-12-29',
+      2,
+      40,
+    );
+    expect(result.purchases.map((item) => item.savings)).toEqual([25, 0]);
+    expect(result.totalSavings).toBe(25);
+  });
+
   it('treats an empty caps list as no cap', () => {
     const result = plan(rule({ caps: [], percent: 20 }), '2026-12-29', 1);
     expect(result.hero?.savings).toBe(8);

@@ -1,4 +1,4 @@
-import type { PromoEligibility, ProductRecord } from '../../data/schema/promo';
+import type { CardKind, PromoEligibility, ProductRecord } from '../../data/schema/promo';
 import { UNCLEAR_ELIGIBILITY } from '../data/normalize';
 
 export type BankKey = 'promerica' | 'bac' | 'cuscatlan' | 'agricola' | 'davivienda' | string;
@@ -13,16 +13,18 @@ export interface ProductAlias {
 export const PRODUCT_ALIASES: ProductAlias[] = [
   { bankKey: 'promerica', alias: 'Visa Libre Gold', product: 'Promerica Libre Gold Visa' },
   { bankKey: 'bac', alias: 'Visa Clásica', product: 'BAC Visa Clásica' },
+  { bankKey: 'bac', alias: 'Clásica Visa', product: 'BAC Visa Clásica' },
   { bankKey: 'cuscatlan', alias: 'Cash Back', product: 'Cuscatlán Cash Back Mastercard' },
 ];
 
 export const VERIFIED_PRODUCTS = [
-  { bankKey: 'promerica', bank: 'Promerica', product: 'Promerica Libre Gold Visa' },
-  { bankKey: 'bac', bank: 'BAC', product: 'BAC Visa Clásica' },
-  { bankKey: 'cuscatlan', bank: 'Cuscatlán', product: 'Cuscatlán Cash Back Mastercard' },
+  { bankKey: 'promerica', bank: 'Promerica', product: 'Promerica Libre Gold Visa', type: 'credit' },
+  { bankKey: 'bac', bank: 'BAC', product: 'BAC Visa Clásica', type: 'credit' },
+  { bankKey: 'cuscatlan', bank: 'Cuscatlán', product: 'Cuscatlán Cash Back Mastercard', type: 'credit' },
 ] as const;
 
 let catalogAliases: ProductAlias[] = [];
+let catalogKinds: Array<{ bankKey: BankKey; product: string; type: CardKind }> = [];
 
 export function bankKey(bank: string): BankKey {
   const value = bank.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
@@ -42,6 +44,30 @@ export function registerCatalogAliases(products: ProductRecord[]): void {
       product: product.name,
     })),
   );
+  catalogKinds = products
+    .filter((product) => product.type === 'credit' || product.type === 'debit')
+    .map((product) => ({
+      bankKey: bankKey(product.bank),
+      product: product.name,
+      type: product.type,
+    }));
+}
+
+export function productKind(bank: string, product: string): CardKind | null {
+  const key = bankKey(bank);
+  const canonical = canonicalProduct(bank, product);
+  const catalog = catalogKinds.find(
+    (item) => item.bankKey === key && (item.product === canonical || item.product === product),
+  );
+  if (catalog) return catalog.type;
+  const verified = VERIFIED_PRODUCTS.find(
+    (item) => item.bankKey === key && (item.product === canonical || item.product === product),
+  );
+  return verified?.type ?? null;
+}
+
+export function bankCreditCardsNote(bank: string): string {
+  return `Aplica a tarjetas de crédito ${bank}`;
 }
 
 function aliasTable(): ProductAlias[] {
@@ -66,11 +92,21 @@ export function promoAppliesToCard(
   const eligibility = rule.eligibility
     ? {
         all_cards: rule.eligibility.all_cards === true,
+        bank_credit_cards: rule.eligibility.bank_credit_cards === true,
         products: Array.isArray(rule.eligibility.products) ? rule.eligibility.products : [],
         text: typeof rule.eligibility.text === 'string' ? rule.eligibility.text : '',
       }
     : UNCLEAR_ELIGIBILITY;
   if (eligibility.all_cards) return true;
+  if (eligibility.bank_credit_cards && productKind(card.bank, card.product) === 'credit') return true;
   if (!eligibility.products.length) return false;
   return eligibility.products.some((name) => sameProduct(card.bank, name, card.product));
+}
+
+export function appliesViaBankCreditCards(
+  rule: { bank: string; eligibility?: PromoEligibility | null },
+  card: { bank: string; product: string },
+): boolean {
+  if (bankKey(rule.bank) !== bankKey(card.bank)) return false;
+  return rule.eligibility?.bank_credit_cards === true && productKind(card.bank, card.product) === 'credit';
 }
