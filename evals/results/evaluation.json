@@ -1,0 +1,1208 @@
+{
+  "created_at": "2026-12-29T00:46:23-06:00",
+  "definitions": {
+    "numeric_tolerance": 0.001,
+    "cap": "Exact amount within 0.001 USD and exact period.",
+    "prior_step": "Exact enum type; explanatory text is not scored.",
+    "merchant": "Case-, accent-, and whitespace-insensitive exact match.",
+    "hallucination": "Predicted a value where unambiguous gold is null (or prior_step none), divided by gold-null count.",
+    "ambiguous": "Excluded field by field.",
+    "failures": "Failed or missing predictions count as incorrect.",
+    "latency": "Nearest-rank p50 and p95."
+  },
+  "splits": {
+    "dev": {
+      "baseline": {
+        "rows": 30,
+        "predictions": 30,
+        "fields": {
+          "percent": {
+            "correct": 26,
+            "total": 26,
+            "accuracy": 1.0,
+            "ambiguous_excluded": 4,
+            "gold_null": 2,
+            "false_positive_values": 0,
+            "hallucination_rate": 0.0,
+            "gold_nonnull": 24,
+            "nonnull_correct": 24,
+            "nonnull_accuracy": 1.0,
+            "missed_values": 0
+          },
+          "cap": {
+            "correct": 28,
+            "total": 28,
+            "accuracy": 1.0,
+            "ambiguous_excluded": 2,
+            "gold_null": 16,
+            "false_positive_values": 0,
+            "hallucination_rate": 0.0,
+            "gold_nonnull": 12,
+            "nonnull_correct": 12,
+            "nonnull_accuracy": 1.0,
+            "missed_values": 0
+          },
+          "minimum": {
+            "correct": 30,
+            "total": 30,
+            "accuracy": 1.0,
+            "ambiguous_excluded": 0,
+            "gold_null": 29,
+            "false_positive_values": 0,
+            "hallucination_rate": 0.0,
+            "gold_nonnull": 1,
+            "nonnull_correct": 1,
+            "nonnull_accuracy": 1.0,
+            "missed_values": 0
+          },
+          "days": {
+            "correct": 29,
+            "total": 29,
+            "accuracy": 1.0,
+            "ambiguous_excluded": 1,
+            "gold_null": 20,
+            "false_positive_values": 0,
+            "hallucination_rate": 0.0,
+            "gold_nonnull": 9,
+            "nonnull_correct": 9,
+            "nonnull_accuracy": 1.0,
+            "missed_values": 0
+          },
+          "prior_step": {
+            "correct": 30,
+            "total": 30,
+            "accuracy": 1.0,
+            "ambiguous_excluded": 0,
+            "gold_null": 21,
+            "false_positive_values": 0,
+            "hallucination_rate": 0.0,
+            "gold_nonnull": 9,
+            "nonnull_correct": 9,
+            "nonnull_accuracy": 1.0,
+            "missed_values": 0
+          },
+          "merchant": {
+            "correct": 17,
+            "total": 30,
+            "accuracy": 0.5666666666666667,
+            "ambiguous_excluded": 0
+          },
+          "category": {
+            "correct": 23,
+            "total": 29,
+            "accuracy": 0.7931034482758621,
+            "ambiguous_excluded": 1
+          },
+          "valid_from": {
+            "correct": 28,
+            "total": 28,
+            "accuracy": 1.0,
+            "ambiguous_excluded": 2
+          },
+          "valid_to": {
+            "correct": 29,
+            "total": 29,
+            "accuracy": 1.0,
+            "ambiguous_excluded": 1
+          }
+        },
+        "primary_micro": {
+          "correct": 143,
+          "total": 143,
+          "accuracy": 1.0
+        },
+        "cap_amount_only": {
+          "correct": 28,
+          "total": 28,
+          "accuracy": 1.0
+        },
+        "fully_correct_unambiguous_rows": 25,
+        "unambiguous_primary_rows": 25,
+        "hallucination": {
+          "false_positive_values": 0,
+          "gold_null": 88,
+          "rate": 0.0
+        },
+        "schema_valid": {
+          "correct": 30,
+          "total": 30,
+          "rate": 1.0
+        },
+        "latency_ms": {
+          "mean": 1.080825000826735,
+          "p50": 0.7813239935785532,
+          "p95": 2.5917919992934912
+        },
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "calls_with_token_usage": 30,
+        "usd": 0,
+        "errors": [
+          {
+            "id": "promo-001",
+            "bank": "BAC Credomatic",
+            "field": "merchant",
+            "gold": "PedidosYa",
+            "predicted": "PedidosYa en la sección de Mercados"
+          },
+          {
+            "id": "promo-002",
+            "bank": "BAC Credomatic",
+            "field": "merchant",
+            "gold": "PedidosYa",
+            "predicted": "PedidosYa en la sección de Bebidas"
+          },
+          {
+            "id": "promo-004",
+            "bank": "BAC Credomatic",
+            "field": "merchant",
+            "gold": "Salud Digna",
+            "predicted": null
+          },
+          {
+            "id": "promo-005",
+            "bank": "BAC Credomatic",
+            "field": "merchant",
+            "gold": "Walmart",
+            "predicted": null
+          },
+          {
+            "id": "promo-006",
+            "bank": "BAC Credomatic",
+            "field": "merchant",
+            "gold": "Muebles Molina",
+            "predicted": null
+          },
+          {
+            "id": "promo-007",
+            "bank": "BAC Credomatic",
+            "field": "merchant",
+            "gold": "Skechers",
+            "predicted": null
+          },
+          {
+            "id": "promo-009",
+            "bank": "BAC Credomatic",
+            "field": "merchant",
+            "gold": "Tigo",
+            "predicted": null
+          },
+          {
+            "id": "promo-013",
+            "bank": "Banco Cuscatlán",
+            "field": "merchant",
+            "gold": "FUDEM",
+            "predicted": null
+          },
+          {
+            "id": "promo-014",
+            "bank": "Banco Cuscatlán",
+            "field": "merchant",
+            "gold": "Multiplaza",
+            "predicted": null
+          },
+          {
+            "id": "promo-017",
+            "bank": "Banco Cuscatlán",
+            "field": "merchant",
+            "gold": "Fine Dining Table",
+            "predicted": null
+          },
+          {
+            "id": "promo-018",
+            "bank": "Banco Cuscatlán",
+            "field": "merchant",
+            "gold": "TIGO",
+            "predicted": null
+          },
+          {
+            "id": "promo-020",
+            "bank": "Promerica",
+            "field": "merchant",
+            "gold": "Señor Gaucho",
+            "predicted": "Señor Gaucho Torre Futura"
+          },
+          {
+            "id": "promo-028",
+            "bank": "Promerica",
+            "field": "merchant",
+            "gold": null,
+            "predicted": "Línea a más tardar el 27 de diciembre de 2026"
+          },
+          {
+            "id": "promo-002",
+            "bank": "BAC Credomatic",
+            "field": "category",
+            "gold": "comercio",
+            "predicted": null
+          },
+          {
+            "id": "promo-019",
+            "bank": "Banco Cuscatlán",
+            "field": "category",
+            "gold": "moda",
+            "predicted": null
+          },
+          {
+            "id": "promo-020",
+            "bank": "Promerica",
+            "field": "category",
+            "gold": "restaurantes",
+            "predicted": null
+          },
+          {
+            "id": "promo-021",
+            "bank": "Promerica",
+            "field": "category",
+            "gold": "restaurantes",
+            "predicted": null
+          },
+          {
+            "id": "promo-023",
+            "bank": "Promerica",
+            "field": "category",
+            "gold": "restaurantes",
+            "predicted": null
+          },
+          {
+            "id": "promo-030",
+            "bank": "Promerica",
+            "field": "category",
+            "gold": "restaurantes",
+            "predicted": null
+          }
+        ]
+      },
+      "llm": {
+        "rows": 30,
+        "predictions": 30,
+        "fields": {
+          "percent": {
+            "correct": 26,
+            "total": 26,
+            "accuracy": 1.0,
+            "ambiguous_excluded": 4,
+            "gold_null": 2,
+            "false_positive_values": 0,
+            "hallucination_rate": 0.0,
+            "gold_nonnull": 24,
+            "nonnull_correct": 24,
+            "nonnull_accuracy": 1.0,
+            "missed_values": 0
+          },
+          "cap": {
+            "correct": 25,
+            "total": 28,
+            "accuracy": 0.8928571428571429,
+            "ambiguous_excluded": 2,
+            "gold_null": 16,
+            "false_positive_values": 0,
+            "hallucination_rate": 0.0,
+            "gold_nonnull": 12,
+            "nonnull_correct": 9,
+            "nonnull_accuracy": 0.75,
+            "missed_values": 0
+          },
+          "minimum": {
+            "correct": 30,
+            "total": 30,
+            "accuracy": 1.0,
+            "ambiguous_excluded": 0,
+            "gold_null": 29,
+            "false_positive_values": 0,
+            "hallucination_rate": 0.0,
+            "gold_nonnull": 1,
+            "nonnull_correct": 1,
+            "nonnull_accuracy": 1.0,
+            "missed_values": 0
+          },
+          "days": {
+            "correct": 28,
+            "total": 29,
+            "accuracy": 0.9655172413793104,
+            "ambiguous_excluded": 1,
+            "gold_null": 20,
+            "false_positive_values": 1,
+            "hallucination_rate": 0.05,
+            "gold_nonnull": 9,
+            "nonnull_correct": 9,
+            "nonnull_accuracy": 1.0,
+            "missed_values": 0
+          },
+          "prior_step": {
+            "correct": 30,
+            "total": 30,
+            "accuracy": 1.0,
+            "ambiguous_excluded": 0,
+            "gold_null": 21,
+            "false_positive_values": 0,
+            "hallucination_rate": 0.0,
+            "gold_nonnull": 9,
+            "nonnull_correct": 9,
+            "nonnull_accuracy": 1.0,
+            "missed_values": 0
+          },
+          "merchant": {
+            "correct": 26,
+            "total": 30,
+            "accuracy": 0.8666666666666667,
+            "ambiguous_excluded": 0
+          },
+          "category": {
+            "correct": 25,
+            "total": 29,
+            "accuracy": 0.8620689655172413,
+            "ambiguous_excluded": 1
+          },
+          "valid_from": {
+            "correct": 27,
+            "total": 28,
+            "accuracy": 0.9642857142857143,
+            "ambiguous_excluded": 2
+          },
+          "valid_to": {
+            "correct": 28,
+            "total": 29,
+            "accuracy": 0.9655172413793104,
+            "ambiguous_excluded": 1
+          }
+        },
+        "primary_micro": {
+          "correct": 139,
+          "total": 143,
+          "accuracy": 0.972027972027972
+        },
+        "cap_amount_only": {
+          "correct": 28,
+          "total": 28,
+          "accuracy": 1.0
+        },
+        "fully_correct_unambiguous_rows": 21,
+        "unambiguous_primary_rows": 25,
+        "hallucination": {
+          "false_positive_values": 1,
+          "gold_null": 88,
+          "rate": 0.011363636363636364
+        },
+        "schema_valid": {
+          "correct": 30,
+          "total": 30,
+          "rate": 1.0
+        },
+        "latency_ms": {
+          "mean": 791.1316666666667,
+          "p50": 769.72,
+          "p95": 1020.35
+        },
+        "input_tokens": 38588,
+        "output_tokens": 2488,
+        "calls_with_token_usage": 30,
+        "usd": 0.0177964,
+        "errors": [
+          {
+            "id": "promo-002",
+            "bank": "BAC Credomatic",
+            "field": "cap",
+            "gold": {
+              "amount_usd": 8,
+              "period": "unspecified"
+            },
+            "predicted": {
+              "amount_usd": 8.0,
+              "period": "promotion"
+            }
+          },
+          {
+            "id": "promo-018",
+            "bank": "Banco Cuscatlán",
+            "field": "cap",
+            "gold": {
+              "amount_usd": 25,
+              "period": "unspecified"
+            },
+            "predicted": {
+              "amount_usd": 25,
+              "period": "transaction"
+            }
+          },
+          {
+            "id": "promo-021",
+            "bank": "Promerica",
+            "field": "cap",
+            "gold": {
+              "amount_usd": 30,
+              "period": "unspecified"
+            },
+            "predicted": {
+              "amount_usd": 30,
+              "period": "promotion"
+            }
+          },
+          {
+            "id": "promo-025",
+            "bank": "Promerica",
+            "field": "days",
+            "gold": null,
+            "predicted": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          {
+            "id": "promo-008",
+            "bank": "BAC Credomatic",
+            "field": "merchant",
+            "gold": "Roberto Cuadra",
+            "predicted": "Roberto Cuadra / Roberto Cuadra Cocina Peruana"
+          },
+          {
+            "id": "promo-020",
+            "bank": "Promerica",
+            "field": "merchant",
+            "gold": "Señor Gaucho",
+            "predicted": "Señor Gaucho Torre Futura"
+          },
+          {
+            "id": "promo-025",
+            "bank": "Promerica",
+            "field": "merchant",
+            "gold": "Motivos",
+            "predicted": null
+          },
+          {
+            "id": "promo-026",
+            "bank": "Promerica",
+            "field": "merchant",
+            "gold": "Courtyard y Fairfield",
+            "predicted": "Courtyard / Fairfield"
+          },
+          {
+            "id": "promo-002",
+            "bank": "BAC Credomatic",
+            "field": "category",
+            "gold": "comercio",
+            "predicted": "restaurantes"
+          },
+          {
+            "id": "promo-005",
+            "bank": "BAC Credomatic",
+            "field": "category",
+            "gold": "supermercados",
+            "predicted": "hogar"
+          },
+          {
+            "id": "promo-017",
+            "bank": "Banco Cuscatlán",
+            "field": "category",
+            "gold": "ocio",
+            "predicted": "restaurantes"
+          },
+          {
+            "id": "promo-029",
+            "bank": "Promerica",
+            "field": "category",
+            "gold": null,
+            "predicted": "moda"
+          },
+          {
+            "id": "promo-014",
+            "bank": "Banco Cuscatlán",
+            "field": "valid_from",
+            "gold": null,
+            "predicted": "2023-09-14"
+          },
+          {
+            "id": "promo-014",
+            "bank": "Banco Cuscatlán",
+            "field": "valid_to",
+            "gold": null,
+            "predicted": "2023-09-19"
+          }
+        ]
+      },
+      "llm_run": "dev-v2"
+    },
+    "test": {
+      "baseline": {
+        "rows": 21,
+        "predictions": 21,
+        "fields": {
+          "percent": {
+            "correct": 19,
+            "total": 19,
+            "accuracy": 1.0,
+            "ambiguous_excluded": 2,
+            "gold_null": 0,
+            "false_positive_values": 0,
+            "hallucination_rate": null,
+            "gold_nonnull": 19,
+            "nonnull_correct": 19,
+            "nonnull_accuracy": 1.0,
+            "missed_values": 0
+          },
+          "cap": {
+            "correct": 18,
+            "total": 19,
+            "accuracy": 0.9473684210526315,
+            "ambiguous_excluded": 2,
+            "gold_null": 12,
+            "false_positive_values": 0,
+            "hallucination_rate": 0.0,
+            "gold_nonnull": 7,
+            "nonnull_correct": 6,
+            "nonnull_accuracy": 0.8571428571428571,
+            "missed_values": 0
+          },
+          "minimum": {
+            "correct": 21,
+            "total": 21,
+            "accuracy": 1.0,
+            "ambiguous_excluded": 0,
+            "gold_null": 20,
+            "false_positive_values": 0,
+            "hallucination_rate": 0.0,
+            "gold_nonnull": 1,
+            "nonnull_correct": 1,
+            "nonnull_accuracy": 1.0,
+            "missed_values": 0
+          },
+          "days": {
+            "correct": 21,
+            "total": 21,
+            "accuracy": 1.0,
+            "ambiguous_excluded": 0,
+            "gold_null": 12,
+            "false_positive_values": 0,
+            "hallucination_rate": 0.0,
+            "gold_nonnull": 9,
+            "nonnull_correct": 9,
+            "nonnull_accuracy": 1.0,
+            "missed_values": 0
+          },
+          "prior_step": {
+            "correct": 21,
+            "total": 21,
+            "accuracy": 1.0,
+            "ambiguous_excluded": 0,
+            "gold_null": 13,
+            "false_positive_values": 0,
+            "hallucination_rate": 0.0,
+            "gold_nonnull": 8,
+            "nonnull_correct": 8,
+            "nonnull_accuracy": 1.0,
+            "missed_values": 0
+          },
+          "merchant": {
+            "correct": 10,
+            "total": 21,
+            "accuracy": 0.47619047619047616,
+            "ambiguous_excluded": 0
+          },
+          "category": {
+            "correct": 13,
+            "total": 21,
+            "accuracy": 0.6190476190476191,
+            "ambiguous_excluded": 0
+          },
+          "valid_from": {
+            "correct": 19,
+            "total": 20,
+            "accuracy": 0.95,
+            "ambiguous_excluded": 1
+          },
+          "valid_to": {
+            "correct": 20,
+            "total": 21,
+            "accuracy": 0.9523809523809523,
+            "ambiguous_excluded": 0
+          }
+        },
+        "primary_micro": {
+          "correct": 100,
+          "total": 101,
+          "accuracy": 0.9900990099009901
+        },
+        "cap_amount_only": {
+          "correct": 19,
+          "total": 19,
+          "accuracy": 1.0
+        },
+        "fully_correct_unambiguous_rows": 17,
+        "unambiguous_primary_rows": 18,
+        "hallucination": {
+          "false_positive_values": 0,
+          "gold_null": 57,
+          "rate": 0.0
+        },
+        "schema_valid": {
+          "correct": 21,
+          "total": 21,
+          "rate": 1.0
+        },
+        "latency_ms": {
+          "mean": 0.8274004281875456,
+          "p50": 0.8221099997172132,
+          "p95": 1.2192290014354512
+        },
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "calls_with_token_usage": 21,
+        "usd": 0,
+        "errors": [
+          {
+            "id": "promo-044",
+            "bank": "Promerica",
+            "field": "cap",
+            "gold": {
+              "amount_usd": 40,
+              "period": "unspecified"
+            },
+            "predicted": {
+              "amount_usd": 40,
+              "period": "month"
+            }
+          },
+          {
+            "id": "promo-031",
+            "bank": "BAC Credomatic",
+            "field": "merchant",
+            "gold": "Walmart / Despensa Familiar / Maxi Despensa / Despensa de Don Juan",
+            "predicted": null
+          },
+          {
+            "id": "promo-032",
+            "bank": "BAC Credomatic",
+            "field": "merchant",
+            "gold": "Claro",
+            "predicted": null
+          },
+          {
+            "id": "promo-033",
+            "bank": "BAC Credomatic",
+            "field": "merchant",
+            "gold": "Visual Brands",
+            "predicted": "Visual Brands al comprar en cuotas"
+          },
+          {
+            "id": "promo-034",
+            "bank": "BAC Credomatic",
+            "field": "merchant",
+            "gold": "Walmart / Despensa de Don Juan",
+            "predicted": null
+          },
+          {
+            "id": "promo-036",
+            "bank": "BAC Credomatic",
+            "field": "merchant",
+            "gold": "Movistar",
+            "predicted": null
+          },
+          {
+            "id": "promo-038",
+            "bank": "Banco Cuscatlán",
+            "field": "merchant",
+            "gold": "Hotel Mirador Plaza",
+            "predicted": null
+          },
+          {
+            "id": "promo-039",
+            "bank": "Banco Cuscatlán",
+            "field": "merchant",
+            "gold": "Avianca",
+            "predicted": null
+          },
+          {
+            "id": "promo-040",
+            "bank": "Banco Cuscatlán",
+            "field": "merchant",
+            "gold": null,
+            "predicted": "Librerías del país al pagar con tus Tarjetas de Crédito CUSCA"
+          },
+          {
+            "id": "promo-042",
+            "bank": "Banco Cuscatlán",
+            "field": "merchant",
+            "gold": "La Bodega Italiana / Restaurante El Arriero",
+            "predicted": "La Bodega Italiana y Restaurante El Arriero"
+          },
+          {
+            "id": "promo-043",
+            "bank": "Banco Cuscatlán",
+            "field": "merchant",
+            "gold": null,
+            "predicted": "Zapaterías del país"
+          },
+          {
+            "id": "promo-047",
+            "bank": "Promerica",
+            "field": "merchant",
+            "gold": "El Zocalo",
+            "predicted": "El Zocalo Chalatenango y Usulután"
+          },
+          {
+            "id": "promo-038",
+            "bank": "Banco Cuscatlán",
+            "field": "category",
+            "gold": "restaurantes",
+            "predicted": null
+          },
+          {
+            "id": "promo-044",
+            "bank": "Promerica",
+            "field": "category",
+            "gold": "restaurantes",
+            "predicted": null
+          },
+          {
+            "id": "promo-045",
+            "bank": "Promerica",
+            "field": "category",
+            "gold": "restaurantes",
+            "predicted": null
+          },
+          {
+            "id": "promo-046",
+            "bank": "Promerica",
+            "field": "category",
+            "gold": "restaurantes",
+            "predicted": null
+          },
+          {
+            "id": "promo-047",
+            "bank": "Promerica",
+            "field": "category",
+            "gold": "restaurantes",
+            "predicted": null
+          },
+          {
+            "id": "promo-049",
+            "bank": "Promerica",
+            "field": "category",
+            "gold": "restaurantes",
+            "predicted": null
+          },
+          {
+            "id": "promo-050",
+            "bank": "Promerica",
+            "field": "category",
+            "gold": "restaurantes",
+            "predicted": null
+          },
+          {
+            "id": "promo-051",
+            "bank": "Promerica",
+            "field": "category",
+            "gold": "restaurantes",
+            "predicted": null
+          },
+          {
+            "id": "promo-031",
+            "bank": "BAC Credomatic",
+            "field": "valid_from",
+            "gold": "2026-12-01",
+            "predicted": null
+          },
+          {
+            "id": "promo-031",
+            "bank": "BAC Credomatic",
+            "field": "valid_to",
+            "gold": "2026-12-31",
+            "predicted": null
+          }
+        ]
+      },
+      "llm": {
+        "rows": 21,
+        "predictions": 21,
+        "fields": {
+          "percent": {
+            "correct": 19,
+            "total": 19,
+            "accuracy": 1.0,
+            "ambiguous_excluded": 2,
+            "gold_null": 0,
+            "false_positive_values": 0,
+            "hallucination_rate": null,
+            "gold_nonnull": 19,
+            "nonnull_correct": 19,
+            "nonnull_accuracy": 1.0,
+            "missed_values": 0
+          },
+          "cap": {
+            "correct": 19,
+            "total": 19,
+            "accuracy": 1.0,
+            "ambiguous_excluded": 2,
+            "gold_null": 12,
+            "false_positive_values": 0,
+            "hallucination_rate": 0.0,
+            "gold_nonnull": 7,
+            "nonnull_correct": 7,
+            "nonnull_accuracy": 1.0,
+            "missed_values": 0
+          },
+          "minimum": {
+            "correct": 21,
+            "total": 21,
+            "accuracy": 1.0,
+            "ambiguous_excluded": 0,
+            "gold_null": 20,
+            "false_positive_values": 0,
+            "hallucination_rate": 0.0,
+            "gold_nonnull": 1,
+            "nonnull_correct": 1,
+            "nonnull_accuracy": 1.0,
+            "missed_values": 0
+          },
+          "days": {
+            "correct": 20,
+            "total": 21,
+            "accuracy": 0.9523809523809523,
+            "ambiguous_excluded": 0,
+            "gold_null": 12,
+            "false_positive_values": 1,
+            "hallucination_rate": 0.08333333333333333,
+            "gold_nonnull": 9,
+            "nonnull_correct": 9,
+            "nonnull_accuracy": 1.0,
+            "missed_values": 0
+          },
+          "prior_step": {
+            "correct": 21,
+            "total": 21,
+            "accuracy": 1.0,
+            "ambiguous_excluded": 0,
+            "gold_null": 13,
+            "false_positive_values": 0,
+            "hallucination_rate": 0.0,
+            "gold_nonnull": 8,
+            "nonnull_correct": 8,
+            "nonnull_accuracy": 1.0,
+            "missed_values": 0
+          },
+          "merchant": {
+            "correct": 19,
+            "total": 21,
+            "accuracy": 0.9047619047619048,
+            "ambiguous_excluded": 0
+          },
+          "category": {
+            "correct": 21,
+            "total": 21,
+            "accuracy": 1.0,
+            "ambiguous_excluded": 0
+          },
+          "valid_from": {
+            "correct": 18,
+            "total": 20,
+            "accuracy": 0.9,
+            "ambiguous_excluded": 1
+          },
+          "valid_to": {
+            "correct": 18,
+            "total": 21,
+            "accuracy": 0.8571428571428571,
+            "ambiguous_excluded": 0
+          }
+        },
+        "primary_micro": {
+          "correct": 100,
+          "total": 101,
+          "accuracy": 0.9900990099009901
+        },
+        "cap_amount_only": {
+          "correct": 19,
+          "total": 19,
+          "accuracy": 1.0
+        },
+        "fully_correct_unambiguous_rows": 17,
+        "unambiguous_primary_rows": 18,
+        "hallucination": {
+          "false_positive_values": 1,
+          "gold_null": 57,
+          "rate": 0.017543859649122806
+        },
+        "schema_valid": {
+          "correct": 21,
+          "total": 21,
+          "rate": 1.0
+        },
+        "latency_ms": {
+          "mean": 854.9352380952381,
+          "p50": 820.18,
+          "p95": 1068.87
+        },
+        "input_tokens": 26352,
+        "output_tokens": 1855,
+        "calls_with_token_usage": 21,
+        "usd": 0.0125431,
+        "errors": [
+          {
+            "id": "promo-041",
+            "bank": "Banco Cuscatlán",
+            "field": "days",
+            "gold": null,
+            "predicted": [
+              6
+            ]
+          },
+          {
+            "id": "promo-043",
+            "bank": "Banco Cuscatlán",
+            "field": "merchant",
+            "gold": null,
+            "predicted": "Zapaterías del país"
+          },
+          {
+            "id": "promo-047",
+            "bank": "Promerica",
+            "field": "merchant",
+            "gold": "El Zocalo",
+            "predicted": "El Zocalo Chalatenango y Usulután"
+          },
+          {
+            "id": "promo-031",
+            "bank": "BAC Credomatic",
+            "field": "valid_from",
+            "gold": "2026-12-01",
+            "predicted": "2026-12-05"
+          },
+          {
+            "id": "promo-044",
+            "bank": "Promerica",
+            "field": "valid_from",
+            "gold": "2026-12-01",
+            "predicted": "2026-12-02"
+          },
+          {
+            "id": "promo-031",
+            "bank": "BAC Credomatic",
+            "field": "valid_to",
+            "gold": "2026-12-31",
+            "predicted": "2026-12-26"
+          },
+          {
+            "id": "promo-044",
+            "bank": "Promerica",
+            "field": "valid_to",
+            "gold": "2026-12-31",
+            "predicted": "2026-12-30"
+          },
+          {
+            "id": "promo-048",
+            "bank": "Promerica",
+            "field": "valid_to",
+            "gold": "2026-12-31",
+            "predicted": "2026-12-28"
+          }
+        ]
+      },
+      "llm_run": "test-v2"
+    }
+  },
+  "prompt_iteration": {
+    "dev_v1": {
+      "rows": 30,
+      "predictions": 30,
+      "fields": {
+        "percent": {
+          "correct": 26,
+          "total": 26,
+          "accuracy": 1.0,
+          "ambiguous_excluded": 4,
+          "gold_null": 2,
+          "false_positive_values": 0,
+          "hallucination_rate": 0.0,
+          "gold_nonnull": 24,
+          "nonnull_correct": 24,
+          "nonnull_accuracy": 1.0,
+          "missed_values": 0
+        },
+        "cap": {
+          "correct": 22,
+          "total": 28,
+          "accuracy": 0.7857142857142857,
+          "ambiguous_excluded": 2,
+          "gold_null": 16,
+          "false_positive_values": 0,
+          "hallucination_rate": 0.0,
+          "gold_nonnull": 12,
+          "nonnull_correct": 6,
+          "nonnull_accuracy": 0.5,
+          "missed_values": 0
+        },
+        "minimum": {
+          "correct": 30,
+          "total": 30,
+          "accuracy": 1.0,
+          "ambiguous_excluded": 0,
+          "gold_null": 29,
+          "false_positive_values": 0,
+          "hallucination_rate": 0.0,
+          "gold_nonnull": 1,
+          "nonnull_correct": 1,
+          "nonnull_accuracy": 1.0,
+          "missed_values": 0
+        },
+        "days": {
+          "correct": 26,
+          "total": 29,
+          "accuracy": 0.896551724137931,
+          "ambiguous_excluded": 1,
+          "gold_null": 20,
+          "false_positive_values": 3,
+          "hallucination_rate": 0.15,
+          "gold_nonnull": 9,
+          "nonnull_correct": 9,
+          "nonnull_accuracy": 1.0,
+          "missed_values": 0
+        },
+        "prior_step": {
+          "correct": 29,
+          "total": 30,
+          "accuracy": 0.9666666666666667,
+          "ambiguous_excluded": 0,
+          "gold_null": 21,
+          "false_positive_values": 1,
+          "hallucination_rate": 0.047619047619047616,
+          "gold_nonnull": 9,
+          "nonnull_correct": 9,
+          "nonnull_accuracy": 1.0,
+          "missed_values": 0
+        },
+        "merchant": {
+          "correct": 26,
+          "total": 30,
+          "accuracy": 0.8666666666666667,
+          "ambiguous_excluded": 0
+        },
+        "category": {
+          "correct": 23,
+          "total": 29,
+          "accuracy": 0.7931034482758621,
+          "ambiguous_excluded": 1
+        },
+        "valid_from": {
+          "correct": 27,
+          "total": 28,
+          "accuracy": 0.9642857142857143,
+          "ambiguous_excluded": 2
+        },
+        "valid_to": {
+          "correct": 28,
+          "total": 29,
+          "accuracy": 0.9655172413793104,
+          "ambiguous_excluded": 1
+        }
+      },
+      "primary_micro": {
+        "correct": 133,
+        "total": 143,
+        "accuracy": 0.9300699300699301
+      },
+      "cap_amount_only": {
+        "correct": 28,
+        "total": 28,
+        "accuracy": 1.0
+      },
+      "fully_correct_unambiguous_rows": 16,
+      "unambiguous_primary_rows": 25,
+      "hallucination": {
+        "false_positive_values": 4,
+        "gold_null": 88,
+        "rate": 0.045454545454545456
+      },
+      "schema_valid": {
+        "correct": 30,
+        "total": 30,
+        "rate": 1.0
+      },
+      "latency_ms": {
+        "mean": 778.6463333333334,
+        "p50": 779.45,
+        "p95": 992.48
+      },
+      "input_tokens": 30248,
+      "output_tokens": 2861,
+      "calls_with_token_usage": 30,
+      "usd": 0.0162269
+    },
+    "dev_v2_run": "dev-v2"
+  },
+  "total_usage": {
+    "calls": 81,
+    "input_tokens": 95188,
+    "output_tokens": 7204,
+    "usd": 0.0465664
+  },
+  "agreement": {
+    "dev": {
+      "percent": {
+        "n": 26,
+        "agree": 26,
+        "agree_correct": 26,
+        "ambiguous": 4
+      },
+      "cap": {
+        "n": 28,
+        "agree": 25,
+        "agree_correct": 25,
+        "disagree": 3,
+        "ambiguous": 2
+      },
+      "minimum": {
+        "n": 30,
+        "agree": 30,
+        "agree_correct": 30
+      },
+      "days": {
+        "n": 29,
+        "agree": 28,
+        "agree_correct": 28,
+        "ambiguous": 1,
+        "disagree": 1
+      },
+      "prior_step": {
+        "n": 30,
+        "agree": 30,
+        "agree_correct": 30
+      }
+    },
+    "test": {
+      "percent": {
+        "ambiguous": 2,
+        "n": 19,
+        "agree": 19,
+        "agree_correct": 19
+      },
+      "cap": {
+        "ambiguous": 2,
+        "n": 19,
+        "agree": 18,
+        "agree_correct": 18,
+        "disagree": 1
+      },
+      "minimum": {
+        "n": 21,
+        "agree": 21,
+        "agree_correct": 21
+      },
+      "days": {
+        "n": 21,
+        "agree": 20,
+        "agree_correct": 20,
+        "disagree": 1
+      },
+      "prior_step": {
+        "n": 21,
+        "agree": 21,
+        "agree_correct": 21
+      }
+    }
+  }
+}

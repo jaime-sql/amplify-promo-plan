@@ -1,0 +1,98 @@
+[
+  {
+    "id": "promo-004",
+    "split": "dev",
+    "bank": "BAC Credomatic",
+    "source_url": "https://www.mipromo.com/sv/deal/55146/salud-digna/10-de-descuento-en-estudios-de-laboratorio-en-clinica-salud",
+    "ambiguous_fields": {
+      "valid_from": "Description says 23 March 2026; restrictions say 1 February 2026."
+    }
+  },
+  {
+    "id": "promo-011",
+    "split": "dev",
+    "bank": "BAC Credomatic",
+    "source_url": "https://www.mipromo.com/sv/deal/58534/farmacias-uno/hasta-50-de-descuento-en-productos-seleccionados-en-farmacia",
+    "ambiguous_fields": {
+      "percent": "Variable discount from 5% up to 50%."
+    }
+  },
+  {
+    "id": "promo-013",
+    "split": "dev",
+    "bank": "Banco Cuscatlán",
+    "source_url": "https://www.bancocuscatlan.com/tarjetas/promociones/promocion/Fudem/13602",
+    "ambiguous_fields": {
+      "percent": "Up to 80% on selected frames and up to 20% on Blue Filter lenses."
+    }
+  },
+  {
+    "id": "promo-024",
+    "split": "dev",
+    "bank": "Promerica",
+    "source_url": "https://solucionesdigitales.promerica.com.sv/meapuntocomercios/casa-1800",
+    "ambiguous_fields": {
+      "days": "Restaurants: Monday-Friday in December 2026; hotels: Sunday-Friday in April and May 2026.",
+      "category": "The same promotion covers restaurants and hotels with different conditions.",
+      "valid_from": "Different validity periods for restaurants and hotels.",
+      "valid_to": "Hotels end in May 2026; restaurants end in December 2026."
+    }
+  },
+  {
+    "id": "promo-028",
+    "split": "dev",
+    "bank": "Promerica",
+    "source_url": "https://solucionesdigitales.promerica.com.sv/promos25razones/supermercados",
+    "ambiguous_fields": {
+      "percent": "Visa 25%; Mastercard 15%.",
+      "cap": "Visa account $25; Mastercard account $15."
+    }
+  },
+  {
+    "id": "promo-030",
+    "split": "dev",
+    "bank": "Promerica",
+    "source_url": "https://solucionesdigitales.promerica.com.sv/meapuntocomercios/legends-at-the-pier",
+    "ambiguous_fields": {
+      "percent": "Credit card 20%; debit card 10%.",
+      "cap": "Credit card $20; debit card $10."
+    }
+  },
+  {
+    "id": "promo-031",
+    "split": "test",
+    "bank": "BAC Credomatic",
+    "source_url": "https://www.baccredomatic.com/es-sv/personas/promociones/walmart",
+    "ambiguous_fields": {
+      "percent": "Up to 14% combines a 7% promotion and a 7% permanent loyalty benefit.",
+      "cap": "The $14 cap applies only to the additional 7%; the permanent 7% has a separate monthly cap not quantified in the text."
+    }
+  },
+  {
+    "id": "promo-034",
+    "split": "test",
+    "bank": "BAC Credomatic",
+    "source_url": "https://www.baccredomatic.com/es-sv/personas/promociones/walmart",
+    "ambiguous_fields": {
+      "percent": "18% immediate discount; headline of up to 25% adds a separate permanent 7% loyalty benefit."
+    }
+  },
+  {
+    "id": "promo-043",
+    "split": "test",
+    "bank": "Banco Cuscatlán",
+    "source_url": "https://www.bancocuscatlan.com/tarjetas/promociones/promocion/Banco%20CUSCATLAN/14230",
+    "ambiguous_fields": {
+      "cap": "Summary says $25 per purchase; detailed terms say $25 per cardholder during the promotion."
+    }
+  },
+  {
+    "id": "promo-050",
+    "split": "test",
+    "bank": "Promerica",
+    "source_url": "https://solucionesdigitales.promerica.com.sv/meapuntocomercios/la-parilla-del-pana",
+    "ambiguous_fields": {
+      "valid_from": "Summary says November and December 2026; detailed terms say December 2026."
+    }
+  }
+]

@@ -1,0 +1,2005 @@
+{
+  "scored_at": "2026-12-29T01:00:01-06:00",
+  "holdout_sha256": "1370dcb08cae7e12081f6b0ea42fc95c87283f4b5c1948705889a7d18cad0838",
+  "prediction_sha256": {
+    "results/baseline-holdout.jsonl": "f82cef41d3945132788b79b249a106d1ff39d0f2dc148218d25a04d748a7f341",
+    "results/llm-holdout.jsonl": "6bf4b42c553e701ea0cbe34cadce1ecb4e9fdf035fe8e92e499b2dc14b761fae"
+  },
+  "groups": {
+    "all": {
+      "rows": 44,
+      "baseline": {
+        "rows": 44,
+        "predictions": 44,
+        "primary_micro": {
+          "correct": 202,
+          "total": 205,
+          "accuracy": 0.9853658536585366,
+          "wilson95": [
+            0.9578651254582188,
+            0.9950108079112
+          ]
+        },
+        "cap_amount_only": {
+          "correct": 43,
+          "total": 43,
+          "accuracy": 1.0
+        },
+        "fully_correct_unambiguous_rows": 30,
+        "unambiguous_primary_rows": 31,
+        "hallucination": {
+          "false_positive_values": 0,
+          "gold_null": 161,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.023303960351823035
+          ]
+        },
+        "schema_valid": {
+          "correct": 44,
+          "total": 44,
+          "rate": 1.0,
+          "wilson95": [
+            0.9197043962415192,
+            1.0
+          ]
+        },
+        "latency_ms": {
+          "mean": 0.3913683401399546,
+          "p50": 0.25734999508131295,
+          "p95": 0.4729509964818135
+        },
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "calls_with_token_usage": 44,
+        "usd": 0,
+        "fields": {
+          "percent": {
+            "correct": 31,
+            "total": 31,
+            "accuracy": 1.0,
+            "wilson95": [
+              0.889744604539564,
+              1.0
+            ],
+            "ambiguous_excluded": 13,
+            "gold_null": 0,
+            "false_positive_values": 0,
+            "hallucination_rate": null,
+            "gold_nonnull": 31,
+            "nonnull_correct": 31
+          },
+          "cap": {
+            "correct": 43,
+            "total": 43,
+            "accuracy": 1.0,
+            "wilson95": [
+              0.9179901967742088,
+              1.0
+            ],
+            "ambiguous_excluded": 1,
+            "gold_null": 41,
+            "false_positive_values": 0,
+            "hallucination_rate": 0.0,
+            "gold_nonnull": 2,
+            "nonnull_correct": 2
+          },
+          "cap_period": {
+            "correct": 43,
+            "total": 43,
+            "accuracy": 1.0,
+            "wilson95": [
+              0.9179901967742088,
+              1.0
+            ],
+            "ambiguous_excluded": 1,
+            "gold_null": 41,
+            "false_positive_values": 0,
+            "hallucination_rate": 0.0,
+            "gold_nonnull": 2,
+            "nonnull_correct": 2
+          },
+          "minimum": {
+            "correct": 44,
+            "total": 44,
+            "accuracy": 1.0,
+            "wilson95": [
+              0.9197043962415192,
+              1.0
+            ],
+            "ambiguous_excluded": 0,
+            "gold_null": 43,
+            "false_positive_values": 0,
+            "hallucination_rate": 0.0,
+            "gold_nonnull": 1,
+            "nonnull_correct": 1
+          },
+          "days": {
+            "correct": 43,
+            "total": 43,
+            "accuracy": 1.0,
+            "wilson95": [
+              0.9179901967742088,
+              1.0
+            ],
+            "ambiguous_excluded": 1,
+            "gold_null": 36,
+            "false_positive_values": 0,
+            "hallucination_rate": 0.0,
+            "gold_nonnull": 7,
+            "nonnull_correct": 7
+          },
+          "prior_step": {
+            "correct": 41,
+            "total": 44,
+            "accuracy": 0.9318181818181818,
+            "wilson95": [
+              0.8177495562977846,
+              0.9765406040926183
+            ],
+            "ambiguous_excluded": 0,
+            "gold_null": 41,
+            "false_positive_values": 0,
+            "hallucination_rate": 0.0,
+            "gold_nonnull": 3,
+            "nonnull_correct": 0
+          },
+          "valid_from": {
+            "correct": 44,
+            "total": 44,
+            "accuracy": 1.0,
+            "wilson95": [
+              0.9197043962415192,
+              1.0
+            ],
+            "ambiguous_excluded": 0,
+            "gold_null": 37,
+            "false_positive_values": 0,
+            "hallucination_rate": 0.0,
+            "gold_nonnull": 7,
+            "nonnull_correct": 7
+          },
+          "valid_to": {
+            "correct": 44,
+            "total": 44,
+            "accuracy": 1.0,
+            "wilson95": [
+              0.9197043962415192,
+              1.0
+            ],
+            "ambiguous_excluded": 0,
+            "gold_null": 37,
+            "false_positive_values": 0,
+            "hallucination_rate": 0.0,
+            "gold_nonnull": 7,
+            "nonnull_correct": 7
+          }
+        },
+        "all_scored_micro": {
+          "correct": 333,
+          "total": 336,
+          "accuracy": 0.9910714285714286,
+          "wilson95": [
+            0.9740821044240059,
+            0.9969589249582077
+          ]
+        },
+        "prior_step_legacy_enum": {
+          "correct": 41,
+          "total": 44,
+          "accuracy": 0.9318181818181818,
+          "wilson95": [
+            0.8177495562977846,
+            0.9765406040926183
+          ]
+        },
+        "errors": [
+          {
+            "id": "cuscatlan-cuponera-p29-bnatural-15",
+            "bank": "Banco Cuscatlán",
+            "field": "prior_step",
+            "gold": {
+              "type": "other",
+              "text": "appointment"
+            },
+            "predicted": {
+              "type": "none",
+              "text": null
+            }
+          },
+          {
+            "id": "cuscatlan-cuponera-p29-bnatural-20",
+            "bank": "Banco Cuscatlán",
+            "field": "prior_step",
+            "gold": {
+              "type": "other",
+              "text": "appointment"
+            },
+            "predicted": {
+              "type": "none",
+              "text": null
+            }
+          },
+          {
+            "id": "cuscatlan-cuponera-p37-tupreciosv",
+            "bank": "Banco Cuscatlán",
+            "field": "prior_step",
+            "gold": {
+              "type": "other",
+              "text": "code"
+            },
+            "predicted": {
+              "type": "none",
+              "text": null
+            }
+          }
+        ]
+      },
+      "llm": {
+        "rows": 44,
+        "predictions": 44,
+        "primary_micro": {
+          "correct": 199,
+          "total": 205,
+          "accuracy": 0.9707317073170731,
+          "wilson95": [
+            0.9376275292397285,
+            0.9865184764904114
+          ]
+        },
+        "cap_amount_only": {
+          "correct": 42,
+          "total": 43,
+          "accuracy": 0.9767441860465116
+        },
+        "fully_correct_unambiguous_rows": 31,
+        "unambiguous_primary_rows": 31,
+        "hallucination": {
+          "false_positive_values": 0,
+          "gold_null": 161,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.023303960351823035
+          ]
+        },
+        "schema_valid": {
+          "correct": 43,
+          "total": 44,
+          "rate": 0.9772727272727273,
+          "wilson95": [
+            0.8819229030178671,
+            0.9959767479399467
+          ]
+        },
+        "latency_ms": {
+          "mean": 694.8372727272728,
+          "p50": 670.61,
+          "p95": 882.6
+        },
+        "input_tokens": 45480,
+        "output_tokens": 2784,
+        "calls_with_token_usage": 44,
+        "usd": 0.020604,
+        "fields": {
+          "percent": {
+            "correct": 31,
+            "total": 31,
+            "accuracy": 1.0,
+            "wilson95": [
+              0.889744604539564,
+              1.0
+            ],
+            "ambiguous_excluded": 13,
+            "gold_null": 0,
+            "false_positive_values": 0,
+            "hallucination_rate": null,
+            "gold_nonnull": 31,
+            "nonnull_correct": 31
+          },
+          "cap": {
+            "correct": 42,
+            "total": 43,
+            "accuracy": 0.9767441860465116,
+            "wilson95": [
+              0.8794100655939282,
+              0.9958829127256662
+            ],
+            "ambiguous_excluded": 1,
+            "gold_null": 41,
+            "false_positive_values": 0,
+            "hallucination_rate": 0.0,
+            "gold_nonnull": 2,
+            "nonnull_correct": 2
+          },
+          "cap_period": {
+            "correct": 42,
+            "total": 43,
+            "accuracy": 0.9767441860465116,
+            "wilson95": [
+              0.8794100655939282,
+              0.9958829127256662
+            ],
+            "ambiguous_excluded": 1,
+            "gold_null": 41,
+            "false_positive_values": 0,
+            "hallucination_rate": 0.0,
+            "gold_nonnull": 2,
+            "nonnull_correct": 2
+          },
+          "minimum": {
+            "correct": 43,
+            "total": 44,
+            "accuracy": 0.9772727272727273,
+            "wilson95": [
+              0.8819229030178671,
+              0.9959767479399467
+            ],
+            "ambiguous_excluded": 0,
+            "gold_null": 43,
+            "false_positive_values": 0,
+            "hallucination_rate": 0.0,
+            "gold_nonnull": 1,
+            "nonnull_correct": 1
+          },
+          "days": {
+            "correct": 42,
+            "total": 43,
+            "accuracy": 0.9767441860465116,
+            "wilson95": [
+              0.8794100655939282,
+              0.9958829127256662
+            ],
+            "ambiguous_excluded": 1,
+            "gold_null": 36,
+            "false_positive_values": 0,
+            "hallucination_rate": 0.0,
+            "gold_nonnull": 7,
+            "nonnull_correct": 7
+          },
+          "prior_step": {
+            "correct": 41,
+            "total": 44,
+            "accuracy": 0.9318181818181818,
+            "wilson95": [
+              0.8177495562977846,
+              0.9765406040926183
+            ],
+            "ambiguous_excluded": 0,
+            "gold_null": 41,
+            "false_positive_values": 0,
+            "hallucination_rate": 0.0,
+            "gold_nonnull": 3,
+            "nonnull_correct": 0
+          },
+          "valid_from": {
+            "correct": 43,
+            "total": 44,
+            "accuracy": 0.9772727272727273,
+            "wilson95": [
+              0.8819229030178671,
+              0.9959767479399467
+            ],
+            "ambiguous_excluded": 0,
+            "gold_null": 37,
+            "false_positive_values": 0,
+            "hallucination_rate": 0.0,
+            "gold_nonnull": 7,
+            "nonnull_correct": 7
+          },
+          "valid_to": {
+            "correct": 43,
+            "total": 44,
+            "accuracy": 0.9772727272727273,
+            "wilson95": [
+              0.8819229030178671,
+              0.9959767479399467
+            ],
+            "ambiguous_excluded": 0,
+            "gold_null": 37,
+            "false_positive_values": 0,
+            "hallucination_rate": 0.0,
+            "gold_nonnull": 7,
+            "nonnull_correct": 7
+          }
+        },
+        "all_scored_micro": {
+          "correct": 327,
+          "total": 336,
+          "accuracy": 0.9732142857142857,
+          "wilson95": [
+            0.9498852485935644,
+            0.9858451979020232
+          ]
+        },
+        "prior_step_legacy_enum": {
+          "correct": 42,
+          "total": 44,
+          "accuracy": 0.9545454545454546,
+          "wilson95": [
+            0.8486500156237035,
+            0.987444890050405
+          ]
+        },
+        "errors": [
+          {
+            "id": "cuscatlan-cuponera-p29-bnatural-15",
+            "bank": "Banco Cuscatlán",
+            "field": "cap",
+            "gold": null,
+            "predicted": {
+              "__missing__": true
+            }
+          },
+          {
+            "id": "cuscatlan-cuponera-p29-bnatural-15",
+            "bank": "Banco Cuscatlán",
+            "field": "cap_period",
+            "gold": null,
+            "predicted": {
+              "__missing__": true
+            }
+          },
+          {
+            "id": "cuscatlan-cuponera-p29-bnatural-15",
+            "bank": "Banco Cuscatlán",
+            "field": "minimum",
+            "gold": null,
+            "predicted": {
+              "__missing__": true
+            }
+          },
+          {
+            "id": "cuscatlan-cuponera-p29-bnatural-15",
+            "bank": "Banco Cuscatlán",
+            "field": "days",
+            "gold": null,
+            "predicted": {
+              "__missing__": true
+            }
+          },
+          {
+            "id": "cuscatlan-cuponera-p29-bnatural-15",
+            "bank": "Banco Cuscatlán",
+            "field": "prior_step",
+            "gold": {
+              "type": "other",
+              "text": "appointment"
+            },
+            "predicted": {
+              "__missing__": true
+            }
+          },
+          {
+            "id": "cuscatlan-cuponera-p29-bnatural-20",
+            "bank": "Banco Cuscatlán",
+            "field": "prior_step",
+            "gold": {
+              "type": "other",
+              "text": "appointment"
+            },
+            "predicted": {
+              "type": "none",
+              "text": null
+            }
+          },
+          {
+            "id": "cuscatlan-cuponera-p37-tupreciosv",
+            "bank": "Banco Cuscatlán",
+            "field": "prior_step",
+            "gold": {
+              "type": "other",
+              "text": "code"
+            },
+            "predicted": {
+              "type": "other",
+              "text": "Aplica ingresando código de descuento: FAVCUSCA10."
+            }
+          },
+          {
+            "id": "cuscatlan-cuponera-p29-bnatural-15",
+            "bank": "Banco Cuscatlán",
+            "field": "valid_from",
+            "gold": null,
+            "predicted": {
+              "__missing__": true
+            }
+          },
+          {
+            "id": "cuscatlan-cuponera-p29-bnatural-15",
+            "bank": "Banco Cuscatlán",
+            "field": "valid_to",
+            "gold": null,
+            "predicted": {
+              "__missing__": true
+            }
+          }
+        ]
+      },
+      "decision": {
+        "percent": {
+          "total": 31,
+          "accepted": 31,
+          "coverage": 1.0,
+          "coverage_wilson95": [
+            0.889744604539564,
+            1.0
+          ],
+          "correct": 31,
+          "precision": 1.0,
+          "precision_wilson95": [
+            0.889744604539564,
+            1.0
+          ],
+          "wrong_shipped": 0,
+          "wrong": [],
+          "accepted_null": 0,
+          "ambiguous_excluded": 13,
+          "ambiguous_agreed": 9
+        },
+        "days": {
+          "total": 43,
+          "accepted": 42,
+          "coverage": 0.9767441860465116,
+          "coverage_wilson95": [
+            0.8794100655939282,
+            0.9958829127256662
+          ],
+          "correct": 42,
+          "precision": 1.0,
+          "precision_wilson95": [
+            0.916201209134296,
+            0.9999999999999999
+          ],
+          "wrong_shipped": 0,
+          "wrong": [],
+          "accepted_null": 35,
+          "ambiguous_excluded": 1,
+          "ambiguous_agreed": 0
+        },
+        "prior_step": {
+          "total": 44,
+          "accepted": 42,
+          "coverage": 0.9545454545454546,
+          "coverage_wilson95": [
+            0.8486500156237035,
+            0.987444890050405
+          ],
+          "correct": 41,
+          "precision": 0.9761904761904762,
+          "precision_wilson95": [
+            0.8767879842623334,
+            0.9957845958655673
+          ],
+          "wrong_shipped": 1,
+          "wrong": [
+            {
+              "id": "cuscatlan-cuponera-p29-bnatural-20",
+              "gold": {
+                "type": "other",
+                "text": "appointment"
+              },
+              "predicted": {
+                "type": "none",
+                "text": null
+              }
+            }
+          ],
+          "accepted_null": 42,
+          "ambiguous_excluded": 0,
+          "ambiguous_agreed": 0
+        }
+      },
+      "decision_with_review_warnings": {
+        "percent": {
+          "total": 31,
+          "accepted": 5,
+          "coverage": 0.16129032258064516,
+          "coverage_wilson95": [
+            0.070926244433653,
+            0.3263435395879326
+          ],
+          "correct": 5,
+          "precision": 1.0,
+          "precision_wilson95": [
+            0.5655175352168251,
+            1.0
+          ],
+          "wrong_shipped": 0,
+          "wrong": [],
+          "accepted_null": 0,
+          "ambiguous_excluded": 13,
+          "ambiguous_agreed": 0
+        },
+        "days": {
+          "total": 43,
+          "accepted": 5,
+          "coverage": 0.11627906976744186,
+          "coverage_wilson95": [
+            0.05070427739804166,
+            0.24479161810082128
+          ],
+          "correct": 5,
+          "precision": 1.0,
+          "precision_wilson95": [
+            0.5655175352168251,
+            1.0
+          ],
+          "wrong_shipped": 0,
+          "wrong": [],
+          "accepted_null": 5,
+          "ambiguous_excluded": 1,
+          "ambiguous_agreed": 0
+        },
+        "prior_step": {
+          "total": 44,
+          "accepted": 5,
+          "coverage": 0.11363636363636363,
+          "coverage_wilson95": [
+            0.04952780601092492,
+            0.23979152416608285
+          ],
+          "correct": 5,
+          "precision": 1.0,
+          "precision_wilson95": [
+            0.5655175352168251,
+            1.0
+          ],
+          "wrong_shipped": 0,
+          "wrong": [],
+          "accepted_null": 5,
+          "ambiguous_excluded": 0,
+          "ambiguous_agreed": 0
+        }
+      }
+    },
+    "Banco Cuscatlán": {
+      "rows": 37,
+      "baseline": {
+        "rows": 37,
+        "predictions": 37,
+        "primary_micro": {
+          "correct": 169,
+          "total": 172,
+          "accuracy": 0.9825581395348837,
+          "wilson95": [
+            0.9499814467435205,
+            0.9940507576825729
+          ]
+        },
+        "cap_amount_only": {
+          "correct": 36,
+          "total": 36,
+          "accuracy": 1.0
+        },
+        "fully_correct_unambiguous_rows": 25,
+        "unambiguous_primary_rows": 26,
+        "hallucination": {
+          "false_positive_values": 0,
+          "gold_null": 133,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.02807233168807166
+          ]
+        },
+        "schema_valid": {
+          "correct": 37,
+          "total": 37,
+          "rate": 1.0,
+          "wilson95": [
+            0.9059421741627975,
+            1.0
+          ]
+        },
+        "latency_ms": {
+          "mean": 0.28501191873392845,
+          "p50": 0.25734999508131295,
+          "p95": 0.4729509964818135
+        },
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "calls_with_token_usage": 37,
+        "usd": 0,
+        "fields": {
+          "percent": {
+            "correct": 26,
+            "total": 26,
+            "accuracy": 1.0,
+            "wilson95": [
+              0.8712710781407846,
+              1.0
+            ],
+            "ambiguous_excluded": 11,
+            "gold_null": 0,
+            "false_positive_values": 0,
+            "hallucination_rate": null,
+            "gold_nonnull": 26,
+            "nonnull_correct": 26
+          },
+          "cap": {
+            "correct": 36,
+            "total": 36,
+            "accuracy": 1.0,
+            "wilson95": [
+              0.9035813714055363,
+              1.0
+            ],
+            "ambiguous_excluded": 1,
+            "gold_null": 34,
+            "false_positive_values": 0,
+            "hallucination_rate": 0.0,
+            "gold_nonnull": 2,
+            "nonnull_correct": 2
+          },
+          "cap_period": {
+            "correct": 36,
+            "total": 36,
+            "accuracy": 1.0,
+            "wilson95": [
+              0.9035813714055363,
+              1.0
+            ],
+            "ambiguous_excluded": 1,
+            "gold_null": 34,
+            "false_positive_values": 0,
+            "hallucination_rate": 0.0,
+            "gold_nonnull": 2,
+            "nonnull_correct": 2
+          },
+          "minimum": {
+            "correct": 37,
+            "total": 37,
+            "accuracy": 1.0,
+            "wilson95": [
+              0.9059421741627975,
+              1.0
+            ],
+            "ambiguous_excluded": 0,
+            "gold_null": 36,
+            "false_positive_values": 0,
+            "hallucination_rate": 0.0,
+            "gold_nonnull": 1,
+            "nonnull_correct": 1
+          },
+          "days": {
+            "correct": 36,
+            "total": 36,
+            "accuracy": 1.0,
+            "wilson95": [
+              0.9035813714055363,
+              1.0
+            ],
+            "ambiguous_excluded": 1,
+            "gold_null": 29,
+            "false_positive_values": 0,
+            "hallucination_rate": 0.0,
+            "gold_nonnull": 7,
+            "nonnull_correct": 7
+          },
+          "prior_step": {
+            "correct": 34,
+            "total": 37,
+            "accuracy": 0.918918918918919,
+            "wilson95": [
+              0.7869932065071162,
+              0.9720394258995521
+            ],
+            "ambiguous_excluded": 0,
+            "gold_null": 34,
+            "false_positive_values": 0,
+            "hallucination_rate": 0.0,
+            "gold_nonnull": 3,
+            "nonnull_correct": 0
+          },
+          "valid_from": {
+            "correct": 37,
+            "total": 37,
+            "accuracy": 1.0,
+            "wilson95": [
+              0.9059421741627975,
+              1.0
+            ],
+            "ambiguous_excluded": 0,
+            "gold_null": 37,
+            "false_positive_values": 0,
+            "hallucination_rate": 0.0,
+            "gold_nonnull": 0,
+            "nonnull_correct": 0
+          },
+          "valid_to": {
+            "correct": 37,
+            "total": 37,
+            "accuracy": 1.0,
+            "wilson95": [
+              0.9059421741627975,
+              1.0
+            ],
+            "ambiguous_excluded": 0,
+            "gold_null": 37,
+            "false_positive_values": 0,
+            "hallucination_rate": 0.0,
+            "gold_nonnull": 0,
+            "nonnull_correct": 0
+          }
+        },
+        "all_scored_micro": {
+          "correct": 279,
+          "total": 282,
+          "accuracy": 0.9893617021276596,
+          "wilson95": [
+            0.9691946708153405,
+            0.9963755482099284
+          ]
+        },
+        "prior_step_legacy_enum": {
+          "correct": 34,
+          "total": 37,
+          "accuracy": 0.918918918918919,
+          "wilson95": [
+            0.7869932065071162,
+            0.9720394258995521
+          ]
+        },
+        "errors": [
+          {
+            "id": "cuscatlan-cuponera-p29-bnatural-15",
+            "bank": "Banco Cuscatlán",
+            "field": "prior_step",
+            "gold": {
+              "type": "other",
+              "text": "appointment"
+            },
+            "predicted": {
+              "type": "none",
+              "text": null
+            }
+          },
+          {
+            "id": "cuscatlan-cuponera-p29-bnatural-20",
+            "bank": "Banco Cuscatlán",
+            "field": "prior_step",
+            "gold": {
+              "type": "other",
+              "text": "appointment"
+            },
+            "predicted": {
+              "type": "none",
+              "text": null
+            }
+          },
+          {
+            "id": "cuscatlan-cuponera-p37-tupreciosv",
+            "bank": "Banco Cuscatlán",
+            "field": "prior_step",
+            "gold": {
+              "type": "other",
+              "text": "code"
+            },
+            "predicted": {
+              "type": "none",
+              "text": null
+            }
+          }
+        ]
+      },
+      "llm": {
+        "rows": 37,
+        "predictions": 37,
+        "primary_micro": {
+          "correct": 166,
+          "total": 172,
+          "accuracy": 0.9651162790697675,
+          "wilson95": [
+            0.9259943246050782,
+            0.9839162338779036
+          ]
+        },
+        "cap_amount_only": {
+          "correct": 35,
+          "total": 36,
+          "accuracy": 0.9722222222222222
+        },
+        "fully_correct_unambiguous_rows": 26,
+        "unambiguous_primary_rows": 26,
+        "hallucination": {
+          "false_positive_values": 0,
+          "gold_null": 133,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.02807233168807166
+          ]
+        },
+        "schema_valid": {
+          "correct": 36,
+          "total": 37,
+          "rate": 0.972972972972973,
+          "wilson95": [
+            0.861759301362695,
+            0.9952130255480596
+          ]
+        },
+        "latency_ms": {
+          "mean": 693.9332432432432,
+          "p50": 670.15,
+          "p95": 948.15
+        },
+        "input_tokens": 38216,
+        "output_tokens": 2295,
+        "calls_with_token_usage": 37,
+        "usd": 0.0172023,
+        "fields": {
+          "percent": {
+            "correct": 26,
+            "total": 26,
+            "accuracy": 1.0,
+            "wilson95": [
+              0.8712710781407846,
+              1.0
+            ],
+            "ambiguous_excluded": 11,
+            "gold_null": 0,
+            "false_positive_values": 0,
+            "hallucination_rate": null,
+            "gold_nonnull": 26,
+            "nonnull_correct": 26
+          },
+          "cap": {
+            "correct": 35,
+            "total": 36,
+            "accuracy": 0.9722222222222222,
+            "wilson95": [
+              0.8583028134672614,
+              0.9950795928601897
+            ],
+            "ambiguous_excluded": 1,
+            "gold_null": 34,
+            "false_positive_values": 0,
+            "hallucination_rate": 0.0,
+            "gold_nonnull": 2,
+            "nonnull_correct": 2
+          },
+          "cap_period": {
+            "correct": 35,
+            "total": 36,
+            "accuracy": 0.9722222222222222,
+            "wilson95": [
+              0.8583028134672614,
+              0.9950795928601897
+            ],
+            "ambiguous_excluded": 1,
+            "gold_null": 34,
+            "false_positive_values": 0,
+            "hallucination_rate": 0.0,
+            "gold_nonnull": 2,
+            "nonnull_correct": 2
+          },
+          "minimum": {
+            "correct": 36,
+            "total": 37,
+            "accuracy": 0.972972972972973,
+            "wilson95": [
+              0.861759301362695,
+              0.9952130255480596
+            ],
+            "ambiguous_excluded": 0,
+            "gold_null": 36,
+            "false_positive_values": 0,
+            "hallucination_rate": 0.0,
+            "gold_nonnull": 1,
+            "nonnull_correct": 1
+          },
+          "days": {
+            "correct": 35,
+            "total": 36,
+            "accuracy": 0.9722222222222222,
+            "wilson95": [
+              0.8583028134672614,
+              0.9950795928601897
+            ],
+            "ambiguous_excluded": 1,
+            "gold_null": 29,
+            "false_positive_values": 0,
+            "hallucination_rate": 0.0,
+            "gold_nonnull": 7,
+            "nonnull_correct": 7
+          },
+          "prior_step": {
+            "correct": 34,
+            "total": 37,
+            "accuracy": 0.918918918918919,
+            "wilson95": [
+              0.7869932065071162,
+              0.9720394258995521
+            ],
+            "ambiguous_excluded": 0,
+            "gold_null": 34,
+            "false_positive_values": 0,
+            "hallucination_rate": 0.0,
+            "gold_nonnull": 3,
+            "nonnull_correct": 0
+          },
+          "valid_from": {
+            "correct": 36,
+            "total": 37,
+            "accuracy": 0.972972972972973,
+            "wilson95": [
+              0.861759301362695,
+              0.9952130255480596
+            ],
+            "ambiguous_excluded": 0,
+            "gold_null": 37,
+            "false_positive_values": 0,
+            "hallucination_rate": 0.0,
+            "gold_nonnull": 0,
+            "nonnull_correct": 0
+          },
+          "valid_to": {
+            "correct": 36,
+            "total": 37,
+            "accuracy": 0.972972972972973,
+            "wilson95": [
+              0.861759301362695,
+              0.9952130255480596
+            ],
+            "ambiguous_excluded": 0,
+            "gold_null": 37,
+            "false_positive_values": 0,
+            "hallucination_rate": 0.0,
+            "gold_nonnull": 0,
+            "nonnull_correct": 0
+          }
+        },
+        "all_scored_micro": {
+          "correct": 273,
+          "total": 282,
+          "accuracy": 0.9680851063829787,
+          "wilson95": [
+            0.9404686002073683,
+            0.9831203049472366
+          ]
+        },
+        "prior_step_legacy_enum": {
+          "correct": 35,
+          "total": 37,
+          "accuracy": 0.9459459459459459,
+          "wilson95": [
+            0.822953456491869,
+            0.9850490231668423
+          ]
+        },
+        "errors": [
+          {
+            "id": "cuscatlan-cuponera-p29-bnatural-15",
+            "bank": "Banco Cuscatlán",
+            "field": "cap",
+            "gold": null,
+            "predicted": {
+              "__missing__": true
+            }
+          },
+          {
+            "id": "cuscatlan-cuponera-p29-bnatural-15",
+            "bank": "Banco Cuscatlán",
+            "field": "cap_period",
+            "gold": null,
+            "predicted": {
+              "__missing__": true
+            }
+          },
+          {
+            "id": "cuscatlan-cuponera-p29-bnatural-15",
+            "bank": "Banco Cuscatlán",
+            "field": "minimum",
+            "gold": null,
+            "predicted": {
+              "__missing__": true
+            }
+          },
+          {
+            "id": "cuscatlan-cuponera-p29-bnatural-15",
+            "bank": "Banco Cuscatlán",
+            "field": "days",
+            "gold": null,
+            "predicted": {
+              "__missing__": true
+            }
+          },
+          {
+            "id": "cuscatlan-cuponera-p29-bnatural-15",
+            "bank": "Banco Cuscatlán",
+            "field": "prior_step",
+            "gold": {
+              "type": "other",
+              "text": "appointment"
+            },
+            "predicted": {
+              "__missing__": true
+            }
+          },
+          {
+            "id": "cuscatlan-cuponera-p29-bnatural-20",
+            "bank": "Banco Cuscatlán",
+            "field": "prior_step",
+            "gold": {
+              "type": "other",
+              "text": "appointment"
+            },
+            "predicted": {
+              "type": "none",
+              "text": null
+            }
+          },
+          {
+            "id": "cuscatlan-cuponera-p37-tupreciosv",
+            "bank": "Banco Cuscatlán",
+            "field": "prior_step",
+            "gold": {
+              "type": "other",
+              "text": "code"
+            },
+            "predicted": {
+              "type": "other",
+              "text": "Aplica ingresando código de descuento: FAVCUSCA10."
+            }
+          },
+          {
+            "id": "cuscatlan-cuponera-p29-bnatural-15",
+            "bank": "Banco Cuscatlán",
+            "field": "valid_from",
+            "gold": null,
+            "predicted": {
+              "__missing__": true
+            }
+          },
+          {
+            "id": "cuscatlan-cuponera-p29-bnatural-15",
+            "bank": "Banco Cuscatlán",
+            "field": "valid_to",
+            "gold": null,
+            "predicted": {
+              "__missing__": true
+            }
+          }
+        ]
+      },
+      "decision": {
+        "percent": {
+          "total": 26,
+          "accepted": 26,
+          "coverage": 1.0,
+          "coverage_wilson95": [
+            0.8712710781407846,
+            1.0
+          ],
+          "correct": 26,
+          "precision": 1.0,
+          "precision_wilson95": [
+            0.8712710781407846,
+            1.0
+          ],
+          "wrong_shipped": 0,
+          "wrong": [],
+          "accepted_null": 0,
+          "ambiguous_excluded": 11,
+          "ambiguous_agreed": 7
+        },
+        "days": {
+          "total": 36,
+          "accepted": 35,
+          "coverage": 0.9722222222222222,
+          "coverage_wilson95": [
+            0.8583028134672614,
+            0.9950795928601897
+          ],
+          "correct": 35,
+          "precision": 1.0,
+          "precision_wilson95": [
+            0.9010990076755959,
+            0.9999999999999999
+          ],
+          "wrong_shipped": 0,
+          "wrong": [],
+          "accepted_null": 28,
+          "ambiguous_excluded": 1,
+          "ambiguous_agreed": 0
+        },
+        "prior_step": {
+          "total": 37,
+          "accepted": 35,
+          "coverage": 0.9459459459459459,
+          "coverage_wilson95": [
+            0.822953456491869,
+            0.9850490231668423
+          ],
+          "correct": 34,
+          "precision": 0.9714285714285714,
+          "precision_wilson95": [
+            0.8546691276638632,
+            0.9949385081445556
+          ],
+          "wrong_shipped": 1,
+          "wrong": [
+            {
+              "id": "cuscatlan-cuponera-p29-bnatural-20",
+              "gold": {
+                "type": "other",
+                "text": "appointment"
+              },
+              "predicted": {
+                "type": "none",
+                "text": null
+              }
+            }
+          ],
+          "accepted_null": 35,
+          "ambiguous_excluded": 0,
+          "ambiguous_agreed": 0
+        }
+      },
+      "decision_with_review_warnings": {
+        "percent": {
+          "total": 26,
+          "accepted": 0,
+          "coverage": 0.0,
+          "coverage_wilson95": [
+            0.0,
+            0.1287289218592153
+          ],
+          "correct": 0,
+          "precision": null,
+          "precision_wilson95": null,
+          "wrong_shipped": 0,
+          "wrong": [],
+          "accepted_null": 0,
+          "ambiguous_excluded": 11,
+          "ambiguous_agreed": 0
+        },
+        "days": {
+          "total": 36,
+          "accepted": 0,
+          "coverage": 0.0,
+          "coverage_wilson95": [
+            0.0,
+            0.09641862859446367
+          ],
+          "correct": 0,
+          "precision": null,
+          "precision_wilson95": null,
+          "wrong_shipped": 0,
+          "wrong": [],
+          "accepted_null": 0,
+          "ambiguous_excluded": 1,
+          "ambiguous_agreed": 0
+        },
+        "prior_step": {
+          "total": 37,
+          "accepted": 0,
+          "coverage": 0.0,
+          "coverage_wilson95": [
+            0.0,
+            0.09405782583720251
+          ],
+          "correct": 0,
+          "precision": null,
+          "precision_wilson95": null,
+          "wrong_shipped": 0,
+          "wrong": [],
+          "accepted_null": 0,
+          "ambiguous_excluded": 0,
+          "ambiguous_agreed": 0
+        }
+      }
+    },
+    "Banco Agrícola": {
+      "rows": 7,
+      "baseline": {
+        "rows": 7,
+        "predictions": 7,
+        "primary_micro": {
+          "correct": 33,
+          "total": 33,
+          "accuracy": 1.0,
+          "wilson95": [
+            0.895730002457548,
+            1.0
+          ]
+        },
+        "cap_amount_only": {
+          "correct": 7,
+          "total": 7,
+          "accuracy": 1.0
+        },
+        "fully_correct_unambiguous_rows": 5,
+        "unambiguous_primary_rows": 5,
+        "hallucination": {
+          "false_positive_values": 0,
+          "gold_null": 28,
+          "rate": 0.0,
+          "wilson95": [
+            1.3877787807814457e-17,
+            0.12064330476584563
+          ]
+        },
+        "schema_valid": {
+          "correct": 7,
+          "total": 7,
+          "rate": 1.0,
+          "wilson95": [
+            0.6456695649333126,
+            1.0
+          ]
+        },
+        "latency_ms": {
+          "mean": 0.9535379961432356,
+          "p50": 0.2674089919310063,
+          "p95": 5.22695500694681
+        },
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "calls_with_token_usage": 7,
+        "usd": 0,
+        "fields": {
+          "percent": {
+            "correct": 5,
+            "total": 5,
+            "accuracy": 1.0,
+            "wilson95": [
+              0.5655175352168251,
+              1.0
+            ],
+            "ambiguous_excluded": 2,
+            "gold_null": 0,
+            "false_positive_values": 0,
+            "hallucination_rate": null,
+            "gold_nonnull": 5,
+            "nonnull_correct": 5
+          },
+          "cap": {
+            "correct": 7,
+            "total": 7,
+            "accuracy": 1.0,
+            "wilson95": [
+              0.6456695649333126,
+              1.0
+            ],
+            "ambiguous_excluded": 0,
+            "gold_null": 7,
+            "false_positive_values": 0,
+            "hallucination_rate": 0.0,
+            "gold_nonnull": 0,
+            "nonnull_correct": 0
+          },
+          "cap_period": {
+            "correct": 7,
+            "total": 7,
+            "accuracy": 1.0,
+            "wilson95": [
+              0.6456695649333126,
+              1.0
+            ],
+            "ambiguous_excluded": 0,
+            "gold_null": 7,
+            "false_positive_values": 0,
+            "hallucination_rate": 0.0,
+            "gold_nonnull": 0,
+            "nonnull_correct": 0
+          },
+          "minimum": {
+            "correct": 7,
+            "total": 7,
+            "accuracy": 1.0,
+            "wilson95": [
+              0.6456695649333126,
+              1.0
+            ],
+            "ambiguous_excluded": 0,
+            "gold_null": 7,
+            "false_positive_values": 0,
+            "hallucination_rate": 0.0,
+            "gold_nonnull": 0,
+            "nonnull_correct": 0
+          },
+          "days": {
+            "correct": 7,
+            "total": 7,
+            "accuracy": 1.0,
+            "wilson95": [
+              0.6456695649333126,
+              1.0
+            ],
+            "ambiguous_excluded": 0,
+            "gold_null": 7,
+            "false_positive_values": 0,
+            "hallucination_rate": 0.0,
+            "gold_nonnull": 0,
+            "nonnull_correct": 0
+          },
+          "prior_step": {
+            "correct": 7,
+            "total": 7,
+            "accuracy": 1.0,
+            "wilson95": [
+              0.6456695649333126,
+              1.0
+            ],
+            "ambiguous_excluded": 0,
+            "gold_null": 7,
+            "false_positive_values": 0,
+            "hallucination_rate": 0.0,
+            "gold_nonnull": 0,
+            "nonnull_correct": 0
+          },
+          "valid_from": {
+            "correct": 7,
+            "total": 7,
+            "accuracy": 1.0,
+            "wilson95": [
+              0.6456695649333126,
+              1.0
+            ],
+            "ambiguous_excluded": 0,
+            "gold_null": 0,
+            "false_positive_values": 0,
+            "hallucination_rate": null,
+            "gold_nonnull": 7,
+            "nonnull_correct": 7
+          },
+          "valid_to": {
+            "correct": 7,
+            "total": 7,
+            "accuracy": 1.0,
+            "wilson95": [
+              0.6456695649333126,
+              1.0
+            ],
+            "ambiguous_excluded": 0,
+            "gold_null": 0,
+            "false_positive_values": 0,
+            "hallucination_rate": null,
+            "gold_nonnull": 7,
+            "nonnull_correct": 7
+          }
+        },
+        "all_scored_micro": {
+          "correct": 54,
+          "total": 54,
+          "accuracy": 1.0,
+          "wilson95": [
+            0.9335864119091037,
+            1.0
+          ]
+        },
+        "prior_step_legacy_enum": {
+          "correct": 7,
+          "total": 7,
+          "accuracy": 1.0,
+          "wilson95": [
+            0.6456695649333126,
+            1.0
+          ]
+        },
+        "errors": []
+      },
+      "llm": {
+        "rows": 7,
+        "predictions": 7,
+        "primary_micro": {
+          "correct": 33,
+          "total": 33,
+          "accuracy": 1.0,
+          "wilson95": [
+            0.895730002457548,
+            1.0
+          ]
+        },
+        "cap_amount_only": {
+          "correct": 7,
+          "total": 7,
+          "accuracy": 1.0
+        },
+        "fully_correct_unambiguous_rows": 5,
+        "unambiguous_primary_rows": 5,
+        "hallucination": {
+          "false_positive_values": 0,
+          "gold_null": 28,
+          "rate": 0.0,
+          "wilson95": [
+            1.3877787807814457e-17,
+            0.12064330476584563
+          ]
+        },
+        "schema_valid": {
+          "correct": 7,
+          "total": 7,
+          "rate": 1.0,
+          "wilson95": [
+            0.6456695649333126,
+            1.0
+          ]
+        },
+        "latency_ms": {
+          "mean": 699.6157142857144,
+          "p50": 719.68,
+          "p95": 753.73
+        },
+        "input_tokens": 7264,
+        "output_tokens": 489,
+        "calls_with_token_usage": 7,
+        "usd": 0.0034017,
+        "fields": {
+          "percent": {
+            "correct": 5,
+            "total": 5,
+            "accuracy": 1.0,
+            "wilson95": [
+              0.5655175352168251,
+              1.0
+            ],
+            "ambiguous_excluded": 2,
+            "gold_null": 0,
+            "false_positive_values": 0,
+            "hallucination_rate": null,
+            "gold_nonnull": 5,
+            "nonnull_correct": 5
+          },
+          "cap": {
+            "correct": 7,
+            "total": 7,
+            "accuracy": 1.0,
+            "wilson95": [
+              0.6456695649333126,
+              1.0
+            ],
+            "ambiguous_excluded": 0,
+            "gold_null": 7,
+            "false_positive_values": 0,
+            "hallucination_rate": 0.0,
+            "gold_nonnull": 0,
+            "nonnull_correct": 0
+          },
+          "cap_period": {
+            "correct": 7,
+            "total": 7,
+            "accuracy": 1.0,
+            "wilson95": [
+              0.6456695649333126,
+              1.0
+            ],
+            "ambiguous_excluded": 0,
+            "gold_null": 7,
+            "false_positive_values": 0,
+            "hallucination_rate": 0.0,
+            "gold_nonnull": 0,
+            "nonnull_correct": 0
+          },
+          "minimum": {
+            "correct": 7,
+            "total": 7,
+            "accuracy": 1.0,
+            "wilson95": [
+              0.6456695649333126,
+              1.0
+            ],
+            "ambiguous_excluded": 0,
+            "gold_null": 7,
+            "false_positive_values": 0,
+            "hallucination_rate": 0.0,
+            "gold_nonnull": 0,
+            "nonnull_correct": 0
+          },
+          "days": {
+            "correct": 7,
+            "total": 7,
+            "accuracy": 1.0,
+            "wilson95": [
+              0.6456695649333126,
+              1.0
+            ],
+            "ambiguous_excluded": 0,
+            "gold_null": 7,
+            "false_positive_values": 0,
+            "hallucination_rate": 0.0,
+            "gold_nonnull": 0,
+            "nonnull_correct": 0
+          },
+          "prior_step": {
+            "correct": 7,
+            "total": 7,
+            "accuracy": 1.0,
+            "wilson95": [
+              0.6456695649333126,
+              1.0
+            ],
+            "ambiguous_excluded": 0,
+            "gold_null": 7,
+            "false_positive_values": 0,
+            "hallucination_rate": 0.0,
+            "gold_nonnull": 0,
+            "nonnull_correct": 0
+          },
+          "valid_from": {
+            "correct": 7,
+            "total": 7,
+            "accuracy": 1.0,
+            "wilson95": [
+              0.6456695649333126,
+              1.0
+            ],
+            "ambiguous_excluded": 0,
+            "gold_null": 0,
+            "false_positive_values": 0,
+            "hallucination_rate": null,
+            "gold_nonnull": 7,
+            "nonnull_correct": 7
+          },
+          "valid_to": {
+            "correct": 7,
+            "total": 7,
+            "accuracy": 1.0,
+            "wilson95": [
+              0.6456695649333126,
+              1.0
+            ],
+            "ambiguous_excluded": 0,
+            "gold_null": 0,
+            "false_positive_values": 0,
+            "hallucination_rate": null,
+            "gold_nonnull": 7,
+            "nonnull_correct": 7
+          }
+        },
+        "all_scored_micro": {
+          "correct": 54,
+          "total": 54,
+          "accuracy": 1.0,
+          "wilson95": [
+            0.9335864119091037,
+            1.0
+          ]
+        },
+        "prior_step_legacy_enum": {
+          "correct": 7,
+          "total": 7,
+          "accuracy": 1.0,
+          "wilson95": [
+            0.6456695649333126,
+            1.0
+          ]
+        },
+        "errors": []
+      },
+      "decision": {
+        "percent": {
+          "total": 5,
+          "accepted": 5,
+          "coverage": 1.0,
+          "coverage_wilson95": [
+            0.5655175352168251,
+            1.0
+          ],
+          "correct": 5,
+          "precision": 1.0,
+          "precision_wilson95": [
+            0.5655175352168251,
+            1.0
+          ],
+          "wrong_shipped": 0,
+          "wrong": [],
+          "accepted_null": 0,
+          "ambiguous_excluded": 2,
+          "ambiguous_agreed": 2
+        },
+        "days": {
+          "total": 7,
+          "accepted": 7,
+          "coverage": 1.0,
+          "coverage_wilson95": [
+            0.6456695649333126,
+            1.0
+          ],
+          "correct": 7,
+          "precision": 1.0,
+          "precision_wilson95": [
+            0.6456695649333126,
+            1.0
+          ],
+          "wrong_shipped": 0,
+          "wrong": [],
+          "accepted_null": 7,
+          "ambiguous_excluded": 0,
+          "ambiguous_agreed": 0
+        },
+        "prior_step": {
+          "total": 7,
+          "accepted": 7,
+          "coverage": 1.0,
+          "coverage_wilson95": [
+            0.6456695649333126,
+            1.0
+          ],
+          "correct": 7,
+          "precision": 1.0,
+          "precision_wilson95": [
+            0.6456695649333126,
+            1.0
+          ],
+          "wrong_shipped": 0,
+          "wrong": [],
+          "accepted_null": 7,
+          "ambiguous_excluded": 0,
+          "ambiguous_agreed": 0
+        }
+      },
+      "decision_with_review_warnings": {
+        "percent": {
+          "total": 5,
+          "accepted": 5,
+          "coverage": 1.0,
+          "coverage_wilson95": [
+            0.5655175352168251,
+            1.0
+          ],
+          "correct": 5,
+          "precision": 1.0,
+          "precision_wilson95": [
+            0.5655175352168251,
+            1.0
+          ],
+          "wrong_shipped": 0,
+          "wrong": [],
+          "accepted_null": 0,
+          "ambiguous_excluded": 2,
+          "ambiguous_agreed": 0
+        },
+        "days": {
+          "total": 7,
+          "accepted": 5,
+          "coverage": 0.7142857142857143,
+          "coverage_wilson95": [
+            0.35893445183261935,
+            0.9177810759959433
+          ],
+          "correct": 5,
+          "precision": 1.0,
+          "precision_wilson95": [
+            0.5655175352168251,
+            1.0
+          ],
+          "wrong_shipped": 0,
+          "wrong": [],
+          "accepted_null": 5,
+          "ambiguous_excluded": 0,
+          "ambiguous_agreed": 0
+        },
+        "prior_step": {
+          "total": 7,
+          "accepted": 5,
+          "coverage": 0.7142857142857143,
+          "coverage_wilson95": [
+            0.35893445183261935,
+            0.9177810759959433
+          ],
+          "correct": 5,
+          "precision": 1.0,
+          "precision_wilson95": [
+            0.5655175352168251,
+            1.0
+          ],
+          "wrong_shipped": 0,
+          "wrong": [],
+          "accepted_null": 5,
+          "ambiguous_excluded": 0,
+          "ambiguous_agreed": 0
+        }
+      }
+    }
+  },
+  "cost": {
+    "estimated_upper_usd": 0.051954,
+    "actual_usd": 0.020604,
+    "calls": 44,
+    "input_tokens": 45480,
+    "output_tokens": 2784,
+    "errors": 0
+  },
+  "special_prior_steps": {
+    "appointment": [
+      "cuscatlan-cuponera-p29-bnatural-15",
+      "cuscatlan-cuponera-p29-bnatural-20"
+    ],
+    "code": [
+      "cuscatlan-cuponera-p37-tupreciosv"
+    ]
+  },
+  "zapaterias_test_sensitivity": {
+    "original": {
+      "baseline": {
+        "cap": {
+          "correct": 18,
+          "total": 19,
+          "accuracy": 0.9473684210526315,
+          "ambiguous_excluded": 2,
+          "gold_null": 12,
+          "false_positive_values": 0,
+          "hallucination_rate": 0.0,
+          "gold_nonnull": 7,
+          "nonnull_correct": 6,
+          "nonnull_accuracy": 0.8571428571428571,
+          "missed_values": 0
+        },
+        "cap_amount_only": {
+          "correct": 19,
+          "total": 19,
+          "accuracy": 1.0
+        },
+        "primary_micro": {
+          "correct": 100,
+          "total": 101,
+          "accuracy": 0.9900990099009901
+        },
+        "hallucination": {
+          "false_positive_values": 0,
+          "gold_null": 57,
+          "rate": 0.0
+        }
+      },
+      "llm": {
+        "cap": {
+          "correct": 19,
+          "total": 19,
+          "accuracy": 1.0,
+          "ambiguous_excluded": 2,
+          "gold_null": 12,
+          "false_positive_values": 0,
+          "hallucination_rate": 0.0,
+          "gold_nonnull": 7,
+          "nonnull_correct": 7,
+          "nonnull_accuracy": 1.0,
+          "missed_values": 0
+        },
+        "cap_amount_only": {
+          "correct": 19,
+          "total": 19,
+          "accuracy": 1.0
+        },
+        "primary_micro": {
+          "correct": 100,
+          "total": 101,
+          "accuracy": 0.9900990099009901
+        },
+        "hallucination": {
+          "false_positive_values": 1,
+          "gold_null": 57,
+          "rate": 0.017543859649122806
+        }
+      }
+    },
+    "promotion": {
+      "baseline": {
+        "cap": {
+          "correct": 18,
+          "total": 20,
+          "accuracy": 0.9,
+          "ambiguous_excluded": 1,
+          "gold_null": 12,
+          "false_positive_values": 0,
+          "hallucination_rate": 0.0,
+          "gold_nonnull": 8,
+          "nonnull_correct": 6,
+          "nonnull_accuracy": 0.75,
+          "missed_values": 0
+        },
+        "cap_amount_only": {
+          "correct": 20,
+          "total": 20,
+          "accuracy": 1.0
+        },
+        "primary_micro": {
+          "correct": 100,
+          "total": 102,
+          "accuracy": 0.9803921568627451
+        },
+        "hallucination": {
+          "false_positive_values": 0,
+          "gold_null": 57,
+          "rate": 0.0
+        }
+      },
+      "llm": {
+        "cap": {
+          "correct": 19,
+          "total": 20,
+          "accuracy": 0.95,
+          "ambiguous_excluded": 1,
+          "gold_null": 12,
+          "false_positive_values": 0,
+          "hallucination_rate": 0.0,
+          "gold_nonnull": 8,
+          "nonnull_correct": 7,
+          "nonnull_accuracy": 0.875,
+          "missed_values": 0
+        },
+        "cap_amount_only": {
+          "correct": 20,
+          "total": 20,
+          "accuracy": 1.0
+        },
+        "primary_micro": {
+          "correct": 100,
+          "total": 102,
+          "accuracy": 0.9803921568627451
+        },
+        "hallucination": {
+          "false_positive_values": 1,
+          "gold_null": 57,
+          "rate": 0.017543859649122806
+        }
+      }
+    },
+    "transaction": {
+      "baseline": {
+        "cap": {
+          "correct": 19,
+          "total": 20,
+          "accuracy": 0.95,
+          "ambiguous_excluded": 1,
+          "gold_null": 12,
+          "false_positive_values": 0,
+          "hallucination_rate": 0.0,
+          "gold_nonnull": 8,
+          "nonnull_correct": 7,
+          "nonnull_accuracy": 0.875,
+          "missed_values": 0
+        },
+        "cap_amount_only": {
+          "correct": 20,
+          "total": 20,
+          "accuracy": 1.0
+        },
+        "primary_micro": {
+          "correct": 101,
+          "total": 102,
+          "accuracy": 0.9901960784313726
+        },
+        "hallucination": {
+          "false_positive_values": 0,
+          "gold_null": 57,
+          "rate": 0.0
+        }
+      },
+      "llm": {
+        "cap": {
+          "correct": 20,
+          "total": 20,
+          "accuracy": 1.0,
+          "ambiguous_excluded": 1,
+          "gold_null": 12,
+          "false_positive_values": 0,
+          "hallucination_rate": 0.0,
+          "gold_nonnull": 8,
+          "nonnull_correct": 8,
+          "nonnull_accuracy": 1.0,
+          "missed_values": 0
+        },
+        "cap_amount_only": {
+          "correct": 20,
+          "total": 20,
+          "accuracy": 1.0
+        },
+        "primary_micro": {
+          "correct": 101,
+          "total": 102,
+          "accuracy": 0.9901960784313726
+        },
+        "hallucination": {
+          "false_positive_values": 1,
+          "gold_null": 57,
+          "rate": 0.017543859649122806
+        }
+      }
+    }
+  }
+}
