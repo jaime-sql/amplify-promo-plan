@@ -2,9 +2,10 @@
   "products": [
     {
       "bank": "Banco Cuscatlán",
-      "name": "Cuscatlán Cash Back Mastercard",
+      "name": "Cuscatlán Cash Back",
       "aliases": [
-        "Cash Back"
+        "Cash Back",
+        "Cuscatlán Cash Back Mastercard"
       ],
       "type": "credit"
     },
@@ -16,10 +17,11 @@
     },
     {
       "bank": "BAC Credomatic",
-      "name": "BAC Visa Clásica",
+      "name": "BAC Clásica",
       "aliases": [
         "Visa Clásica",
-        "Clásica Visa"
+        "Clásica Visa",
+        "BAC Visa Clásica"
       ],
       "type": "credit"
     },
@@ -31,9 +33,10 @@
     },
     {
       "bank": "Promerica",
-      "name": "Promerica Libre Gold Visa",
+      "name": "Promerica Libre Gold",
       "aliases": [
-        "Visa Libre Gold"
+        "Visa Libre Gold",
+        "Promerica Libre Gold Visa"
       ],
       "type": "credit"
     },

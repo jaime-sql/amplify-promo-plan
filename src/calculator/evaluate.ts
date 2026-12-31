@@ -1,5 +1,5 @@
 import type { PromoCap, PromoRule } from '../../data/schema/promo';
-import { capsOf } from '../data/normalize';
+import { capsOf, isExcludedDate } from '../data/normalize';
 import { compareISODate, parseISODate, weekdayName } from './dates';
 import { percentOf, roundCents } from './money';
 import type { EvaluatedPromo, LimitingCondition } from './types';
@@ -56,7 +56,7 @@ export function evaluatePromo(
   const finePrint = finePrintFor(rule);
   const caps = capsOf(rule);
 
-  if (!isDateInRange(date, rule) || !isValidWeekday(date, rule)) {
+  if (!isDateInRange(date, rule) || !isValidWeekday(date, rule) || isExcludedDate(date, rule)) {
     return {
       rule,
       date,
@@ -64,7 +64,7 @@ export function evaluatePromo(
       rawSavings,
       savings: 0,
       uncappedSavings: 0,
-      limitingCondition: 'wrong_day',
+      limitingCondition: isExcludedDate(date, rule) ? 'excluded' : 'wrong_day',
       priorStep: rule.prior_step,
       finePrint,
       applies: false,
@@ -112,6 +112,7 @@ export function cardKey(bank: string, product: string): string {
   return `${bank}::${product}`;
 }
 
-export function purchaseId(date: string, category: string, merchant: string): string {
+export function purchaseId(date: string, category: string, merchant: string, promoId?: string | null): string {
+  if (promoId) return `${date}|${promoId}`;
   return `${date}|${category}|${merchant}`;
 }

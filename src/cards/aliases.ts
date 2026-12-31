@@ -11,16 +11,19 @@ export interface ProductAlias {
 
 /** Exact dataset product names that map to a verified card front. Scoped by bank. */
 export const PRODUCT_ALIASES: ProductAlias[] = [
-  { bankKey: 'promerica', alias: 'Visa Libre Gold', product: 'Promerica Libre Gold Visa' },
-  { bankKey: 'bac', alias: 'Visa Clásica', product: 'BAC Visa Clásica' },
-  { bankKey: 'bac', alias: 'Clásica Visa', product: 'BAC Visa Clásica' },
-  { bankKey: 'cuscatlan', alias: 'Cash Back', product: 'Cuscatlán Cash Back Mastercard' },
+  { bankKey: 'promerica', alias: 'Visa Libre Gold', product: 'Promerica Libre Gold' },
+  { bankKey: 'promerica', alias: 'Promerica Libre Gold Visa', product: 'Promerica Libre Gold' },
+  { bankKey: 'bac', alias: 'Visa Clásica', product: 'BAC Clásica' },
+  { bankKey: 'bac', alias: 'Clásica Visa', product: 'BAC Clásica' },
+  { bankKey: 'bac', alias: 'BAC Visa Clásica', product: 'BAC Clásica' },
+  { bankKey: 'cuscatlan', alias: 'Cash Back', product: 'Cuscatlán Cash Back' },
+  { bankKey: 'cuscatlan', alias: 'Cuscatlán Cash Back Mastercard', product: 'Cuscatlán Cash Back' },
 ];
 
 export const VERIFIED_PRODUCTS = [
-  { bankKey: 'promerica', bank: 'Promerica', product: 'Promerica Libre Gold Visa', type: 'credit' },
-  { bankKey: 'bac', bank: 'BAC', product: 'BAC Visa Clásica', type: 'credit' },
-  { bankKey: 'cuscatlan', bank: 'Cuscatlán', product: 'Cuscatlán Cash Back Mastercard', type: 'credit' },
+  { bankKey: 'promerica', bank: 'Promerica', product: 'Promerica Libre Gold', type: 'credit' },
+  { bankKey: 'bac', bank: 'BAC', product: 'BAC Clásica', type: 'credit' },
+  { bankKey: 'cuscatlan', bank: 'Cuscatlán', product: 'Cuscatlán Cash Back', type: 'credit' },
 ] as const;
 
 /** Example picker products used when data/products.json is absent. Not a real catalog. */

@@ -1,8 +1,8 @@
 import type { PromoCap, PromoRule, SelectedCard } from '../../data/schema/promo';
 import { appliesViaBankCreditCards, bankCreditCardsNote, promoAppliesToCard } from '../cards/aliases';
-import { capsOf, normalizeRule, resolvePriorStepTiming } from '../data/normalize';
+import { capsOf, isExcludedDate, normalizeRule, promoSlotKey, resolvePriorStepTiming } from '../data/normalize';
 import { addDays, parseISODate, toISODate } from './dates';
-import { evaluatePromo, purchaseId, tightestCapAmount } from './evaluate';
+import { evaluatePromo, isDateInRange, isValidWeekday, purchaseId, tightestCapAmount } from './evaluate';
 import { roundCents } from './money';
 import { capPeriodKey } from './periods';
 import type { CalculatorInput, DayPlan, PlanResult, RankedPurchase } from './types';
@@ -23,6 +23,12 @@ function matchingCard(rule: PromoRule, cards: SelectedCard[]): SelectedCard | nu
   if (!matches.length) return null;
   const specific = matches.find((card) => card.product === rule.product);
   return specific ?? matches[0];
+}
+
+function betterWeekly(a: RankedPurchase, b: RankedPurchase): RankedPurchase {
+  if (a.savings !== b.savings) return a.savings > b.savings ? a : b;
+  if (a.date !== b.date) return a.date < b.date ? a : b;
+  return a.merchant <= b.merchant ? a : b;
 }
 
 function betterPurchase(a: RankedPurchase, b: RankedPurchase): RankedPurchase {
@@ -78,7 +84,9 @@ function toPurchase(
   const { rule } = evaluated;
   const caps = capsOf(rule);
   return {
-    id: purchaseId(evaluated.date, rule.category, rule.merchant),
+    id: purchaseId(evaluated.date, rule.category, rule.merchant, rule.id),
+    promoId: rule.id ?? null,
+    itemScope: rule.item_scope ?? null,
     date: evaluated.date,
     category: rule.category,
     merchant: rule.merchant,
@@ -132,7 +140,7 @@ export function calculatePlan(input: CalculatorInput): PlanResult {
       const evaluated = evaluatePromo(rule, defaultAmount, date, remaining);
       if (!evaluated.applies) continue;
       const purchase = toPurchase(evaluated, defaultAmount, card, remaining);
-      const slot = `${rule.category}::${rule.merchant}`;
+      const slot = promoSlotKey(rule);
       const current = bestBySlot.get(slot);
       if (!current || betterPurchase(current.purchase, purchase) === purchase) {
         bestBySlot.set(slot, { purchase, rule });
@@ -173,15 +181,56 @@ export function calculatePlan(input: CalculatorInput): PlanResult {
   const hero = todayPlan?.purchases[0] ?? null;
   const todayOthers = todayPlan?.purchases.slice(1) ?? [];
   const nextPurchase = days.find((day) => day.date !== input.today)?.purchases[0] ?? null;
+  const weekly = weeklyBestPurchases(rules, input.cards, input.amounts, input.today, horizon);
 
   return {
     today: input.today,
     days,
     purchases: ranked,
-    totalSavings: roundCents(ranked.reduce((sum, item) => sum + item.savings, 0)),
-    uncappedTotal: roundCents(ranked.reduce((sum, item) => sum + item.uncappedSavings, 0)),
+    totalSavings: weekly.totalSavings,
+    uncappedTotal: weekly.uncappedTotal,
+    bestPurchaseIds: weekly.ids,
     hero,
     todayOthers,
     nextPurchase,
+  };
+}
+
+function countsTowardBestDay(rule: PromoRule, date: string): boolean {
+  if (rule.blackout_unparsed !== true) return true;
+  const otherwiseValid = isDateInRange(date, rule) && isValidWeekday(date, rule) && !isExcludedDate(date, rule);
+  return !otherwiseValid;
+}
+
+/** One purchase per category: the best promo/day in the horizon, evaluated on its own. */
+export function weeklyBestPurchases(
+  rules: PromoRule[],
+  cards: SelectedCard[],
+  amounts: CalculatorInput['amounts'],
+  today: string,
+  horizon = DEFAULT_HORIZON,
+): { totalSavings: number; uncappedTotal: number; ids: string[] } {
+  const todayDate = parseISODate(today);
+  const best = new Map<string, RankedPurchase>();
+
+  for (let i = 0; i < horizon; i += 1) {
+    const date = toISODate(addDays(todayDate, i));
+    for (const rule of rules) {
+      const card = matchingCard(rule, cards);
+      if (!card || rule.item_scope || !countsTowardBestDay(rule, date)) continue;
+      const amount = amountFor(rule.category, amounts);
+      const evaluated = evaluatePromo(rule, amount, date);
+      if (!evaluated.applies || evaluated.savings <= 0) continue;
+      const purchase = toPurchase(evaluated, amount, card, tightestCapAmount(capsOf(rule)));
+      const current = best.get(rule.category);
+      if (!current || betterWeekly(purchase, current) === purchase) best.set(rule.category, purchase);
+    }
+  }
+
+  const chosen = [...best.values()];
+  return {
+    totalSavings: roundCents(chosen.reduce((sum, item) => sum + item.savings, 0)),
+    uncappedTotal: roundCents(chosen.reduce((sum, item) => sum + item.uncappedSavings, 0)),
+    ids: chosen.map((item) => item.id),
   };
 }

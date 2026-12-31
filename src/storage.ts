@@ -13,6 +13,21 @@ export const DEFAULT_AMOUNTS: TypicalAmounts = {
   Combustible: 60,
   Restaurantes: 45,
   Cafetería: 25,
+  restaurantes: 45,
+  ropa: 40,
+  calzado: 40,
+  belleza: 40,
+  automotriz: 40,
+  gimnasio: 40,
+  salud: 40,
+  hogar: 40,
+  entretenimiento: 40,
+  telecomunicaciones: 40,
+  librerias: 40,
+  cafeteria: 25,
+  hoteles: 40,
+  floristeria: 40,
+  otros: 40,
 };
 
 export function loadSavedState(): SavedState {

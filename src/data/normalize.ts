@@ -1,5 +1,6 @@
 import type {
   CapPeriod,
+  ExcludedDateRange,
   PriorStepTiming,
   PromoCap,
   PromoEligibility,
@@ -54,6 +55,24 @@ export function resolvePriorStepTiming(
   return step === 'reportar' ? 'after' : 'before';
 }
 
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+
+export function excludedDatesOf(rule: Pick<PromoRule, 'excluded_dates'>): ExcludedDateRange[] {
+  if (!Array.isArray(rule.excluded_dates)) return [];
+  return rule.excluded_dates.filter(
+    (range) =>
+      range &&
+      typeof range.from === 'string' &&
+      typeof range.to === 'string' &&
+      ISO_DATE.test(range.from) &&
+      ISO_DATE.test(range.to),
+  );
+}
+
+export function isExcludedDate(date: string, rule: Pick<PromoRule, 'excluded_dates'>): boolean {
+  return excludedDatesOf(rule).some((range) => date >= range.from && date <= range.to);
+}
+
 export function normalizeRule(rule: PromoRule): PromoRule {
   return {
     ...rule,
@@ -62,5 +81,13 @@ export function normalizeRule(rule: PromoRule): PromoRule {
     prior_step_timing: resolvePriorStepTiming(rule.prior_step, rule.prior_step_timing),
     exclusions: Array.isArray(rule.exclusions) ? rule.exclusions : [],
     days: Array.isArray(rule.days) ? rule.days : [],
+    excluded_dates: excludedDatesOf(rule),
+    blackout_unparsed: rule.blackout_unparsed === true,
+    id: typeof rule.id === 'string' && rule.id.trim() ? rule.id.trim() : undefined,
+    item_scope: typeof rule.item_scope === 'string' && rule.item_scope.trim() ? rule.item_scope.trim() : undefined,
   };
+}
+
+export function promoSlotKey(rule: Pick<PromoRule, 'id' | 'category' | 'merchant'>): string {
+  return rule.id ? rule.id : `${rule.category}::${rule.merchant}`;
 }

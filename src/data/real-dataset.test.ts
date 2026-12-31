@@ -92,4 +92,12 @@ describe.skipIf(!present)('real dataset', () => {
       true,
     );
   });
+
+  it('uses the renamed verified products and keeps the old names as aliases', () => {
+    const names = catalog.products.map((item: ProductRecord) => item.name);
+    expect(names).toEqual(
+      expect.arrayContaining(['Cuscatlán Cash Back', 'BAC Clásica', 'Promerica Libre Gold']),
+    );
+    expect(names.some((name) => /visa|mastercard/i.test(name))).toBe(false);
+  });
 });

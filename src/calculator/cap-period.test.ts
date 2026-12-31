@@ -44,13 +44,13 @@ describe('caps', () => {
   it('applies a transaction cap independently on each purchase', () => {
     const result = plan(rule({ caps: [{ amount: 5, period: 'transaction' }], percent: 20 }), '2026-12-29', 2);
     expect(result.purchases.map((item) => item.savings)).toEqual([5, 5]);
-    expect(result.totalSavings).toBe(10);
+    expect(result.totalSavings).toBe(5);
   });
 
   it('shares a daily cap across purchases on the same day and resets the next day', () => {
     const result = plan(rule({ caps: [{ amount: 10, period: 'day' }], percent: 20 }), '2026-12-29', 2);
     expect(result.purchases.map((item) => item.savings)).toEqual([8, 8]);
-    expect(result.totalSavings).toBe(16);
+    expect(result.totalSavings).toBe(8);
   });
 
   it('shares a weekly cap and resets on Monday', () => {
@@ -61,13 +61,13 @@ describe('caps', () => {
       '2027-01-03': 2,
       '2027-01-04': 8,
     });
-    expect(result.totalSavings).toBe(18);
+    expect(result.totalSavings).toBe(8);
   });
 
   it('limits a monthly cap across four purchases in the same month', () => {
     const result = plan(rule({ caps: [{ amount: 10, period: 'month' }], percent: 20 }), '2026-12-28', 4);
     expect(result.purchases.map((item) => item.savings)).toEqual([8, 2, 0, 0]);
-    expect(result.totalSavings).toBe(10);
+    expect(result.totalSavings).toBe(8);
   });
 
   it('keeps a promo-wide cap across a month boundary', () => {
@@ -77,7 +77,7 @@ describe('caps', () => {
       '2026-12-31': 8,
       '2027-01-01': 2,
     });
-    expect(result.totalSavings).toBe(10);
+    expect(result.totalSavings).toBe(8);
   });
 
   it('applies every cap: $25 per purchase and $25 for the whole promo', () => {
@@ -111,7 +111,7 @@ describe('caps', () => {
       40,
     );
     expect(result.purchases.map((item) => item.savings)).toEqual([5, 5, 2]);
-    expect(result.totalSavings).toBe(12);
+    expect(result.totalSavings).toBe(5);
   });
 
   it('treats a card cap like a promo cap across purchases', () => {

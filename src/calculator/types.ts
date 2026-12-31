@@ -1,6 +1,6 @@
 import type { PriorStep, PriorStepTiming, PromoCap, PromoRule, SelectedCard, TypicalAmounts } from '../../data/schema/promo';
 
-export type LimitingCondition = 'cap' | 'minimum' | 'wrong_day' | 'none';
+export type LimitingCondition = 'cap' | 'minimum' | 'wrong_day' | 'excluded' | 'none';
 
 export interface CalculatorInput {
   rules: PromoRule[];
@@ -27,6 +27,10 @@ export interface EvaluatedPromo {
 
 export interface RankedPurchase {
   id: string;
+  /** Stable promo id when the dataset provides one. */
+  promoId: string | null;
+  /** Bank item-scope wording, verbatim. Null when the promo is not item-scoped. */
+  itemScope: string | null;
   date: string;
   category: string;
   merchant: string;
@@ -70,6 +74,8 @@ export interface PlanResult {
   purchases: RankedPurchase[];
   totalSavings: number;
   uncappedTotal: number;
+  /** Purchase ids that count toward the weekly total: one best purchase per category. */
+  bestPurchaseIds: string[];
   hero: RankedPurchase | null;
   todayOthers: RankedPurchase[];
   nextPurchase: RankedPurchase | null;

@@ -6,10 +6,13 @@ import { verifiedFaceSrc } from './faces';
 
 describe('product aliases', () => {
   it('maps the three exact aliases only within the same bank', () => {
-    expect(canonicalProduct('Promerica', 'Visa Libre Gold')).toBe('Promerica Libre Gold Visa');
-    expect(canonicalProduct('BAC', 'Visa Clásica')).toBe('BAC Visa Clásica');
-    expect(canonicalProduct('BAC', 'Clásica Visa')).toBe('BAC Visa Clásica');
-    expect(canonicalProduct('Banco Cuscatlán', 'Cash Back')).toBe('Cuscatlán Cash Back Mastercard');
+    expect(canonicalProduct('Promerica', 'Visa Libre Gold')).toBe('Promerica Libre Gold');
+    expect(canonicalProduct('BAC', 'Visa Clásica')).toBe('BAC Clásica');
+    expect(canonicalProduct('BAC', 'Clásica Visa')).toBe('BAC Clásica');
+    expect(canonicalProduct('Banco Cuscatlán', 'Cash Back')).toBe('Cuscatlán Cash Back');
+    expect(canonicalProduct('Promerica', 'Promerica Libre Gold Visa')).toBe('Promerica Libre Gold');
+    expect(canonicalProduct('BAC', 'BAC Visa Clásica')).toBe('BAC Clásica');
+    expect(canonicalProduct('Banco Cuscatlán', 'Cuscatlán Cash Back Mastercard')).toBe('Cuscatlán Cash Back');
   });
 
   it('does not apply an alias to the wrong bank', () => {
@@ -24,18 +27,14 @@ describe('product aliases', () => {
 });
 
 describe('card fronts', () => {
-  it('shows the real Promerica front for the exact alias Visa Libre Gold', () => {
-    expect(verifiedFaceSrc('Promerica', 'Visa Libre Gold')).toBe('/card-faces/promerica-libre-gold-visa.svg');
-    expect(verifiedFaceSrc('Promerica', 'Promerica Libre Gold Visa')).toBe(
-      '/card-faces/promerica-libre-gold-visa.svg',
-    );
-  });
-
-  it('uses the plain template when an alias belongs to another bank', () => {
+  it('uses the plain template for every card, including the old saved names', () => {
+    expect(verifiedFaceSrc('Promerica', 'Visa Libre Gold')).toBeNull();
+    expect(verifiedFaceSrc('Promerica', 'Promerica Libre Gold')).toBeNull();
+    expect(verifiedFaceSrc('Promerica', 'Promerica Libre Gold Visa')).toBeNull();
+    expect(verifiedFaceSrc('BAC', 'Visa Clásica')).toBeNull();
+    expect(verifiedFaceSrc('BAC', 'Clásica Visa')).toBeNull();
+    expect(verifiedFaceSrc('Cuscatlán', 'Cash Back')).toBeNull();
     expect(verifiedFaceSrc('Cuscatlán', 'Visa Clásica')).toBeNull();
-    expect(verifiedFaceSrc('BAC', 'Visa Clásica')).toBe('/card-faces/bac-credomatic-visa-clasica.svg');
-    expect(verifiedFaceSrc('BAC', 'Clásica Visa')).toBe('/card-faces/bac-credomatic-visa-clasica.svg');
-    expect(verifiedFaceSrc('Cuscatlán', 'Cash Back')).toBe('/card-faces/cuscatlan-cashback-mastercard.svg');
   });
 
   it('uses the plain template for a generic credit card', () => {
@@ -45,7 +44,7 @@ describe('card fronts', () => {
 });
 
 describe('eligibility', () => {
-  const card = { bank: 'Promerica', product: 'Promerica Libre Gold Visa' };
+  const card = { bank: 'Promerica', product: 'Promerica Libre Gold' };
 
   it('applies when all_cards is true', () => {
     expect(
@@ -124,8 +123,9 @@ describe('eligibility', () => {
         text: 'tarjetas de crédito Promerica',
       },
     };
+    expect(promoAppliesToCard(promo, { bank: 'Promerica', product: 'Promerica Libre Gold' })).toBe(true);
     expect(promoAppliesToCard(promo, { bank: 'Promerica', product: 'Promerica Libre Gold Visa' })).toBe(true);
-    expect(promoAppliesToCard(promo, { bank: 'BAC', product: 'BAC Visa Clásica' })).toBe(false);
+    expect(promoAppliesToCard(promo, { bank: 'BAC', product: 'BAC Clásica' })).toBe(false);
     registerCatalogAliases([
       { bank: 'Promerica', name: 'Promerica Débito', aliases: [], type: 'debit' },
     ]);
@@ -206,9 +206,9 @@ describe('product catalog', () => {
   it('uses the built-in verified products and generic credit cards when products.json is absent', () => {
     const catalog = buildCatalog([], null);
     expect(catalog.map((bank) => [bank.bank, bank.products])).toEqual([
-      ['Promerica', ['Promerica Libre Gold Visa', 'Otra tarjeta de crédito Promerica']],
-      ['BAC', ['BAC Visa Clásica', 'Otra tarjeta de crédito BAC']],
-      ['Cuscatlán', ['Cuscatlán Cash Back Mastercard', 'Otra tarjeta de crédito Cuscatlán']],
+      ['Promerica', ['Promerica Libre Gold', 'Otra tarjeta de crédito Promerica']],
+      ['BAC', ['BAC Clásica', 'Otra tarjeta de crédito BAC']],
+      ['Cuscatlán', ['Cuscatlán Cash Back', 'Otra tarjeta de crédito Cuscatlán']],
       ['Banco Agrícola', ['Otra tarjeta de crédito Agrícola']],
     ]);
   });
@@ -219,14 +219,14 @@ describe('product catalog', () => {
       { bank: 'Cuscatlán', name: 'Otra tarjeta de crédito Cuscatlán', aliases: [], type: 'credit' },
       { bank: 'BAC', name: 'Otra tarjeta de crédito BAC', aliases: [], type: 'credit' },
       { bank: 'Promerica', name: 'Otra tarjeta de crédito Promerica', aliases: [], type: 'credit' },
-      { bank: 'Cuscatlán', name: 'Cuscatlán Cash Back Mastercard', aliases: ['Cash Back'], type: 'credit' },
-      { bank: 'BAC', name: 'BAC Visa Clásica', aliases: ['Visa Clásica', 'Clásica Visa'], type: 'credit' },
-      { bank: 'Promerica', name: 'Promerica Libre Gold Visa', aliases: ['Visa Libre Gold'], type: 'credit' },
+      { bank: 'Cuscatlán', name: 'Cuscatlán Cash Back', aliases: ['Cash Back', 'Cuscatlán Cash Back Mastercard'], type: 'credit' },
+      { bank: 'BAC', name: 'BAC Clásica', aliases: ['Visa Clásica', 'Clásica Visa', 'BAC Visa Clásica'], type: 'credit' },
+      { bank: 'Promerica', name: 'Promerica Libre Gold', aliases: ['Visa Libre Gold', 'Promerica Libre Gold Visa'], type: 'credit' },
     ]);
     expect(catalog.map((bank) => bank.products)).toEqual([
-      ['Promerica Libre Gold Visa', 'Otra tarjeta de crédito Promerica'],
-      ['BAC Visa Clásica', 'Otra tarjeta de crédito BAC'],
-      ['Cuscatlán Cash Back Mastercard', 'Otra tarjeta de crédito Cuscatlán'],
+      ['Promerica Libre Gold', 'Otra tarjeta de crédito Promerica'],
+      ['BAC Clásica', 'Otra tarjeta de crédito BAC'],
+      ['Cuscatlán Cash Back', 'Otra tarjeta de crédito Cuscatlán'],
       ['Otra tarjeta de crédito Agrícola'],
     ]);
   });
