@@ -43,3 +43,10 @@ Short log of decisions already recorded in [build-journal.md](build-journal.md) 
 - Decision: Run GitHub Actions on pull requests and on pushes to `main`. The workflow runs `npm ci`, `npm test`, and `npm run build`, with `contents: read` and no secrets.
 - Why: The journal records that CI workflow and those steps.
 - Trade-off: The workflow checks install, tests, and the static build only. It does not deploy.
+
+## 7. Language: ES/EN toggle with cookie
+
+- Date: 2026-12-31
+- Decision: Add an ES | EN toggle. UI copy comes from a hand-rolled dictionary. The default is Spanish when the browser time zone is in the listed Spanish-speaking zones or `navigator.language` starts with `es`; otherwise English. A first-party `lang` cookie and the manual toggle win over that default.
+- Why: The app copy was Spanish only. The toggle keeps that Spanish text and adds an English dictionary, with no runtime translation and no geolocation.
+- Trade-off: Bank fine print, exclusions, and eligibility text stay in Spanish. English mode shows “From the bank, in Spanish.” next to them. There is no IP geolocation.
