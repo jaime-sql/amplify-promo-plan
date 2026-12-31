@@ -1,4 +1,6 @@
 import type { WeekdayName } from '../../data/schema/promo';
+import { t, type Lang } from '../i18n';
+import type { MessageKey } from '../i18n/es';
 
 export const WEEKDAYS: WeekdayName[] = [
   'domingo',
@@ -8,31 +10,6 @@ export const WEEKDAYS: WeekdayName[] = [
   'jueves',
   'viernes',
   'sábado',
-];
-
-export const WEEKDAY_LABEL: Record<WeekdayName, string> = {
-  domingo: 'Domingo',
-  lunes: 'Lunes',
-  martes: 'Martes',
-  miércoles: 'Miércoles',
-  jueves: 'Jueves',
-  viernes: 'Viernes',
-  sábado: 'Sábado',
-};
-
-export const MONTHS_SHORT = [
-  'ene',
-  'feb',
-  'mar',
-  'abr',
-  'may',
-  'jun',
-  'jul',
-  'ago',
-  'sep',
-  'oct',
-  'nov',
-  'dic',
 ];
 
 /** Parse YYYY-MM-DD as a local calendar date (no UTC shift). */
@@ -66,31 +43,64 @@ export function compareISODate(a: string, b: string): number {
   return a < b ? -1 : a > b ? 1 : 0;
 }
 
-export function formatDayLong(iso: string): string {
-  const date = parseISODate(iso);
-  const weekday = WEEKDAY_LABEL[weekdayName(date)];
-  return `${weekday} ${date.getDate()} ${MONTHS_SHORT[date.getMonth()]}`;
+const WEEKDAY_KEYS: Record<WeekdayName, MessageKey> = {
+  domingo: 'weekdaySunday',
+  lunes: 'weekdayMonday',
+  martes: 'weekdayTuesday',
+  miércoles: 'weekdayWednesday',
+  jueves: 'weekdayThursday',
+  viernes: 'weekdayFriday',
+  sábado: 'weekdaySaturday',
+};
+
+const MONTH_KEYS: MessageKey[] = [
+  'monthJan',
+  'monthFeb',
+  'monthMar',
+  'monthApr',
+  'monthMay',
+  'monthJun',
+  'monthJul',
+  'monthAug',
+  'monthSep',
+  'monthOct',
+  'monthNov',
+  'monthDec',
+];
+
+function weekdayLabel(date: Date, lang: Lang): string {
+  return t(lang, WEEKDAY_KEYS[weekdayName(date)]);
 }
 
-export function formatDayShort(iso: string): string {
-  const date = parseISODate(iso);
-  const weekday = WEEKDAY_LABEL[weekdayName(date)].slice(0, 3);
-  return `${weekday} ${date.getDate()} ${MONTHS_SHORT[date.getMonth()]}`;
+function monthLabel(date: Date, lang: Lang): string {
+  return t(lang, MONTH_KEYS[date.getMonth()]);
 }
 
-export function formatHeroEyebrow(iso: string): string {
+export function formatDayLong(iso: string, lang: Lang = 'es'): string {
   const date = parseISODate(iso);
-  const weekday = WEEKDAY_LABEL[weekdayName(date)].toUpperCase();
-  const month = MONTHS_SHORT[date.getMonth()].toUpperCase();
-  return `Hoy · ${weekday} ${date.getDate()} ${month}`;
+  return `${weekdayLabel(date, lang)} ${date.getDate()} ${monthLabel(date, lang)}`;
 }
 
-export function relativeDayLabel(iso: string, today: string): string {
-  if (iso === today) return 'Hoy';
+export function formatDayShort(iso: string, lang: Lang = 'es'): string {
+  const date = parseISODate(iso);
+  return `${weekdayLabel(date, lang).slice(0, 3)} ${date.getDate()} ${monthLabel(date, lang)}`;
+}
+
+export function formatHeroEyebrow(iso: string, lang: Lang = 'es'): string {
+  const date = parseISODate(iso);
+  return t(lang, 'heroEyebrow', {
+    weekday: weekdayLabel(date, lang).toUpperCase(),
+    day: date.getDate(),
+    month: monthLabel(date, lang).toUpperCase(),
+  });
+}
+
+export function relativeDayLabel(iso: string, today: string, lang: Lang = 'es'): string {
+  if (iso === today) return t(lang, 'today');
   const start = parseISODate(today);
   const target = parseISODate(iso);
   const diff = Math.round((target.getTime() - start.getTime()) / 86400000);
-  if (diff === 1) return 'Mañana';
-  if (diff > 1) return `En ${diff} días`;
-  return formatDayLong(iso);
+  if (diff === 1) return t(lang, 'tomorrow');
+  if (diff > 1) return t(lang, 'inDays', { count: diff });
+  return formatDayLong(iso, lang);
 }

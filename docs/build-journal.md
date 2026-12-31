@@ -176,3 +176,7 @@ No schema change. When `data/products.json` is absent, the picker adds `Otra tar
 
 `data/promos.json` and `data/products.json` are the verified files, committed byte-identical to the source export. The app loads them and leaves the example banner off. `promos.example.json` stays in the repo as a fallback and is excluded from the production bundle while the real promo file is present. The rows include `source_url` and `retrieved_at`. A later re-export added `linked_from_url` on the 3 BAC rows. That file replaced `data/promos.json` byte-identical to the new export.
 
+## 2026-12-31 — ES/EN language toggle
+
+Added a hand-rolled ES/EN dictionary and an ES | EN toggle in the header. The default language uses the browser time zone and `navigator.language`. A first-party `lang` cookie stores the choice for one year. Bank fine print, exclusions, and eligibility text stay in Spanish. English mode shows “From the bank, in Spanish.” next to them. No geolocation and no runtime translation.
+

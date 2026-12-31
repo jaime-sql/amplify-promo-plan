@@ -21,6 +21,8 @@ import {
   priorStepLabel,
   priorStepTimingWord,
 } from './format';
+import { t } from './i18n';
+import { useLanguage } from './i18n/language-context';
 import { loadSavedState, saveState } from './storage';
 
 const loaded = loadDataset();
@@ -116,6 +118,7 @@ function priorIcon(step: string | null): 'bell' | 'clip' | 'bolt' | 'check' {
 }
 
 export default function App() {
+  const { lang, setLang, t } = useLanguage();
   const today = localToday();
   const catalog = useMemo(() => buildCatalog(loaded.dataset.promos, loadedProducts), []);
   const saved = useMemo(() => loadSavedState(), []);
@@ -195,7 +198,7 @@ export default function App() {
   return (
     <>
       {example ? (
-        <div className="banner">Datos de ejemplo / Example data. Ninguna cifra, comercio ni promo es real.</div>
+        <div className="banner">{t('banner')}</div>
       ) : null}
       <main>
         <header className="top wrap">
@@ -203,40 +206,60 @@ export default function App() {
             <span className="logo">P</span>
             <span className="name">Promo Plan</span>
           </div>
-          <span className="country">
-            <span className="sv">SV</span>El Salvador
+          <span className="top-end">
+            <span className="country">
+              <span className="sv">SV</span>
+              {t('country')}
+            </span>
+            <span className="lang" role="group" aria-label={t('langGroup')}>
+              <button type="button" aria-pressed={lang === 'es'} onClick={() => setLang('es')}>
+                ES
+              </button>
+              <button type="button" aria-pressed={lang === 'en'} onClick={() => setLang('en')}>
+                EN
+              </button>
+            </span>
           </span>
         </header>
         <section className="intro wrap">
           <h1>
-            Qué comprar, qué día y <em>con qué tarjeta.</em>
+            {t('headlineBefore')}
+            <em>{t('headlineEm')}</em>
           </h1>
           <p className="lead">
-            Otras apps te listan o filtran promos. Acá te decimos <strong>qué comprar, qué día y con qué tarjeta</strong>, y{' '}
-            <strong>cuánto ahorrás de verdad</strong> después de la letra pequeña: topes, mínimos y días.
+            {t('leadBefore')}
+            <strong>{t('leadStrong1')}</strong>
+            {t('leadMid')}
+            <strong>{t('leadStrong2')}</strong>
+            {t('leadAfter')}
           </p>
         </section>
         <div className="wrap layout">
           <section className="cards-sec" aria-labelledby="h-cards">
             <div className="panel picker">
               <div className="pk-head">
-                <h2 id="h-cards">{cards.length ? 'Tus tarjetas' : 'Elegí tus tarjetas'}</h2>
+                <h2 id="h-cards">{cards.length ? t('yourCards') : t('pickCards')}</h2>
                 {cards.length ? (
                   <span className="cnt">
-                    {cards.length} {cards.length === 1 ? 'agregada' : 'agregadas'}
+                    {cards.length} {cards.length === 1 ? t('addedOne') : t('addedMany')}
                   </span>
                 ) : null}
               </div>
               {!cards.length ? (
                 <p className="muted" style={{ fontSize: 13, marginBottom: 8 }}>
-                  Tocá un banco y después su producto. Se agrega al toque.
+                  {t('pickHint')}
                 </p>
               ) : null}
               {cards.length ? (
-                <div className="saved-chips" aria-label="Tarjetas agregadas">
+                <div className="saved-chips" aria-label={t('savedCards')}>
                   {cards.map((card) => (
                     <span className="schip" key={`${card.bank}-${card.product}`} title={cardDisplayName(card.product)}>
-                      <CardFace bank={card.bank} product={card.product} className="face-chip" />
+                      <CardFace
+                        bank={card.bank}
+                        product={card.product}
+                        className="face-chip"
+                        designLabel={t('faceDesign', { product: card.product })}
+                      />
                       <span className="t">
                         <span className="full">
                           {shortBank(card.bank)}
@@ -247,7 +270,7 @@ export default function App() {
                       <button
                         type="button"
                         className="x"
-                        aria-label={`Quitar ${card.product}`}
+                        aria-label={t('removeCard', { product: card.product })}
                         onClick={() => {
                           setCards((current) => current.filter((item) => !sameCard(item, card)));
                           setOpenRow(null);
@@ -262,11 +285,11 @@ export default function App() {
               <div className="banks">
                 {allAdded && !openBank ? (
                   <span className="allin">
-                    <Icon name="check" /> Ya agregaste las {allProducts.length} tarjetas disponibles.
+                    <Icon name="check" /> {t('allAdded', { count: allProducts.length })}
                   </span>
                 ) : (
                   <>
-                    <span className="lbl">{cards.length ? 'Agregar:' : 'Banco:'}</span>
+                    <span className="lbl">{cards.length ? t('add') : t('bank')}</span>
                     {catalog.map((bank) => {
                       const done = bank.products.every((product) =>
                         cards.some((card) => card.bank === bank.bank && card.product === product),
@@ -282,11 +305,16 @@ export default function App() {
                           aria-pressed={on}
                           onClick={() => setOpenBank(on ? null : bank.bank)}
                         >
-                          <CardFace bank={bank.bank} product={preview} className="face-bank" />
+                          <CardFace
+                            bank={bank.bank}
+                            product={preview}
+                            className="face-bank"
+                            designLabel={t('faceDesign', { product: preview })}
+                          />
                           <span className="full">{bank.bank === 'BAC' ? 'BAC Credomatic' : bank.bank === 'Cuscatlán' ? 'Banco Cuscatlán' : bank.bank}</span>
                           <span className="short">{shortBank(bank.bank)}</span>
                           {done ? (
-                            <span className="ck" aria-label="ya agregada">
+                            <span className="ck" aria-label={t('alreadyAdded')}>
                               ✓
                             </span>
                           ) : null}
@@ -297,8 +325,8 @@ export default function App() {
                 )}
               </div>
               {openBank ? (
-                <div className="prods" role="group" aria-label={`Productos de ${openBank}`}>
-                  <span className="lbl">Tocá el producto para agregarlo:</span>
+                <div className="prods" role="group" aria-label={t('productsOf', { bank: openBank })}>
+                  <span className="lbl">{t('tapProduct')}</span>
                   {catalog
                     .find((bank) => bank.bank === openBank)
                     ?.products.map((product) => {
@@ -314,9 +342,14 @@ export default function App() {
                             setOpenBank(null);
                           }}
                         >
-                          <CardFace bank={openBank} product={product} className="face-chip" />
+                          <CardFace
+                            bank={openBank}
+                            product={product}
+                            className="face-chip"
+                            designLabel={t('faceDesign', { product })}
+                          />
                           <span>{productChipLabel(openBank, product)}</span>
-                          {added ? <span>✓ Ya agregada</span> : <span className="plus" aria-hidden="true">＋</span>}
+                          {added ? <span>{t('alreadyAddedMark')}</span> : <span className="plus" aria-hidden="true">＋</span>}
                         </button>
                       );
                     })}
@@ -324,11 +357,11 @@ export default function App() {
               ) : null}
               <p className="privacy">
                 <span>
-                  <Icon name="lock" /> Solo banco y producto.
-                  <span className="long">&nbsp;Sin número, límite, saldo, clave ni correo.</span>
+                  <Icon name="lock" /> {t('privacyShort')}
+                  <span className="long">&nbsp;{t('privacyLong')}</span>
                 </span>
                 <span>
-                  <Icon name="check" /> Sin cuenta. Se guarda solo en este navegador.
+                  <Icon name="check" /> {t('privacySaved')}
                 </span>
               </p>
             </div>
@@ -339,6 +372,7 @@ export default function App() {
             plan={plan}
             today={today}
             example={example}
+            lang={lang}
             openRow={openRow}
             editing={editing}
             draft={draft}
@@ -367,6 +401,7 @@ function PlanSection({
   plan,
   today,
   example,
+  lang,
   openRow,
   editing,
   draft,
@@ -382,6 +417,7 @@ function PlanSection({
   plan: ReturnType<typeof calculatePlan>;
   today: string;
   example: boolean;
+  lang: 'es' | 'en';
   openRow: string | null;
   editing: string | null;
   draft: string;
@@ -394,15 +430,15 @@ function PlanSection({
 }) {
   if (!cards.length) {
     return (
-      <section className="plan-sec" aria-label="Tu plan">
-        <EmptyPlan catalog={catalog} />
+      <section className="plan-sec" aria-label={t(lang, 'yourPlan')}>
+        <EmptyPlan catalog={catalog} lang={lang} />
       </section>
     );
   }
   if (!plan.purchases.length) {
     return (
-      <section className="plan-sec" aria-label="Tu plan">
-        <EmptyPlan catalog={catalog} message="Tus tarjetas no tienen compras en este plan." />
+      <section className="plan-sec" aria-label={t(lang, 'yourPlan')}>
+        <EmptyPlan catalog={catalog} lang={lang} message={t(lang, 'noPurchasesForCards')} />
       </section>
     );
   }
@@ -411,26 +447,26 @@ function PlanSection({
   const partial = cards.length < catalog.flatMap((bank) => bank.products).length;
 
   return (
-    <section className="plan-sec" aria-label="Tu plan">
-      <Hero plan={plan} today={today} example={example} />
+    <section className="plan-sec" aria-label={t(lang, 'yourPlan')}>
+      <Hero plan={plan} today={today} example={example} lang={lang} />
       <div className="week">
         <div className="week-head">
           <div>
-            <h3>Tu semana</h3>
-            <div className="sub">Por día, y dentro de cada día por ahorro. Tocá una fila para ver la cuenta.</div>
+            <h3>{t(lang, 'yourWeek')}</h3>
+            <div className="sub">{t(lang, 'weekSub')}</div>
           </div>
           <div className="tot">
             <div className="v">
               <Money value={plan.totalSavings} />
             </div>
-            <div className="l">Ahorro real total</div>
+            <div className="l">{t(lang, 'totalReal')}</div>
           </div>
         </div>
         {plan.days.map((day) => (
           <div className="daygrp" key={day.date}>
             <div className="daylbl">
-              <span className="dn">{formatDayLong(day.date)}</span>
-              <span className={`rel${day.date === today ? ' hoy' : ''}`}>{relativeDayLabel(day.date, today)}</span>
+              <span className="dn">{formatDayLong(day.date, lang)}</span>
+              <span className={`rel${day.date === today ? ' hoy' : ''}`}>{relativeDayLabel(day.date, today, lang)}</span>
               <span className="ds">{plainMoney(day.savings)}</span>
             </div>
             {day.purchases.map((purchase) => (
@@ -439,6 +475,7 @@ function PlanSection({
                 purchase={purchase}
                 today={today}
                 example={example}
+                lang={lang}
                 open={openRow === purchase.id}
                 editing={editing === purchase.id}
                 draft={draft}
@@ -457,32 +494,33 @@ function PlanSection({
             {plan.purchases.length}{' '}
             {plan.purchases.length === 1
               ? example
-                ? 'compra de ejemplo'
-                : 'compra'
+                ? t(lang, 'purchaseOneExample')
+                : t(lang, 'purchaseOne')
               : example
-                ? 'compras de ejemplo'
-                : 'compras'}
-            , con topes y mínimos aplicados.
+                ? t(lang, 'purchaseManyExample')
+                : t(lang, 'purchaseMany')}
+            {t(lang, 'capsApplied')}
             {plan.uncappedTotal > plan.totalSavings ? (
               <>
                 {' '}
-                Sin la letra pequeña parecerían <b>{plainMoney(plan.uncappedTotal)}</b>.
+                {t(lang, 'withoutFinePrint')}
+                <b>{plainMoney(plan.uncappedTotal)}</b>.
               </>
             ) : null}
           </span>
-          <span>1 = mayor ahorro de la semana</span>
+          <span>{t(lang, 'bestOfWeek')}</span>
         </div>
       </div>
       {partial ? (
         <p className="plan-note">
-          <b>Plan parcial:</b> solo con {cards.length === 1 ? 'tu tarjeta agregada' : `tus ${cards.length} tarjetas agregadas`} (
-          {names}). Tocá otro banco para sumar su tarjeta.
+          <b>{t(lang, 'partialPlan')}</b>
+          {cards.length === 1 ? t(lang, 'partialOne') : t(lang, 'partialMany', { count: cards.length })} ({names})
+          {t(lang, 'partialTail')}
         </p>
       ) : null}
       {example ? (
         <p className="foot">
-          Datos de ejemplo. Comercios, promos, topes y montos son ficticios y sirven solo para mostrar cómo se calcula el ahorro
-          real.
+          {t(lang, 'exampleFoot')}
         </p>
       ) : null}
     </section>
@@ -492,35 +530,43 @@ function PlanSection({
 function EmptyPlan({
   catalog,
   message,
+  lang,
 }: {
   catalog: { bank: string; products: string[] }[];
   message?: string;
+  lang: 'es' | 'en';
 }) {
   const faces = catalog.flatMap((bank) => bank.products.map((product) => ({ bank: bank.bank, product }))).slice(0, 3);
   return (
     <div className="plan-empty">
-      <p className="eyebrow muted">{message ? 'Sin compras' : 'Cuando agregués tu primera tarjeta'}</p>
-      <h3 style={{ marginTop: 6 }}>{message || 'Acá aparece qué pagar hoy y tu semana, día por día.'}</h3>
+      <p className="eyebrow muted">{message ? t(lang, 'noPurchases') : t(lang, 'whenFirstCard')}</p>
+      <h3 style={{ marginTop: 6 }}>{message || t(lang, 'emptyPlan')}</h3>
       <div className="faces-row">
         {faces.map((face) => (
-          <CardFace key={face.product} bank={face.bank} product={face.product} className="face-empty" />
+          <CardFace
+            key={face.product}
+            bank={face.bank}
+            product={face.product}
+            className="face-empty"
+            designLabel={t(lang, 'faceDesign', { product: face.product })}
+          />
         ))}
       </div>
       <div className="promise">
         <div>
           <div className="k">01</div>
-          <div className="t">Qué pagar hoy</div>
-          <div className="d">Una tarjeta grande arriba: qué comprar hoy, con qué tarjeta y cuánto ahorrás.</div>
+          <div className="t">{t(lang, 'promise1Title')}</div>
+          <div className="d">{t(lang, 'promise1Body')}</div>
         </div>
         <div>
           <div className="k">02</div>
-          <div className="t">Tu semana en una lista</div>
-          <div className="d">Una fila por compra: día, tarjeta, qué comprar y ahorro real. La cuenta se abre al tocarla.</div>
+          <div className="t">{t(lang, 'promise2Title')}</div>
+          <div className="d">{t(lang, 'promise2Body')}</div>
         </div>
         <div>
           <div className="k">03</div>
-          <div className="t">Cuánto ahorrás de verdad</div>
-          <div className="d">Con topes y mínimos aplicados. Los montos típicos ya vienen puestos y los podés cambiar.</div>
+          <div className="t">{t(lang, 'promise3Title')}</div>
+          <div className="d">{t(lang, 'promise3Body')}</div>
         </div>
       </div>
     </div>
@@ -531,63 +577,73 @@ function Hero({
   plan,
   today,
   example,
+  lang,
 }: {
   plan: ReturnType<typeof calculatePlan>;
   today: string;
   example: boolean;
+  lang: 'es' | 'en';
 }) {
   const top = (
     <div className="hero-top">
-      <span className="eyebrow">{formatHeroEyebrow(today)}</span>
-      {example ? <span className="tag-ex">Datos de ejemplo</span> : null}
+      <span className="eyebrow">{formatHeroEyebrow(today, lang)}</span>
+      {example ? <span className="tag-ex">{t(lang, 'exampleTag')}</span> : null}
     </div>
   );
 
   if (!plan.hero) {
     const next = plan.nextPurchase;
-    const nextText = next
-      ? ` Tu próxima compra del plan es el ${formatDayLong(next.date).toLowerCase()}.`
-      : '';
+    const nextText = next ? t(lang, 'nextPurchase', { day: formatDayLong(next.date, lang).toLowerCase() }) : '';
     return (
       <div className="hero none">
         {top}
         <div className="hero-body">
           <div />
-          <h2>Hoy no hay compras con tus tarjetas.</h2>
+          <h2>{t(lang, 'noPurchasesToday')}</h2>
         </div>
-        {nextText ? <p className="more">{nextText.trim()}</p> : null}
+        {nextText ? <p className="more">{nextText}</p> : null}
       </div>
     );
   }
 
   const item = plan.hero;
-  const phrase = categoryPhrase(item.category);
+  const phrase = categoryPhrase(item.category, lang);
   const sentence =
     item.savings > 0 ? (
       <>
-        Hoy pagá {phrase} con <span className="cardname">{cardDisplayName(item.product)}</span> y ahorrás{' '}
+        {t(lang, 'heroPay', { phrase })}
+        <span className="cardname">{cardDisplayName(item.product)}</span>
+        {t(lang, 'heroSave')}
         <span className="sv">{plainMoney(item.savings)}</span>
       </>
     ) : (
       <>
-        Hoy {phrase} con <span className="cardname">{cardDisplayName(item.product)}</span>: ahorrás <span className="sv">$0</span>
+        {t(lang, 'heroZero', { phrase })}
+        <span className="cardname">{cardDisplayName(item.product)}</span>
+        {t(lang, 'heroSaveZero')}
+        <span className="sv">$0</span>
       </>
     );
-  const prior = priorStepLabel(item.priorStep);
-  const limit = limitCopy(item);
+  const prior = priorStepLabel(item.priorStep, lang);
+  const limit = limitCopy(item, lang);
 
   return (
     <div className="hero">
       {top}
       <div className="hero-body">
-        <CardFace bank={item.bank} product={item.product} className="face-hero" />
+        <CardFace
+          bank={item.bank}
+          product={item.product}
+          className="face-hero"
+          designLabel={t(lang, 'faceDesign', { product: item.product })}
+        />
         <div>
           <h2>{sentence}</h2>
           {item.priorStep || item.savings === 0 ? (
             <div className="hero-meta">
               {item.priorStep ? (
                 <>
-                  <span className="before-k">{priorStepTimingWord(item.priorStep, item.priorStepTiming)}</span>
+                  <span className="before-k">{priorStepTimingWord(item.priorStep, item.priorStepTiming, lang)}</span>
                   <span className={`badge ${prior.kind}`}>
                     <Icon name={priorIcon(item.priorStep)} />
                     {prior.label}
@@ -599,11 +655,11 @@ function Hero({
           ) : null}
           {plan.todayOthers.length ? (
             <p className="more">
-              También hoy:{' '}
+              {t(lang, 'alsoToday')}
               {plan.todayOthers.map((other, index) => (
                 <span key={other.id}>
                   {index ? '; ' : ''}
-                  {other.category.toLowerCase()} con {cardDisplayName(other.product)}, ahorrás{' '}
+                  {t(lang, 'alsoTodayItem', { category: other.category.toLowerCase(), product: cardDisplayName(other.product) })}
                   <b>{plainMoney(other.savings)}</b>
                 </span>
               ))}
@@ -620,6 +676,7 @@ function PurchaseRow({
   purchase,
   today,
   example,
+  lang,
   open,
   editing,
   draft,
@@ -633,6 +690,7 @@ function PurchaseRow({
   purchase: RankedPurchase;
   today: string;
   example: boolean;
+  lang: 'es' | 'en';
   open: boolean;
   editing: boolean;
   draft: string;
@@ -644,9 +702,10 @@ function PurchaseRow({
   onCancel: () => void;
 }) {
   const belowMin = purchase.limitingCondition === 'minimum';
-  const prior = priorStepLabel(purchase.priorStep);
-  const limit = limitCopy(purchase);
-  const dayName = formatDayLong(purchase.date).split(' ')[0];
+  const prior = priorStepLabel(purchase.priorStep, lang);
+  const limit = limitCopy(purchase, lang);
+  const dayName = formatDayLong(purchase.date, lang).split(' ')[0];
+  const bankNote = lang === 'en' ? ` ${t(lang, 'bankSpanish')}` : '';
 
   return (
     <div className={`row${open ? ' open' : ''}`}>
@@ -663,29 +722,34 @@ function PurchaseRow({
           }
         }}
       >
-        <CardFace bank={purchase.bank} product={purchase.product} className="face-row" />
+        <CardFace
+          bank={purchase.bank}
+          product={purchase.product}
+          className="face-row"
+          designLabel={t(lang, 'faceDesign', { product: purchase.product })}
+        />
         <span className="what">
           <span className="daytag">
             <b>
-              {dayName.slice(0, 3)} {formatDayShort(purchase.date).split(' ')[1]}
+              {dayName.slice(0, 3)} {formatDayShort(purchase.date, lang).split(' ')[1]}
             </b>{' '}
-            {formatDayShort(purchase.date).split(' ').slice(2).join(' ')}
-            {purchase.date === today ? ' · Hoy' : ''}
+            {formatDayShort(purchase.date, lang).split(' ').slice(2).join(' ')}
+            {purchase.date === today ? ` · ${t(lang, 'today')}` : ''}
           </span>
           <span className="cat">
-            <span className={`rankdot${purchase.rank === 1 && purchase.savings > 0 ? ' best' : ''}`} title="Lugar por ahorro">
+            <span className={`rankdot${purchase.rank === 1 && purchase.savings > 0 ? ' best' : ''}`} title={t(lang, 'rankTitle')}>
               {purchase.rank}
             </span>
             {purchase.category}
           </span>
           <span className="mer">{purchase.merchant}</span>
           {belowMin && purchase.minimum != null ? (
-            <span className="why">Mínimo {plainMoney(purchase.minimum)}: no aplica</span>
+            <span className="why">{t(lang, 'belowMin', { amount: plainMoney(purchase.minimum) })}</span>
           ) : null}
           <span className="cardn desk-card">{cardDisplayName(purchase.product)}</span>
         </span>
         <span className="amt">
-          <span className="k">Compra</span>
+          <span className="k">{t(lang, 'purchase')}</span>
           {editing ? (
             <input
               ref={inputRef}
@@ -693,7 +757,7 @@ function PurchaseRow({
               type="text"
               inputMode="decimal"
               value={draft}
-              aria-label={`Monto de la compra de ${purchase.category} en dólares`}
+              aria-label={t(lang, 'amountAria', { category: purchase.category })}
               onClick={(event) => event.stopPropagation()}
               onChange={(event) => onDraft(event.target.value)}
               onBlur={onCommit}
@@ -712,7 +776,7 @@ function PurchaseRow({
             <button
               type="button"
               className="amt-btn"
-              aria-label={`Monto típico de ${purchase.category}: ${plainMoney(purchase.amount)}. Tocá para cambiarlo`}
+              aria-label={t(lang, 'typicalAria', { category: purchase.category, amount: plainMoney(purchase.amount) })}
               onClick={(event) => {
                 event.stopPropagation();
                 onEdit();
@@ -729,7 +793,7 @@ function PurchaseRow({
               <span className="cur">$</span>
               {plainMoney(purchase.savings).slice(1)}
             </span>
-            <span className="l">ahorrás</span>
+            <span className="l">{t(lang, 'youSave')}</span>
           </span>
           <span className="chev" aria-hidden="true">
             <Icon name="down" />
@@ -739,40 +803,49 @@ function PurchaseRow({
       {open ? (
         <div className="detail">
           <div className="payline">
-            <span className="k">Pagá con</span>
-            <CardFace bank={purchase.bank} product={purchase.product} className="face-chip" />
+            <span className="k">{t(lang, 'payWith')}</span>
+            <CardFace
+              bank={purchase.bank}
+              product={purchase.product}
+              className="face-chip"
+              designLabel={t(lang, 'faceDesign', { product: purchase.product })}
+            />
             <b>{cardDisplayName(purchase.product)}</b>
-            <span className="muted">{formatDayLong(purchase.date)}</span>
+            <span className="muted">{formatDayLong(purchase.date, lang)}</span>
             <span className="k" style={{ marginLeft: 6 }}>
-              {priorStepTimingWord(purchase.priorStep, purchase.priorStepTiming)}
+              {priorStepTimingWord(purchase.priorStep, purchase.priorStepTiming, lang)}
             </span>
             <span className={`badge ${prior.kind}`}>
               <Icon name={priorIcon(purchase.priorStep)} />
               {prior.label}
             </span>
-            <span className="muted">Lugar {purchase.rank} por ahorro</span>
+            <span className="muted">{t(lang, 'rankPlace', { rank: purchase.rank })}</span>
           </div>
           <div className="calc">
-            <div className="k">Ahorro real · la cuenta</div>
+            <div className="k">{t(lang, 'realSavings')}</div>
             <ol>
               <li>
                 <span className="op" />
                 <span>
-                  {purchase.percent}% de {plainMoney(purchase.amount)} = <b>{plainMoney(purchase.rawSavings)}</b>
+                  {t(lang, 'calcLine', { percent: purchase.percent, amount: plainMoney(purchase.amount) })}
+                  <b>{plainMoney(purchase.rawSavings)}</b>
                 </span>
               </li>
               {belowMin && purchase.minimum != null ? (
                 <li>
                   <span className="op">→</span>
                   <span>
-                    pero la compra mínima es <b>{plainMoney(purchase.minimum)}</b> y {plainMoney(purchase.amount)} no llega
+                    {t(lang, 'minNotReached')}
+                    <b>{plainMoney(purchase.minimum)}</b>
+                    {t(lang, 'minNotReachedTail', { amount: plainMoney(purchase.amount) })}
                   </span>
                 </li>
               ) : purchase.limitingCondition === 'cap' && purchase.cap != null ? (
                 <li>
                   <span className="op">→</span>
                   <span>
-                    pero el tope es <b>{plainMoney(purchase.cap)}</b>
+                    {t(lang, 'capIs')}
+                    <b>{plainMoney(purchase.cap)}</b>
                   </span>
                 </li>
               ) : (
@@ -780,15 +853,15 @@ function PurchaseRow({
                   <span className="op">→</span>
                   <span>
                     {purchase.cap != null
-                      ? `el tope es ${plainMoney(purchase.cap)}, no se alcanza`
-                      : 'no hay tope en esta promo'}
+                      ? t(lang, 'capNotReached', { amount: plainMoney(purchase.cap) })
+                      : t(lang, 'noCap')}
                   </span>
                 </li>
               )}
               <li className={`res${purchase.savings === 0 ? ' zero' : ''}`}>
                 <span className="op">=</span>
                 <span>
-                  ahorrás <b>{plainMoney(purchase.savings)}</b>
+                  {t(lang, 'youSave')} <b>{plainMoney(purchase.savings)}</b>
                 </span>
               </li>
             </ol>
@@ -796,26 +869,35 @@ function PurchaseRow({
           </div>
           <div>
             <div className="calc">
-              <div className="k">Letra pequeña</div>
+              <div className="k">{t(lang, 'finePrint')}</div>
               <p className="fine" style={{ marginTop: 6 }}>
-                {purchase.finePrint.join(' · ')}.
+                {purchase.finePrint.join(' · ')}.{bankNote}
               </p>
-              {purchase.creditCardNote ? <p className="fine">{purchase.creditCardNote}</p> : null}
-              {purchase.eligibilityText ? <p className="fine">Elegibilidad: {purchase.eligibilityText}</p> : null}
+              {purchase.creditCardNote ? (
+                <p className="fine">
+                  {lang === 'en' ? t(lang, 'creditNote', { bank: purchase.bank }) : purchase.creditCardNote}
+                </p>
+              ) : null}
+              {purchase.eligibilityText ? (
+                <p className="fine">
+                  {t(lang, 'eligibility')}
+                  {purchase.eligibilityText}
+                  {bankNote}
+                </p>
+              ) : null}
               {purchase.limitingCondition === 'cap' ? (
                 <p className="fine">
-                  Sin el tope serían <s>{plainMoney(purchase.rawSavings)}</s>.
+                  {t(lang, 'withoutCap')}
+                  <s>{plainMoney(purchase.rawSavings)}</s>.
                 </p>
               ) : null}
               <p className="fine">
-                {example ? 'Monto típico de ejemplo' : 'Monto típico'}: {plainMoney(purchase.defaultAmount)}. Tocá el monto de la
-                fila para cambiarlo.
+                {example ? t(lang, 'typicalExample') : t(lang, 'typical')}: {plainMoney(purchase.defaultAmount)}
+                {t(lang, 'tapAmount')}
               </p>
+              <p className="fine">{t(lang, 'validity', { from: purchase.validFrom, to: purchase.validTo })}</p>
               <p className="fine">
-                Vigencia: {purchase.validFrom} a {purchase.validTo}.
-              </p>
-              <p className="fine">
-                Fuente:{' '}
+                {t(lang, 'source')}
                 <a href={purchase.sourceUrl} target="_blank" rel="noreferrer">
                   {purchase.sourceUrl}
                 </a>
@@ -823,7 +905,7 @@ function PurchaseRow({
                   <>
                     {' · '}
                     <a href={purchase.linkedFromUrl} target="_blank" rel="noreferrer">
-                      Página del banco
+                      {t(lang, 'bankPage')}
                     </a>
                   </>
                 ) : null}

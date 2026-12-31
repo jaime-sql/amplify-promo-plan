@@ -4,15 +4,16 @@ interface CardFaceProps {
   bank: string;
   product: string;
   className: string;
+  designLabel?: string;
 }
 
 let plainSeq = 0;
 
-export function CardFace({ bank, product, className }: CardFaceProps) {
+export function CardFace({ bank, product, className, designLabel }: CardFaceProps) {
   const src = verifiedFaceSrc(bank, product);
   if (src) {
     return (
-      <span className={`face ${className}`} role="img" aria-label={`Diseño de ${product}`}>
+      <span className={`face ${className}`} role="img" aria-label={designLabel ?? `Diseño de ${product}`}>
         <img src={src} alt="" />
       </span>
     );
