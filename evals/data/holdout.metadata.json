@@ -1,0 +1,13 @@
+{
+  "saved_at": "2026-12-29T00:58:22-06:00",
+  "rows": 44,
+  "banks": {
+    "Banco Agrícola": 7,
+    "Banco Cuscatlán": 37
+  },
+  "sha256": "1370dcb08cae7e12081f6b0ea42fc95c87283f4b5c1948705889a7d18cad0838",
+  "source_sha256": "80d47a48641b60dd9d8a5ff29b85e2b5c32c2460eb569c9a8e4f06556330ce4d",
+  "note": "Single labeler. Labeled only from supplied source text before running or inspecting either extractor. Ambiguous fields are stored as null placeholders and excluded from scoring. Row identifiers were not used to disambiguate tiers.",
+  "ambiguous_rows": 13,
+  "ambiguous_field_count": 16
+}

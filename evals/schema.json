@@ -1,0 +1,169 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Offline card promotion extraction",
+  "type": "object",
+  "properties": {
+    "bank": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "merchant": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "category": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "supermercados",
+        "restaurantes",
+        "combustible",
+        "salud",
+        "belleza",
+        "moda",
+        "hogar",
+        "telecom",
+        "viajes",
+        "comercio",
+        "hoteles",
+        "ocio",
+        null
+      ]
+    },
+    "percent": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 100
+    },
+    "cap": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "amount_usd": {
+              "type": "number",
+              "minimum": 0
+            },
+            "period": {
+              "type": "string",
+              "enum": [
+                "transaction",
+                "day",
+                "week",
+                "month",
+                "promotion",
+                "unspecified"
+              ]
+            }
+          },
+          "required": [
+            "amount_usd",
+            "period"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "minimum": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "days": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 7
+          },
+          "minItems": 1,
+          "maxItems": 7,
+          "uniqueItems": true
+        }
+      ]
+    },
+    "valid_from": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "valid_to": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "prior_step": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "none",
+            "report",
+            "enroll",
+            "activate",
+            "register_app",
+            "other"
+          ]
+        },
+        "text": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "type",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "source_url": {
+      "type": "string",
+      "minLength": 1
+    },
+    "retrieved_at": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "bank",
+    "merchant",
+    "category",
+    "percent",
+    "cap",
+    "minimum",
+    "days",
+    "valid_from",
+    "valid_to",
+    "prior_step",
+    "source_url",
+    "retrieved_at"
+  ],
+  "additionalProperties": false
+}

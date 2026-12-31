@@ -8,7 +8,7 @@ This repository is the v1 static front end for the AWS Amplify **Your Ideas** ha
 
 ## Built with
 
-Promo Plan is built with **AWS Amplify Gen 3** and the **aws-amplify skill (v3)** from the AWS Agent Toolkit. The proof is in [docs/build-journal.md](docs/build-journal.md). The architecture decisions are in [docs/decisions.md](docs/decisions.md). The header has an ES | EN toggle. Spanish is the default in the listed Spanish-speaking time zones or when the browser language starts with `es`. The choice is stored in a `lang` cookie.
+Promo Plan is built with **AWS Amplify Gen 3** and the **aws-amplify skill (v3)** from the AWS Agent Toolkit. The proof is in [docs/build-journal.md](docs/build-journal.md). The architecture decisions are in [docs/decisions.md](docs/decisions.md).
 
 The first v1 commits were written without that skill, on an Amplify Gen 2 layout (`amplify/backend.ts`, `@aws-amplify/backend`). The Gen 3 conversion and everything after it use the skill.
 
