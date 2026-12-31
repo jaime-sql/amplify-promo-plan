@@ -18,4 +18,15 @@ describe('also today preview', () => {
     ]);
     expect(preview.more).toBe(2);
   });
+
+  it('dedupes by promo id when the id is present', () => {
+    const preview = alsoTodayPreview([
+      { merchant: 'Body Impact', savings: 20, dedupeKey: 'body-50' },
+      { merchant: 'Body Impact', savings: 10, dedupeKey: 'body-25' },
+      { merchant: 'Body Impact', savings: 4, dedupeKey: 'body-10' },
+      { merchant: 'Los Ranchos', savings: 22.5 },
+    ]);
+    expect(preview.shown.map((item) => item.dedupeKey ?? item.merchant)).toEqual(['Los Ranchos', 'body-50', 'body-25']);
+    expect(preview.more).toBe(1);
+  });
 });

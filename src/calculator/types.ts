@@ -27,6 +27,10 @@ export interface EvaluatedPromo {
 
 export interface RankedPurchase {
   id: string;
+  /** Stable promo id when the dataset provides one. */
+  promoId: string | null;
+  /** Bank item-scope wording, verbatim. Null when the promo is not item-scoped. */
+  itemScope: string | null;
   date: string;
   category: string;
   merchant: string;

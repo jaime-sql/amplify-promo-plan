@@ -49,7 +49,7 @@ export function bestDayWeek(rule: PromoRule, amount: number, today: string): Bes
     });
   }
   const bestSavings = Math.max(0, ...cells.map((cell) => cell.savings ?? 0));
-  if (bestSavings > 0) {
+  if (bestSavings > 0 && !rule.item_scope) {
     for (const cell of cells) {
       cell.best = cell.savings === bestSavings;
     }
@@ -69,7 +69,8 @@ function joinDays(days: string[], lang: Lang): string {
   return lang === 'es' ? `${head} o ${last}` : `${head} or ${last}`;
 }
 
-export function bestDayVerdict(cells: BestDayCell[], lang: Lang): string {
+export function bestDayVerdict(cells: BestDayCell[], lang: Lang, itemScope?: string | null): string {
+  if (itemScope) return '';
   if (cells.some((cell) => cell.unparsed)) {
     return t(lang, 'bestDayUnparsed');
   }
@@ -110,10 +111,15 @@ export function weekdayAbbrev(weekday: WeekdayName, lang: Lang): string {
 
 export function ruleForPurchase(
   rules: PromoRule[],
-  purchase: { bank: string; merchant: string; category: string },
+  purchase: { bank: string; merchant: string; category: string; promoId?: string | null },
 ): PromoRule | undefined {
+  if (purchase.promoId) {
+    const byId = rules.find((rule) => rule.id === purchase.promoId);
+    if (byId) return byId;
+  }
   return rules.find(
     (rule) =>
+      !rule.id &&
       bankKey(rule.bank) === bankKey(purchase.bank) &&
       rule.merchant === purchase.merchant &&
       rule.category === purchase.category,

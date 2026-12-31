@@ -66,6 +66,7 @@ export const en: Record<MessageKey, string> = {
   alsoTodayItem: '{merchant} · {amount}',
   alsoTodayMore: '+{count} more in your week',
   alternative: 'Alternative',
+  itemScopeOnly: 'Only: {scope}',
   today: 'Today',
   tomorrow: 'Tomorrow',
   inDays: 'In {count} days',

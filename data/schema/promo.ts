@@ -45,6 +45,8 @@ export interface PromoEligibility {
  * `caps`, `eligibility`, and `prior_step_timing` may be absent on older rows; the loader fills safe defaults.
  */
 export interface PromoRule {
+  /** Stable promo id. Optional until the next data export includes it on every row. */
+  id?: string;
   bank: string;
   product: string;
   category: string;
@@ -70,6 +72,8 @@ export interface PromoRule {
   excluded_dates?: ExcludedDateRange[];
   /** True when the bank text has blackout dates that were not fully parsed. Missing means false. */
   blackout_unparsed?: boolean;
+  /** Bank wording for a limited item, kept verbatim. A scoped promo never counts toward the weekly total. */
+  item_scope?: string;
   source_url: string;
   /** Optional bank page that links to the source. Must be an https URL when present. */
   linked_from_url?: string;

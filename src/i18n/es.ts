@@ -64,6 +64,7 @@ export const es = {
   alsoTodayItem: '{merchant} · {amount}',
   alsoTodayMore: '+{count} más en tu semana',
   alternative: 'Alternativa',
+  itemScopeOnly: 'Solo: {scope}',
   today: 'Hoy',
   tomorrow: 'Mañana',
   inDays: 'En {count} días',

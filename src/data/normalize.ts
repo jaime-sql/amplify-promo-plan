@@ -83,5 +83,11 @@ export function normalizeRule(rule: PromoRule): PromoRule {
     days: Array.isArray(rule.days) ? rule.days : [],
     excluded_dates: excludedDatesOf(rule),
     blackout_unparsed: rule.blackout_unparsed === true,
+    id: typeof rule.id === 'string' && rule.id.trim() ? rule.id.trim() : undefined,
+    item_scope: typeof rule.item_scope === 'string' && rule.item_scope.trim() ? rule.item_scope.trim() : undefined,
   };
+}
+
+export function promoSlotKey(rule: Pick<PromoRule, 'id' | 'category' | 'merchant'>): string {
+  return rule.id ? rule.id : `${rule.category}::${rule.merchant}`;
 }

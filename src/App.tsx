@@ -140,6 +140,7 @@ export default function App() {
   const [openBank, setOpenBank] = useState<string | null>(null);
   const [openRow, setOpenRow] = useState<string | null>(null);
   const [editing, setEditing] = useState<string | null>(null);
+  const [editingCategory, setEditingCategory] = useState<string | null>(null);
   const [draft, setDraft] = useState('');
   const [amountError, setAmountError] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
@@ -163,12 +164,11 @@ export default function App() {
     if (!editing) return amounts;
     const parsed = parsePurchaseAmount(draft);
     const next = { ...amounts };
-    const purchaseCategory = editing.split('|')[1];
-    if (purchaseCategory && parsed.ok) {
-      next[purchaseCategory] = parsed.value;
+    if (editingCategory && parsed.ok) {
+      next[editingCategory] = parsed.value;
     }
     return next;
-  }, [amounts, draft, editing]);
+  }, [amounts, draft, editing, editingCategory]);
 
   const plan = useMemo(
     () =>
@@ -187,7 +187,7 @@ export default function App() {
 
   function commitEdit() {
     if (!editing) return;
-    const category = editing.split('|')[1];
+    const category = editingCategory;
     const parsed = parsePurchaseAmount(draft);
     if (!parsed.ok) {
       const key =
@@ -199,12 +199,14 @@ export default function App() {
       setAmounts((current) => ({ ...current, [category]: parsed.value }));
     }
     setEditing(null);
+    setEditingCategory(null);
     setDraft('');
     setAmountError(null);
   }
 
   function cancelEdit() {
     setEditing(null);
+    setEditingCategory(null);
     setDraft('');
     setAmountError(null);
   }
@@ -408,6 +410,7 @@ export default function App() {
             }}
             onEdit={(purchase) => {
               setEditing(purchase.id);
+              setEditingCategory(purchase.category);
               setDraft(String(liveAmounts[purchase.category] ?? purchase.amount));
               setAmountError(null);
             }}
@@ -669,12 +672,18 @@ function EmptyPlan({
 }
 
 function AlsoToday({ items, lang }: { items: RankedPurchase[]; lang: 'es' | 'en' }) {
-  const preview = alsoTodayPreview(items);
+  const preview = alsoTodayPreview(
+    items.map((item) => ({
+      merchant: item.merchant,
+      savings: item.savings,
+      dedupeKey: item.promoId ?? undefined,
+    })),
+  );
   return (
     <p className="more">
       {t(lang, 'alsoToday')}
       {preview.shown.map((item, index) => (
-        <span key={item.merchant}>
+        <span key={item.dedupeKey ?? item.merchant}>
           {index ? '; ' : ''}
           {t(lang, 'alsoTodayItem', { merchant: item.merchant, amount: plainMoney(item.savings) })}
         </span>
@@ -839,6 +848,7 @@ function PurchaseRow({
             <b>{formatDayShort(purchase.date, lang)}</b>
             {purchase.date === today ? ` · ${t(lang, 'today')}` : ''}
             {alternative ? ` · ${t(lang, 'alternative')}` : ''}
+            {purchase.itemScope ? ` · ${t(lang, 'itemScopeOnly', { scope: purchase.itemScope })}` : ''}
           </span>
           <span className="cat">
             <span className={`rankdot${purchase.rank === 1 && purchase.savings > 0 ? ' best' : ''}`} title={t(lang, 'rankTitle')}>
@@ -916,6 +926,7 @@ function PurchaseRow({
       {open ? (
         <div className="detail">
           <p className="mer-full">{purchase.merchant}</p>
+          {purchase.itemScope ? <p className="scope-label">{t(lang, 'itemScopeOnly', { scope: purchase.itemScope })}</p> : null}
           {rule ? <BestDayGrid rule={rule} amount={purchase.amount} today={today} lang={lang} /> : null}
           <div className="calc fine-block">
             <div className="k">{t(lang, 'finePrint')}</div>

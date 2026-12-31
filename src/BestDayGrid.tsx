@@ -29,13 +29,15 @@ export function BestDayGrid({
   return (
     <section className="best-day" aria-label={t(lang, 'bestDayTitle')}>
       <h4 className="best-day-title">{t(lang, 'bestDayTitle')}</h4>
-      <p className="verdict">
-        {bestDayVerdict(cells, lang)
-          .split('\n')
-          .map((line) => (
-            <span key={line}>{line}</span>
-          ))}
-      </p>
+      {rule.item_scope ? null : (
+        <p className="verdict">
+          {bestDayVerdict(cells, lang)
+            .split('\n')
+            .map((line) => (
+              <span key={line}>{line}</span>
+            ))}
+        </p>
+      )}
       <div className="best-grid" role="list">
         {cells.map((cell) => {
           const label = cell.unparsed

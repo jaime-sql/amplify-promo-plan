@@ -1,6 +1,6 @@
 import type { PromoCap, PromoRule, SelectedCard } from '../../data/schema/promo';
 import { appliesViaBankCreditCards, bankCreditCardsNote, promoAppliesToCard } from '../cards/aliases';
-import { capsOf, isExcludedDate, normalizeRule, resolvePriorStepTiming } from '../data/normalize';
+import { capsOf, isExcludedDate, normalizeRule, promoSlotKey, resolvePriorStepTiming } from '../data/normalize';
 import { addDays, parseISODate, toISODate } from './dates';
 import { evaluatePromo, isDateInRange, isValidWeekday, purchaseId, tightestCapAmount } from './evaluate';
 import { roundCents } from './money';
@@ -84,7 +84,9 @@ function toPurchase(
   const { rule } = evaluated;
   const caps = capsOf(rule);
   return {
-    id: purchaseId(evaluated.date, rule.category, rule.merchant),
+    id: purchaseId(evaluated.date, rule.category, rule.merchant, rule.id),
+    promoId: rule.id ?? null,
+    itemScope: rule.item_scope ?? null,
     date: evaluated.date,
     category: rule.category,
     merchant: rule.merchant,
@@ -138,7 +140,7 @@ export function calculatePlan(input: CalculatorInput): PlanResult {
       const evaluated = evaluatePromo(rule, defaultAmount, date, remaining);
       if (!evaluated.applies) continue;
       const purchase = toPurchase(evaluated, defaultAmount, card, remaining);
-      const slot = `${rule.category}::${rule.merchant}`;
+      const slot = promoSlotKey(rule);
       const current = bestBySlot.get(slot);
       if (!current || betterPurchase(current.purchase, purchase) === purchase) {
         bestBySlot.set(slot, { purchase, rule });
@@ -215,7 +217,7 @@ export function weeklyBestPurchases(
     const date = toISODate(addDays(todayDate, i));
     for (const rule of rules) {
       const card = matchingCard(rule, cards);
-      if (!card || !countsTowardBestDay(rule, date)) continue;
+      if (!card || rule.item_scope || !countsTowardBestDay(rule, date)) continue;
       const amount = amountFor(rule.category, amounts);
       const evaluated = evaluatePromo(rule, amount, date);
       if (!evaluated.applies || evaluated.savings <= 0) continue;

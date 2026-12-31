@@ -112,6 +112,7 @@ export function cardKey(bank: string, product: string): string {
   return `${bank}::${product}`;
 }
 
-export function purchaseId(date: string, category: string, merchant: string): string {
+export function purchaseId(date: string, category: string, merchant: string, promoId?: string | null): string {
+  if (promoId) return `${date}|${promoId}`;
   return `${date}|${category}|${merchant}`;
 }
