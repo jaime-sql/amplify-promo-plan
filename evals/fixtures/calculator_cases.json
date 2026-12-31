@@ -1,0 +1,2212 @@
+{
+  "fixture_only": true,
+  "label": "SYNTHETIC TEST FIXTURES — NOT REAL PROMOTIONS. Do not ship as app data.",
+  "version": 1,
+  "currency": "USD",
+  "timezone": "America/El_Salvador",
+  "cases": [
+    {
+      "id": "calc-01",
+      "fixture_only": true,
+      "name": "Savings below cap",
+      "tags": [
+        "basic"
+      ],
+      "arithmetic": "$30 × 20% = $6; $6 < cap $10 → $6.",
+      "input": {
+        "promos": [
+          {
+            "id": "fixture-promo-A",
+            "fixture_only": true,
+            "bank": "TEST FIXTURE BANK",
+            "product": "TEST FIXTURE CARD",
+            "category": "test-fixture",
+            "merchant": "TEST FIXTURE MERCHANT",
+            "percent": 20,
+            "cap": {
+              "amount_usd": 10,
+              "period": "transaction"
+            },
+            "minimum": null,
+            "days": null,
+            "valid_from": "2026-12-28",
+            "valid_to": "2027-01-31",
+            "prior_step": {
+              "type": "none",
+              "text": null
+            },
+            "exclusions": [],
+            "source_url": null,
+            "retrieved_at": null
+          }
+        ],
+        "purchases": [
+          {
+            "amount_usd": 30,
+            "date": "2026-12-29",
+            "completed_prior_steps": []
+          }
+        ]
+      },
+      "expected": {
+        "purchases": [
+          {
+            "selected_promo_id": "fixture-promo-A",
+            "savings_usd": 6,
+            "evaluations": {
+              "fixture-promo-A": {
+                "savings_usd": 6,
+                "reason": "ok",
+                "show_prior_step": false,
+                "conditional_savings_usd": null
+              }
+            }
+          }
+        ],
+        "total_savings_usd": 6
+      }
+    },
+    {
+      "id": "calc-02",
+      "fixture_only": true,
+      "name": "Savings exactly reach cap",
+      "tags": [
+        "cap"
+      ],
+      "arithmetic": "$50 × 20% = $10; savings equal the $10 cap → $10.",
+      "input": {
+        "promos": [
+          {
+            "id": "fixture-promo-A",
+            "fixture_only": true,
+            "bank": "TEST FIXTURE BANK",
+            "product": "TEST FIXTURE CARD",
+            "category": "test-fixture",
+            "merchant": "TEST FIXTURE MERCHANT",
+            "percent": 20,
+            "cap": {
+              "amount_usd": 10,
+              "period": "transaction"
+            },
+            "minimum": null,
+            "days": null,
+            "valid_from": "2026-12-28",
+            "valid_to": "2027-01-31",
+            "prior_step": {
+              "type": "none",
+              "text": null
+            },
+            "exclusions": [],
+            "source_url": null,
+            "retrieved_at": null
+          }
+        ],
+        "purchases": [
+          {
+            "amount_usd": 50,
+            "date": "2026-12-29",
+            "completed_prior_steps": []
+          }
+        ]
+      },
+      "expected": {
+        "purchases": [
+          {
+            "selected_promo_id": "fixture-promo-A",
+            "savings_usd": 10,
+            "evaluations": {
+              "fixture-promo-A": {
+                "savings_usd": 10,
+                "reason": "ok",
+                "show_prior_step": false,
+                "conditional_savings_usd": null
+              }
+            }
+          }
+        ],
+        "total_savings_usd": 10
+      }
+    },
+    {
+      "id": "calc-03",
+      "fixture_only": true,
+      "name": "Savings exceed cap",
+      "tags": [
+        "cap"
+      ],
+      "arithmetic": "$80 × 20% = $16; min($16, $10) = $10.",
+      "input": {
+        "promos": [
+          {
+            "id": "fixture-promo-A",
+            "fixture_only": true,
+            "bank": "TEST FIXTURE BANK",
+            "product": "TEST FIXTURE CARD",
+            "category": "test-fixture",
+            "merchant": "TEST FIXTURE MERCHANT",
+            "percent": 20,
+            "cap": {
+              "amount_usd": 10,
+              "period": "transaction"
+            },
+            "minimum": null,
+            "days": null,
+            "valid_from": "2026-12-28",
+            "valid_to": "2027-01-31",
+            "prior_step": {
+              "type": "none",
+              "text": null
+            },
+            "exclusions": [],
+            "source_url": null,
+            "retrieved_at": null
+          }
+        ],
+        "purchases": [
+          {
+            "amount_usd": 80,
+            "date": "2026-12-29",
+            "completed_prior_steps": []
+          }
+        ]
+      },
+      "expected": {
+        "purchases": [
+          {
+            "selected_promo_id": "fixture-promo-A",
+            "savings_usd": 10,
+            "evaluations": {
+              "fixture-promo-A": {
+                "savings_usd": 10,
+                "reason": "ok",
+                "show_prior_step": false,
+                "conditional_savings_usd": null
+              }
+            }
+          }
+        ],
+        "total_savings_usd": 10
+      }
+    },
+    {
+      "id": "calc-04",
+      "fixture_only": true,
+      "name": "No stated cap",
+      "tags": [
+        "cap",
+        "null"
+      ],
+      "arithmetic": "$40 × 15% = $6; cap is null → $6.",
+      "input": {
+        "promos": [
+          {
+            "id": "fixture-promo-A",
+            "fixture_only": true,
+            "bank": "TEST FIXTURE BANK",
+            "product": "TEST FIXTURE CARD",
+            "category": "test-fixture",
+            "merchant": "TEST FIXTURE MERCHANT",
+            "percent": 15,
+            "cap": null,
+            "minimum": null,
+            "days": null,
+            "valid_from": "2026-12-28",
+            "valid_to": "2027-01-31",
+            "prior_step": {
+              "type": "none",
+              "text": null
+            },
+            "exclusions": [],
+            "source_url": null,
+            "retrieved_at": null
+          }
+        ],
+        "purchases": [
+          {
+            "amount_usd": 40,
+            "date": "2026-12-29",
+            "completed_prior_steps": []
+          }
+        ]
+      },
+      "expected": {
+        "purchases": [
+          {
+            "selected_promo_id": "fixture-promo-A",
+            "savings_usd": 6,
+            "evaluations": {
+              "fixture-promo-A": {
+                "savings_usd": 6,
+                "reason": "ok",
+                "show_prior_step": false,
+                "conditional_savings_usd": null
+              }
+            }
+          }
+        ],
+        "total_savings_usd": 6
+      }
+    },
+    {
+      "id": "calc-05",
+      "fixture_only": true,
+      "name": "Purchase below minimum",
+      "tags": [
+        "minimum"
+      ],
+      "arithmetic": "$29.99 < minimum $30 → $0.",
+      "input": {
+        "promos": [
+          {
+            "id": "fixture-promo-A",
+            "fixture_only": true,
+            "bank": "TEST FIXTURE BANK",
+            "product": "TEST FIXTURE CARD",
+            "category": "test-fixture",
+            "merchant": "TEST FIXTURE MERCHANT",
+            "percent": 20,
+            "cap": {
+              "amount_usd": 20,
+              "period": "transaction"
+            },
+            "minimum": 30,
+            "days": null,
+            "valid_from": "2026-12-28",
+            "valid_to": "2027-01-31",
+            "prior_step": {
+              "type": "none",
+              "text": null
+            },
+            "exclusions": [],
+            "source_url": null,
+            "retrieved_at": null
+          }
+        ],
+        "purchases": [
+          {
+            "amount_usd": 29.99,
+            "date": "2026-12-29",
+            "completed_prior_steps": []
+          }
+        ]
+      },
+      "expected": {
+        "purchases": [
+          {
+            "selected_promo_id": null,
+            "savings_usd": 0,
+            "evaluations": {
+              "fixture-promo-A": {
+                "savings_usd": 0,
+                "reason": "below_minimum",
+                "show_prior_step": false,
+                "conditional_savings_usd": null
+              }
+            }
+          }
+        ],
+        "total_savings_usd": 0
+      }
+    },
+    {
+      "id": "calc-06",
+      "fixture_only": true,
+      "name": "Purchase exactly at minimum",
+      "tags": [
+        "minimum"
+      ],
+      "arithmetic": "$30 = minimum $30 → $30 × 20% = $6.",
+      "input": {
+        "promos": [
+          {
+            "id": "fixture-promo-A",
+            "fixture_only": true,
+            "bank": "TEST FIXTURE BANK",
+            "product": "TEST FIXTURE CARD",
+            "category": "test-fixture",
+            "merchant": "TEST FIXTURE MERCHANT",
+            "percent": 20,
+            "cap": {
+              "amount_usd": 20,
+              "period": "transaction"
+            },
+            "minimum": 30,
+            "days": null,
+            "valid_from": "2026-12-28",
+            "valid_to": "2027-01-31",
+            "prior_step": {
+              "type": "none",
+              "text": null
+            },
+            "exclusions": [],
+            "source_url": null,
+            "retrieved_at": null
+          }
+        ],
+        "purchases": [
+          {
+            "amount_usd": 30,
+            "date": "2026-12-29",
+            "completed_prior_steps": []
+          }
+        ]
+      },
+      "expected": {
+        "purchases": [
+          {
+            "selected_promo_id": "fixture-promo-A",
+            "savings_usd": 6,
+            "evaluations": {
+              "fixture-promo-A": {
+                "savings_usd": 6,
+                "reason": "ok",
+                "show_prior_step": false,
+                "conditional_savings_usd": null
+              }
+            }
+          }
+        ],
+        "total_savings_usd": 6
+      }
+    },
+    {
+      "id": "calc-07",
+      "fixture_only": true,
+      "name": "Purchase one cent above minimum",
+      "tags": [
+        "minimum"
+      ],
+      "arithmetic": "$30.01 × 20% = $6.002 → $6.00.",
+      "input": {
+        "promos": [
+          {
+            "id": "fixture-promo-A",
+            "fixture_only": true,
+            "bank": "TEST FIXTURE BANK",
+            "product": "TEST FIXTURE CARD",
+            "category": "test-fixture",
+            "merchant": "TEST FIXTURE MERCHANT",
+            "percent": 20,
+            "cap": {
+              "amount_usd": 20,
+              "period": "transaction"
+            },
+            "minimum": 30,
+            "days": null,
+            "valid_from": "2026-12-28",
+            "valid_to": "2027-01-31",
+            "prior_step": {
+              "type": "none",
+              "text": null
+            },
+            "exclusions": [],
+            "source_url": null,
+            "retrieved_at": null
+          }
+        ],
+        "purchases": [
+          {
+            "amount_usd": 30.01,
+            "date": "2026-12-29",
+            "completed_prior_steps": []
+          }
+        ]
+      },
+      "expected": {
+        "purchases": [
+          {
+            "selected_promo_id": "fixture-promo-A",
+            "savings_usd": 6,
+            "evaluations": {
+              "fixture-promo-A": {
+                "savings_usd": 6,
+                "reason": "ok",
+                "show_prior_step": false,
+                "conditional_savings_usd": null
+              }
+            }
+          }
+        ],
+        "total_savings_usd": 6
+      }
+    },
+    {
+      "id": "calc-08",
+      "fixture_only": true,
+      "name": "Wrong weekday",
+      "tags": [
+        "days"
+      ],
+      "arithmetic": "2026-12-29 is Tuesday (ISO 2); only Thursday (4) applies → $0.",
+      "input": {
+        "promos": [
+          {
+            "id": "fixture-promo-A",
+            "fixture_only": true,
+            "bank": "TEST FIXTURE BANK",
+            "product": "TEST FIXTURE CARD",
+            "category": "test-fixture",
+            "merchant": "TEST FIXTURE MERCHANT",
+            "percent": 20,
+            "cap": {
+              "amount_usd": 10,
+              "period": "transaction"
+            },
+            "minimum": null,
+            "days": [
+              4
+            ],
+            "valid_from": "2026-12-28",
+            "valid_to": "2027-01-31",
+            "prior_step": {
+              "type": "none",
+              "text": null
+            },
+            "exclusions": [],
+            "source_url": null,
+            "retrieved_at": null
+          }
+        ],
+        "purchases": [
+          {
+            "amount_usd": 40,
+            "date": "2026-12-29",
+            "completed_prior_steps": []
+          }
+        ]
+      },
+      "expected": {
+        "purchases": [
+          {
+            "selected_promo_id": null,
+            "savings_usd": 0,
+            "evaluations": {
+              "fixture-promo-A": {
+                "savings_usd": 0,
+                "reason": "wrong_weekday",
+                "show_prior_step": false,
+                "conditional_savings_usd": null
+              }
+            }
+          }
+        ],
+        "total_savings_usd": 0
+      }
+    },
+    {
+      "id": "calc-09",
+      "fixture_only": true,
+      "name": "Correct weekday",
+      "tags": [
+        "days"
+      ],
+      "arithmetic": "2026-12-29 is Tuesday (ISO 2), included in [2,6]; $40 × 20% = $8.",
+      "input": {
+        "promos": [
+          {
+            "id": "fixture-promo-A",
+            "fixture_only": true,
+            "bank": "TEST FIXTURE BANK",
+            "product": "TEST FIXTURE CARD",
+            "category": "test-fixture",
+            "merchant": "TEST FIXTURE MERCHANT",
+            "percent": 20,
+            "cap": {
+              "amount_usd": 10,
+              "period": "transaction"
+            },
+            "minimum": null,
+            "days": [
+              2,
+              6
+            ],
+            "valid_from": "2026-12-28",
+            "valid_to": "2027-01-31",
+            "prior_step": {
+              "type": "none",
+              "text": null
+            },
+            "exclusions": [],
+            "source_url": null,
+            "retrieved_at": null
+          }
+        ],
+        "purchases": [
+          {
+            "amount_usd": 40,
+            "date": "2026-12-29",
+            "completed_prior_steps": []
+          }
+        ]
+      },
+      "expected": {
+        "purchases": [
+          {
+            "selected_promo_id": "fixture-promo-A",
+            "savings_usd": 8,
+            "evaluations": {
+              "fixture-promo-A": {
+                "savings_usd": 8,
+                "reason": "ok",
+                "show_prior_step": false,
+                "conditional_savings_usd": null
+              }
+            }
+          }
+        ],
+        "total_savings_usd": 8
+      }
+    },
+    {
+      "id": "calc-10",
+      "fixture_only": true,
+      "name": "Sunday uses ISO weekday 7",
+      "tags": [
+        "days"
+      ],
+      "arithmetic": "2027-01-03 is Sunday (ISO 7); $20 × 10% = $2.",
+      "input": {
+        "promos": [
+          {
+            "id": "fixture-promo-A",
+            "fixture_only": true,
+            "bank": "TEST FIXTURE BANK",
+            "product": "TEST FIXTURE CARD",
+            "category": "test-fixture",
+            "merchant": "TEST FIXTURE MERCHANT",
+            "percent": 10,
+            "cap": null,
+            "minimum": null,
+            "days": [
+              7
+            ],
+            "valid_from": "2026-12-28",
+            "valid_to": "2027-01-31",
+            "prior_step": {
+              "type": "none",
+              "text": null
+            },
+            "exclusions": [],
+            "source_url": null,
+            "retrieved_at": null
+          }
+        ],
+        "purchases": [
+          {
+            "amount_usd": 20,
+            "date": "2027-01-03",
+            "completed_prior_steps": []
+          }
+        ]
+      },
+      "expected": {
+        "purchases": [
+          {
+            "selected_promo_id": "fixture-promo-A",
+            "savings_usd": 2,
+            "evaluations": {
+              "fixture-promo-A": {
+                "savings_usd": 2,
+                "reason": "ok",
+                "show_prior_step": false,
+                "conditional_savings_usd": null
+              }
+            }
+          }
+        ],
+        "total_savings_usd": 2
+      }
+    },
+    {
+      "id": "calc-11",
+      "fixture_only": true,
+      "name": "Reporting step not completed",
+      "tags": [
+        "prior_step"
+      ],
+      "arithmetic": "$40 × 20% = $8 conditional savings; reporting not completed → $0 and show report step.",
+      "input": {
+        "promos": [
+          {
+            "id": "fixture-promo-A",
+            "fixture_only": true,
+            "bank": "TEST FIXTURE BANK",
+            "product": "TEST FIXTURE CARD",
+            "category": "test-fixture",
+            "merchant": "TEST FIXTURE MERCHANT",
+            "percent": 20,
+            "cap": {
+              "amount_usd": 10,
+              "period": "transaction"
+            },
+            "minimum": null,
+            "days": null,
+            "valid_from": "2026-12-28",
+            "valid_to": "2027-01-31",
+            "prior_step": {
+              "type": "report",
+              "text": "Paso previo de prueba"
+            },
+            "exclusions": [],
+            "source_url": null,
+            "retrieved_at": null
+          }
+        ],
+        "purchases": [
+          {
+            "amount_usd": 40,
+            "date": "2026-12-29",
+            "completed_prior_steps": []
+          }
+        ]
+      },
+      "expected": {
+        "purchases": [
+          {
+            "selected_promo_id": null,
+            "savings_usd": 0,
+            "evaluations": {
+              "fixture-promo-A": {
+                "savings_usd": 0,
+                "reason": "prior_step_required",
+                "show_prior_step": true,
+                "conditional_savings_usd": 8
+              }
+            }
+          }
+        ],
+        "total_savings_usd": 0
+      }
+    },
+    {
+      "id": "calc-12",
+      "fixture_only": true,
+      "name": "Activation completed",
+      "tags": [
+        "prior_step"
+      ],
+      "arithmetic": "Activation completed; $40 × 20% = $8 → $8.",
+      "input": {
+        "promos": [
+          {
+            "id": "fixture-promo-A",
+            "fixture_only": true,
+            "bank": "TEST FIXTURE BANK",
+            "product": "TEST FIXTURE CARD",
+            "category": "test-fixture",
+            "merchant": "TEST FIXTURE MERCHANT",
+            "percent": 20,
+            "cap": {
+              "amount_usd": 10,
+              "period": "transaction"
+            },
+            "minimum": null,
+            "days": null,
+            "valid_from": "2026-12-28",
+            "valid_to": "2027-01-31",
+            "prior_step": {
+              "type": "activate",
+              "text": "Paso previo de prueba"
+            },
+            "exclusions": [],
+            "source_url": null,
+            "retrieved_at": null
+          }
+        ],
+        "purchases": [
+          {
+            "amount_usd": 40,
+            "date": "2026-12-29",
+            "completed_prior_steps": [
+              "fixture-promo-A"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "purchases": [
+          {
+            "selected_promo_id": "fixture-promo-A",
+            "savings_usd": 8,
+            "evaluations": {
+              "fixture-promo-A": {
+                "savings_usd": 8,
+                "reason": "ok",
+                "show_prior_step": false,
+                "conditional_savings_usd": null
+              }
+            }
+          }
+        ],
+        "total_savings_usd": 8
+      }
+    },
+    {
+      "id": "calc-13",
+      "fixture_only": true,
+      "name": "Enrollment not completed",
+      "tags": [
+        "prior_step"
+      ],
+      "arithmetic": "$80 × 25% = $20; conditional min($20, $15) = $15; enrollment missing → $0 and show enroll step.",
+      "input": {
+        "promos": [
+          {
+            "id": "fixture-promo-A",
+            "fixture_only": true,
+            "bank": "TEST FIXTURE BANK",
+            "product": "TEST FIXTURE CARD",
+            "category": "test-fixture",
+            "merchant": "TEST FIXTURE MERCHANT",
+            "percent": 25,
+            "cap": {
+              "amount_usd": 15,
+              "period": "transaction"
+            },
+            "minimum": null,
+            "days": null,
+            "valid_from": "2026-12-28",
+            "valid_to": "2027-01-31",
+            "prior_step": {
+              "type": "enroll",
+              "text": "Paso previo de prueba"
+            },
+            "exclusions": [],
+            "source_url": null,
+            "retrieved_at": null
+          }
+        ],
+        "purchases": [
+          {
+            "amount_usd": 80,
+            "date": "2026-12-29",
+            "completed_prior_steps": []
+          }
+        ]
+      },
+      "expected": {
+        "purchases": [
+          {
+            "selected_promo_id": null,
+            "savings_usd": 0,
+            "evaluations": {
+              "fixture-promo-A": {
+                "savings_usd": 0,
+                "reason": "prior_step_required",
+                "show_prior_step": true,
+                "conditional_savings_usd": 15
+              }
+            }
+          }
+        ],
+        "total_savings_usd": 0
+      }
+    },
+    {
+      "id": "calc-14",
+      "fixture_only": true,
+      "name": "Day before validity starts",
+      "tags": [
+        "validity"
+      ],
+      "arithmetic": "2026-12-27 < 2026-12-28 → $0.",
+      "input": {
+        "promos": [
+          {
+            "id": "fixture-promo-A",
+            "fixture_only": true,
+            "bank": "TEST FIXTURE BANK",
+            "product": "TEST FIXTURE CARD",
+            "category": "test-fixture",
+            "merchant": "TEST FIXTURE MERCHANT",
+            "percent": 20,
+            "cap": {
+              "amount_usd": 10,
+              "period": "transaction"
+            },
+            "minimum": null,
+            "days": null,
+            "valid_from": "2026-12-28",
+            "valid_to": "2027-01-31",
+            "prior_step": {
+              "type": "none",
+              "text": null
+            },
+            "exclusions": [],
+            "source_url": null,
+            "retrieved_at": null
+          }
+        ],
+        "purchases": [
+          {
+            "amount_usd": 40,
+            "date": "2026-12-27",
+            "completed_prior_steps": []
+          }
+        ]
+      },
+      "expected": {
+        "purchases": [
+          {
+            "selected_promo_id": null,
+            "savings_usd": 0,
+            "evaluations": {
+              "fixture-promo-A": {
+                "savings_usd": 0,
+                "reason": "outside_validity",
+                "show_prior_step": false,
+                "conditional_savings_usd": null
+              }
+            }
+          }
+        ],
+        "total_savings_usd": 0
+      }
+    },
+    {
+      "id": "calc-15",
+      "fixture_only": true,
+      "name": "Day after validity ends",
+      "tags": [
+        "validity"
+      ],
+      "arithmetic": "2027-02-01 > 2027-01-31 → $0.",
+      "input": {
+        "promos": [
+          {
+            "id": "fixture-promo-A",
+            "fixture_only": true,
+            "bank": "TEST FIXTURE BANK",
+            "product": "TEST FIXTURE CARD",
+            "category": "test-fixture",
+            "merchant": "TEST FIXTURE MERCHANT",
+            "percent": 20,
+            "cap": {
+              "amount_usd": 10,
+              "period": "transaction"
+            },
+            "minimum": null,
+            "days": null,
+            "valid_from": "2026-12-28",
+            "valid_to": "2027-01-31",
+            "prior_step": {
+              "type": "none",
+              "text": null
+            },
+            "exclusions": [],
+            "source_url": null,
+            "retrieved_at": null
+          }
+        ],
+        "purchases": [
+          {
+            "amount_usd": 40,
+            "date": "2027-02-01",
+            "completed_prior_steps": []
+          }
+        ]
+      },
+      "expected": {
+        "purchases": [
+          {
+            "selected_promo_id": null,
+            "savings_usd": 0,
+            "evaluations": {
+              "fixture-promo-A": {
+                "savings_usd": 0,
+                "reason": "outside_validity",
+                "show_prior_step": false,
+                "conditional_savings_usd": null
+              }
+            }
+          }
+        ],
+        "total_savings_usd": 0
+      }
+    },
+    {
+      "id": "calc-16",
+      "fixture_only": true,
+      "name": "First valid day is inclusive",
+      "tags": [
+        "validity"
+      ],
+      "arithmetic": "2026-12-28 = valid_from; $40 × 20% = $8.",
+      "input": {
+        "promos": [
+          {
+            "id": "fixture-promo-A",
+            "fixture_only": true,
+            "bank": "TEST FIXTURE BANK",
+            "product": "TEST FIXTURE CARD",
+            "category": "test-fixture",
+            "merchant": "TEST FIXTURE MERCHANT",
+            "percent": 20,
+            "cap": {
+              "amount_usd": 10,
+              "period": "transaction"
+            },
+            "minimum": null,
+            "days": null,
+            "valid_from": "2026-12-28",
+            "valid_to": "2027-01-31",
+            "prior_step": {
+              "type": "none",
+              "text": null
+            },
+            "exclusions": [],
+            "source_url": null,
+            "retrieved_at": null
+          }
+        ],
+        "purchases": [
+          {
+            "amount_usd": 40,
+            "date": "2026-12-28",
+            "completed_prior_steps": []
+          }
+        ]
+      },
+      "expected": {
+        "purchases": [
+          {
+            "selected_promo_id": "fixture-promo-A",
+            "savings_usd": 8,
+            "evaluations": {
+              "fixture-promo-A": {
+                "savings_usd": 8,
+                "reason": "ok",
+                "show_prior_step": false,
+                "conditional_savings_usd": null
+              }
+            }
+          }
+        ],
+        "total_savings_usd": 8
+      }
+    },
+    {
+      "id": "calc-17",
+      "fixture_only": true,
+      "name": "Last valid day is inclusive",
+      "tags": [
+        "validity"
+      ],
+      "arithmetic": "2027-01-31 = valid_to; $40 × 20% = $8.",
+      "input": {
+        "promos": [
+          {
+            "id": "fixture-promo-A",
+            "fixture_only": true,
+            "bank": "TEST FIXTURE BANK",
+            "product": "TEST FIXTURE CARD",
+            "category": "test-fixture",
+            "merchant": "TEST FIXTURE MERCHANT",
+            "percent": 20,
+            "cap": {
+              "amount_usd": 10,
+              "period": "transaction"
+            },
+            "minimum": null,
+            "days": null,
+            "valid_from": "2026-12-28",
+            "valid_to": "2027-01-31",
+            "prior_step": {
+              "type": "none",
+              "text": null
+            },
+            "exclusions": [],
+            "source_url": null,
+            "retrieved_at": null
+          }
+        ],
+        "purchases": [
+          {
+            "amount_usd": 40,
+            "date": "2027-01-31",
+            "completed_prior_steps": []
+          }
+        ]
+      },
+      "expected": {
+        "purchases": [
+          {
+            "selected_promo_id": "fixture-promo-A",
+            "savings_usd": 8,
+            "evaluations": {
+              "fixture-promo-A": {
+                "savings_usd": 8,
+                "reason": "ok",
+                "show_prior_step": false,
+                "conditional_savings_usd": null
+              }
+            }
+          }
+        ],
+        "total_savings_usd": 8
+      }
+    },
+    {
+      "id": "calc-18",
+      "fixture_only": true,
+      "name": "Monthly cap accumulates and resets in a new month",
+      "tags": [
+        "cap_per_period"
+      ],
+      "arithmetic": "Each purchase: $40 × 20% = $8. Dec 29 → $8, remaining $7. Dec 30 → min($8, $7) = $7, remaining $0. Dec 31 → $0. Jan 1 → new month, $8. Total $8 + $7 + $0 + $8 = $23.",
+      "input": {
+        "promos": [
+          {
+            "id": "fixture-promo-A",
+            "fixture_only": true,
+            "bank": "TEST FIXTURE BANK",
+            "product": "TEST FIXTURE CARD",
+            "category": "test-fixture",
+            "merchant": "TEST FIXTURE MERCHANT",
+            "percent": 20,
+            "cap": {
+              "amount_usd": 15,
+              "period": "month"
+            },
+            "minimum": null,
+            "days": null,
+            "valid_from": "2026-12-28",
+            "valid_to": "2027-01-31",
+            "prior_step": {
+              "type": "none",
+              "text": null
+            },
+            "exclusions": [],
+            "source_url": null,
+            "retrieved_at": null
+          }
+        ],
+        "purchases": [
+          {
+            "amount_usd": 40,
+            "date": "2026-12-29",
+            "completed_prior_steps": []
+          },
+          {
+            "amount_usd": 40,
+            "date": "2026-12-30",
+            "completed_prior_steps": []
+          },
+          {
+            "amount_usd": 40,
+            "date": "2026-12-31",
+            "completed_prior_steps": []
+          },
+          {
+            "amount_usd": 40,
+            "date": "2027-01-01",
+            "completed_prior_steps": []
+          }
+        ]
+      },
+      "expected": {
+        "purchases": [
+          {
+            "selected_promo_id": "fixture-promo-A",
+            "savings_usd": 8,
+            "evaluations": {
+              "fixture-promo-A": {
+                "savings_usd": 8,
+                "reason": "ok",
+                "show_prior_step": false,
+                "conditional_savings_usd": null
+              }
+            }
+          },
+          {
+            "selected_promo_id": "fixture-promo-A",
+            "savings_usd": 7,
+            "evaluations": {
+              "fixture-promo-A": {
+                "savings_usd": 7,
+                "reason": "ok",
+                "show_prior_step": false,
+                "conditional_savings_usd": null
+              }
+            }
+          },
+          {
+            "selected_promo_id": null,
+            "savings_usd": 0,
+            "evaluations": {
+              "fixture-promo-A": {
+                "savings_usd": 0,
+                "reason": "cap_reached",
+                "show_prior_step": false,
+                "conditional_savings_usd": null
+              }
+            }
+          },
+          {
+            "selected_promo_id": "fixture-promo-A",
+            "savings_usd": 8,
+            "evaluations": {
+              "fixture-promo-A": {
+                "savings_usd": 8,
+                "reason": "ok",
+                "show_prior_step": false,
+                "conditional_savings_usd": null
+              }
+            }
+          }
+        ],
+        "total_savings_usd": 23
+      }
+    },
+    {
+      "id": "calc-19",
+      "fixture_only": true,
+      "name": "Daily cap resets next day",
+      "tags": [
+        "cap_per_period"
+      ],
+      "arithmetic": "Dec 29: $30 × 10% = $3; next $40 × 10% = $4 → min($4, $5−$3) = $2. Dec 30: reset, $30 × 10% = $3. Total $8.",
+      "input": {
+        "promos": [
+          {
+            "id": "fixture-promo-A",
+            "fixture_only": true,
+            "bank": "TEST FIXTURE BANK",
+            "product": "TEST FIXTURE CARD",
+            "category": "test-fixture",
+            "merchant": "TEST FIXTURE MERCHANT",
+            "percent": 10,
+            "cap": {
+              "amount_usd": 5,
+              "period": "day"
+            },
+            "minimum": null,
+            "days": null,
+            "valid_from": "2026-12-28",
+            "valid_to": "2027-01-31",
+            "prior_step": {
+              "type": "none",
+              "text": null
+            },
+            "exclusions": [],
+            "source_url": null,
+            "retrieved_at": null
+          }
+        ],
+        "purchases": [
+          {
+            "amount_usd": 30,
+            "date": "2026-12-29",
+            "completed_prior_steps": []
+          },
+          {
+            "amount_usd": 40,
+            "date": "2026-12-29",
+            "completed_prior_steps": []
+          },
+          {
+            "amount_usd": 30,
+            "date": "2026-12-30",
+            "completed_prior_steps": []
+          }
+        ]
+      },
+      "expected": {
+        "purchases": [
+          {
+            "selected_promo_id": "fixture-promo-A",
+            "savings_usd": 3,
+            "evaluations": {
+              "fixture-promo-A": {
+                "savings_usd": 3,
+                "reason": "ok",
+                "show_prior_step": false,
+                "conditional_savings_usd": null
+              }
+            }
+          },
+          {
+            "selected_promo_id": "fixture-promo-A",
+            "savings_usd": 2,
+            "evaluations": {
+              "fixture-promo-A": {
+                "savings_usd": 2,
+                "reason": "ok",
+                "show_prior_step": false,
+                "conditional_savings_usd": null
+              }
+            }
+          },
+          {
+            "selected_promo_id": "fixture-promo-A",
+            "savings_usd": 3,
+            "evaluations": {
+              "fixture-promo-A": {
+                "savings_usd": 3,
+                "reason": "ok",
+                "show_prior_step": false,
+                "conditional_savings_usd": null
+              }
+            }
+          }
+        ],
+        "total_savings_usd": 8
+      }
+    },
+    {
+      "id": "calc-20",
+      "fixture_only": true,
+      "name": "Transaction cap applies independently",
+      "tags": [
+        "cap_per_period"
+      ],
+      "arithmetic": "Each purchase independently: min($80 × 20%, $10) = $10. Total $20.",
+      "input": {
+        "promos": [
+          {
+            "id": "fixture-promo-A",
+            "fixture_only": true,
+            "bank": "TEST FIXTURE BANK",
+            "product": "TEST FIXTURE CARD",
+            "category": "test-fixture",
+            "merchant": "TEST FIXTURE MERCHANT",
+            "percent": 20,
+            "cap": {
+              "amount_usd": 10,
+              "period": "transaction"
+            },
+            "minimum": null,
+            "days": null,
+            "valid_from": "2026-12-28",
+            "valid_to": "2027-01-31",
+            "prior_step": {
+              "type": "none",
+              "text": null
+            },
+            "exclusions": [],
+            "source_url": null,
+            "retrieved_at": null
+          }
+        ],
+        "purchases": [
+          {
+            "amount_usd": 80,
+            "date": "2026-12-29",
+            "completed_prior_steps": []
+          },
+          {
+            "amount_usd": 80,
+            "date": "2026-12-29",
+            "completed_prior_steps": []
+          }
+        ]
+      },
+      "expected": {
+        "purchases": [
+          {
+            "selected_promo_id": "fixture-promo-A",
+            "savings_usd": 10,
+            "evaluations": {
+              "fixture-promo-A": {
+                "savings_usd": 10,
+                "reason": "ok",
+                "show_prior_step": false,
+                "conditional_savings_usd": null
+              }
+            }
+          },
+          {
+            "selected_promo_id": "fixture-promo-A",
+            "savings_usd": 10,
+            "evaluations": {
+              "fixture-promo-A": {
+                "savings_usd": 10,
+                "reason": "ok",
+                "show_prior_step": false,
+                "conditional_savings_usd": null
+              }
+            }
+          }
+        ],
+        "total_savings_usd": 20
+      }
+    },
+    {
+      "id": "calc-21",
+      "fixture_only": true,
+      "name": "Weekly cap resets on Monday",
+      "tags": [
+        "cap_per_period"
+      ],
+      "arithmetic": "Each purchase: $40 × 10% = $4. Sat Jan 2 → $4. Sun Jan 3 → $5−$4 = $1. Mon Jan 4 → new ISO week, $4. Total $9.",
+      "input": {
+        "promos": [
+          {
+            "id": "fixture-promo-A",
+            "fixture_only": true,
+            "bank": "TEST FIXTURE BANK",
+            "product": "TEST FIXTURE CARD",
+            "category": "test-fixture",
+            "merchant": "TEST FIXTURE MERCHANT",
+            "percent": 10,
+            "cap": {
+              "amount_usd": 5,
+              "period": "week"
+            },
+            "minimum": null,
+            "days": null,
+            "valid_from": "2026-12-28",
+            "valid_to": "2027-01-31",
+            "prior_step": {
+              "type": "none",
+              "text": null
+            },
+            "exclusions": [],
+            "source_url": null,
+            "retrieved_at": null
+          }
+        ],
+        "purchases": [
+          {
+            "amount_usd": 40,
+            "date": "2027-01-02",
+            "completed_prior_steps": []
+          },
+          {
+            "amount_usd": 40,
+            "date": "2027-01-03",
+            "completed_prior_steps": []
+          },
+          {
+            "amount_usd": 40,
+            "date": "2027-01-04",
+            "completed_prior_steps": []
+          }
+        ]
+      },
+      "expected": {
+        "purchases": [
+          {
+            "selected_promo_id": "fixture-promo-A",
+            "savings_usd": 4,
+            "evaluations": {
+              "fixture-promo-A": {
+                "savings_usd": 4,
+                "reason": "ok",
+                "show_prior_step": false,
+                "conditional_savings_usd": null
+              }
+            }
+          },
+          {
+            "selected_promo_id": "fixture-promo-A",
+            "savings_usd": 1,
+            "evaluations": {
+              "fixture-promo-A": {
+                "savings_usd": 1,
+                "reason": "ok",
+                "show_prior_step": false,
+                "conditional_savings_usd": null
+              }
+            }
+          },
+          {
+            "selected_promo_id": "fixture-promo-A",
+            "savings_usd": 4,
+            "evaluations": {
+              "fixture-promo-A": {
+                "savings_usd": 4,
+                "reason": "ok",
+                "show_prior_step": false,
+                "conditional_savings_usd": null
+              }
+            }
+          }
+        ],
+        "total_savings_usd": 9
+      }
+    },
+    {
+      "id": "calc-22",
+      "fixture_only": true,
+      "name": "Promotion-wide cap does not reset monthly",
+      "tags": [
+        "cap_per_period"
+      ],
+      "arithmetic": "Dec 31: $50 × 10% = $5, cap reached. Jan 1: same promotion → $0.",
+      "input": {
+        "promos": [
+          {
+            "id": "fixture-promo-A",
+            "fixture_only": true,
+            "bank": "TEST FIXTURE BANK",
+            "product": "TEST FIXTURE CARD",
+            "category": "test-fixture",
+            "merchant": "TEST FIXTURE MERCHANT",
+            "percent": 10,
+            "cap": {
+              "amount_usd": 5,
+              "period": "promotion"
+            },
+            "minimum": null,
+            "days": null,
+            "valid_from": "2026-12-28",
+            "valid_to": "2027-01-31",
+            "prior_step": {
+              "type": "none",
+              "text": null
+            },
+            "exclusions": [],
+            "source_url": null,
+            "retrieved_at": null
+          }
+        ],
+        "purchases": [
+          {
+            "amount_usd": 50,
+            "date": "2026-12-31",
+            "completed_prior_steps": []
+          },
+          {
+            "amount_usd": 50,
+            "date": "2027-01-01",
+            "completed_prior_steps": []
+          }
+        ]
+      },
+      "expected": {
+        "purchases": [
+          {
+            "selected_promo_id": "fixture-promo-A",
+            "savings_usd": 5,
+            "evaluations": {
+              "fixture-promo-A": {
+                "savings_usd": 5,
+                "reason": "ok",
+                "show_prior_step": false,
+                "conditional_savings_usd": null
+              }
+            }
+          },
+          {
+            "selected_promo_id": null,
+            "savings_usd": 0,
+            "evaluations": {
+              "fixture-promo-A": {
+                "savings_usd": 0,
+                "reason": "cap_reached",
+                "show_prior_step": false,
+                "conditional_savings_usd": null
+              }
+            }
+          }
+        ],
+        "total_savings_usd": 5
+      }
+    },
+    {
+      "id": "calc-23",
+      "fixture_only": true,
+      "name": "Best savings wins over highest listed percentage",
+      "tags": [
+        "multiple"
+      ],
+      "arithmetic": "A: min($100 × 30%, $5) = $5. B: min($100 × 20%, $15) = $15. C: $100 < $150 → $0. Choose B = $15; do not stack.",
+      "input": {
+        "promos": [
+          {
+            "id": "fixture-promo-A",
+            "fixture_only": true,
+            "bank": "TEST FIXTURE BANK",
+            "product": "TEST FIXTURE CARD",
+            "category": "test-fixture",
+            "merchant": "TEST FIXTURE MERCHANT",
+            "percent": 30,
+            "cap": {
+              "amount_usd": 5,
+              "period": "promotion"
+            },
+            "minimum": null,
+            "days": null,
+            "valid_from": "2026-12-28",
+            "valid_to": "2027-01-31",
+            "prior_step": {
+              "type": "none",
+              "text": null
+            },
+            "exclusions": [],
+            "source_url": null,
+            "retrieved_at": null
+          },
+          {
+            "id": "fixture-promo-B",
+            "fixture_only": true,
+            "bank": "TEST FIXTURE BANK",
+            "product": "TEST FIXTURE CARD",
+            "category": "test-fixture",
+            "merchant": "TEST FIXTURE MERCHANT",
+            "percent": 20,
+            "cap": {
+              "amount_usd": 15,
+              "period": "promotion"
+            },
+            "minimum": null,
+            "days": null,
+            "valid_from": "2026-12-28",
+            "valid_to": "2027-01-31",
+            "prior_step": {
+              "type": "none",
+              "text": null
+            },
+            "exclusions": [],
+            "source_url": null,
+            "retrieved_at": null
+          },
+          {
+            "id": "fixture-promo-C",
+            "fixture_only": true,
+            "bank": "TEST FIXTURE BANK",
+            "product": "TEST FIXTURE CARD",
+            "category": "test-fixture",
+            "merchant": "TEST FIXTURE MERCHANT",
+            "percent": 25,
+            "cap": {
+              "amount_usd": 30,
+              "period": "promotion"
+            },
+            "minimum": 150,
+            "days": null,
+            "valid_from": "2026-12-28",
+            "valid_to": "2027-01-31",
+            "prior_step": {
+              "type": "none",
+              "text": null
+            },
+            "exclusions": [],
+            "source_url": null,
+            "retrieved_at": null
+          }
+        ],
+        "purchases": [
+          {
+            "amount_usd": 100,
+            "date": "2026-12-29",
+            "completed_prior_steps": []
+          }
+        ]
+      },
+      "expected": {
+        "purchases": [
+          {
+            "selected_promo_id": "fixture-promo-B",
+            "savings_usd": 15,
+            "evaluations": {
+              "fixture-promo-A": {
+                "savings_usd": 5,
+                "reason": "ok",
+                "show_prior_step": false,
+                "conditional_savings_usd": null
+              },
+              "fixture-promo-B": {
+                "savings_usd": 15,
+                "reason": "ok",
+                "show_prior_step": false,
+                "conditional_savings_usd": null
+              },
+              "fixture-promo-C": {
+                "savings_usd": 0,
+                "reason": "below_minimum",
+                "show_prior_step": false,
+                "conditional_savings_usd": null
+              }
+            }
+          }
+        ],
+        "total_savings_usd": 15
+      }
+    },
+    {
+      "id": "calc-24",
+      "fixture_only": true,
+      "name": "Available promotion beats a pending conditional promotion",
+      "tags": [
+        "multiple",
+        "prior_step"
+      ],
+      "arithmetic": "A: conditional $50 × 30% = $15, but activation missing → $0; show activation. B: $50 × 10% = $5. Choose B.",
+      "input": {
+        "promos": [
+          {
+            "id": "fixture-promo-A",
+            "fixture_only": true,
+            "bank": "TEST FIXTURE BANK",
+            "product": "TEST FIXTURE CARD",
+            "category": "test-fixture",
+            "merchant": "TEST FIXTURE MERCHANT",
+            "percent": 30,
+            "cap": null,
+            "minimum": null,
+            "days": null,
+            "valid_from": "2026-12-28",
+            "valid_to": "2027-01-31",
+            "prior_step": {
+              "type": "activate",
+              "text": "Paso previo de prueba"
+            },
+            "exclusions": [],
+            "source_url": null,
+            "retrieved_at": null
+          },
+          {
+            "id": "fixture-promo-B",
+            "fixture_only": true,
+            "bank": "TEST FIXTURE BANK",
+            "product": "TEST FIXTURE CARD",
+            "category": "test-fixture",
+            "merchant": "TEST FIXTURE MERCHANT",
+            "percent": 10,
+            "cap": null,
+            "minimum": null,
+            "days": null,
+            "valid_from": "2026-12-28",
+            "valid_to": "2027-01-31",
+            "prior_step": {
+              "type": "none",
+              "text": null
+            },
+            "exclusions": [],
+            "source_url": null,
+            "retrieved_at": null
+          }
+        ],
+        "purchases": [
+          {
+            "amount_usd": 50,
+            "date": "2026-12-29",
+            "completed_prior_steps": []
+          }
+        ]
+      },
+      "expected": {
+        "purchases": [
+          {
+            "selected_promo_id": "fixture-promo-B",
+            "savings_usd": 5,
+            "evaluations": {
+              "fixture-promo-A": {
+                "savings_usd": 0,
+                "reason": "prior_step_required",
+                "show_prior_step": true,
+                "conditional_savings_usd": 15
+              },
+              "fixture-promo-B": {
+                "savings_usd": 5,
+                "reason": "ok",
+                "show_prior_step": false,
+                "conditional_savings_usd": null
+              }
+            }
+          }
+        ],
+        "total_savings_usd": 5
+      }
+    },
+    {
+      "id": "calc-25",
+      "fixture_only": true,
+      "name": "Only the chosen promotion consumes its cap",
+      "tags": [
+        "multiple",
+        "cap_per_period"
+      ],
+      "arithmetic": "First $50: A = $10, B = $7.50 → choose A; only A consumes $10. Second $50: A remaining $0, B remaining $10 → B = $7.50. Total $17.50.",
+      "input": {
+        "promos": [
+          {
+            "id": "fixture-promo-A",
+            "fixture_only": true,
+            "bank": "TEST FIXTURE BANK",
+            "product": "TEST FIXTURE CARD",
+            "category": "test-fixture",
+            "merchant": "TEST FIXTURE MERCHANT",
+            "percent": 20,
+            "cap": {
+              "amount_usd": 10,
+              "period": "promotion"
+            },
+            "minimum": null,
+            "days": null,
+            "valid_from": "2026-12-28",
+            "valid_to": "2027-01-31",
+            "prior_step": {
+              "type": "none",
+              "text": null
+            },
+            "exclusions": [],
+            "source_url": null,
+            "retrieved_at": null
+          },
+          {
+            "id": "fixture-promo-B",
+            "fixture_only": true,
+            "bank": "TEST FIXTURE BANK",
+            "product": "TEST FIXTURE CARD",
+            "category": "test-fixture",
+            "merchant": "TEST FIXTURE MERCHANT",
+            "percent": 15,
+            "cap": {
+              "amount_usd": 10,
+              "period": "promotion"
+            },
+            "minimum": null,
+            "days": null,
+            "valid_from": "2026-12-28",
+            "valid_to": "2027-01-31",
+            "prior_step": {
+              "type": "none",
+              "text": null
+            },
+            "exclusions": [],
+            "source_url": null,
+            "retrieved_at": null
+          }
+        ],
+        "purchases": [
+          {
+            "amount_usd": 50,
+            "date": "2026-12-29",
+            "completed_prior_steps": []
+          },
+          {
+            "amount_usd": 50,
+            "date": "2026-12-29",
+            "completed_prior_steps": []
+          }
+        ]
+      },
+      "expected": {
+        "purchases": [
+          {
+            "selected_promo_id": "fixture-promo-A",
+            "savings_usd": 10,
+            "evaluations": {
+              "fixture-promo-A": {
+                "savings_usd": 10,
+                "reason": "ok",
+                "show_prior_step": false,
+                "conditional_savings_usd": null
+              },
+              "fixture-promo-B": {
+                "savings_usd": 7.5,
+                "reason": "ok",
+                "show_prior_step": false,
+                "conditional_savings_usd": null
+              }
+            }
+          },
+          {
+            "selected_promo_id": "fixture-promo-B",
+            "savings_usd": 7.5,
+            "evaluations": {
+              "fixture-promo-A": {
+                "savings_usd": 0,
+                "reason": "cap_reached",
+                "show_prior_step": false,
+                "conditional_savings_usd": null
+              },
+              "fixture-promo-B": {
+                "savings_usd": 7.5,
+                "reason": "ok",
+                "show_prior_step": false,
+                "conditional_savings_usd": null
+              }
+            }
+          }
+        ],
+        "total_savings_usd": 17.5
+      }
+    },
+    {
+      "id": "calc-26",
+      "fixture_only": true,
+      "name": "Tie chooses the first promotion",
+      "tags": [
+        "multiple"
+      ],
+      "arithmetic": "$20 × 10% = $2 for both A and B. Choose first input promotion A; do not stack.",
+      "input": {
+        "promos": [
+          {
+            "id": "fixture-promo-A",
+            "fixture_only": true,
+            "bank": "TEST FIXTURE BANK",
+            "product": "TEST FIXTURE CARD",
+            "category": "test-fixture",
+            "merchant": "TEST FIXTURE MERCHANT",
+            "percent": 10,
+            "cap": null,
+            "minimum": null,
+            "days": null,
+            "valid_from": "2026-12-28",
+            "valid_to": "2027-01-31",
+            "prior_step": {
+              "type": "none",
+              "text": null
+            },
+            "exclusions": [],
+            "source_url": null,
+            "retrieved_at": null
+          },
+          {
+            "id": "fixture-promo-B",
+            "fixture_only": true,
+            "bank": "TEST FIXTURE BANK",
+            "product": "TEST FIXTURE CARD",
+            "category": "test-fixture",
+            "merchant": "TEST FIXTURE MERCHANT",
+            "percent": 10,
+            "cap": null,
+            "minimum": null,
+            "days": null,
+            "valid_from": "2026-12-28",
+            "valid_to": "2027-01-31",
+            "prior_step": {
+              "type": "none",
+              "text": null
+            },
+            "exclusions": [],
+            "source_url": null,
+            "retrieved_at": null
+          }
+        ],
+        "purchases": [
+          {
+            "amount_usd": 20,
+            "date": "2026-12-29",
+            "completed_prior_steps": []
+          }
+        ]
+      },
+      "expected": {
+        "purchases": [
+          {
+            "selected_promo_id": "fixture-promo-A",
+            "savings_usd": 2,
+            "evaluations": {
+              "fixture-promo-A": {
+                "savings_usd": 2,
+                "reason": "ok",
+                "show_prior_step": false,
+                "conditional_savings_usd": null
+              },
+              "fixture-promo-B": {
+                "savings_usd": 2,
+                "reason": "ok",
+                "show_prior_step": false,
+                "conditional_savings_usd": null
+              }
+            }
+          }
+        ],
+        "total_savings_usd": 2
+      }
+    },
+    {
+      "id": "calc-27",
+      "fixture_only": true,
+      "name": "Round half a cent up",
+      "tags": [
+        "rounding"
+      ],
+      "arithmetic": "$10.10 × 5% = $0.505 → $0.51 (decimal half-up).",
+      "input": {
+        "promos": [
+          {
+            "id": "fixture-promo-A",
+            "fixture_only": true,
+            "bank": "TEST FIXTURE BANK",
+            "product": "TEST FIXTURE CARD",
+            "category": "test-fixture",
+            "merchant": "TEST FIXTURE MERCHANT",
+            "percent": 5,
+            "cap": null,
+            "minimum": null,
+            "days": null,
+            "valid_from": "2026-12-28",
+            "valid_to": "2027-01-31",
+            "prior_step": {
+              "type": "none",
+              "text": null
+            },
+            "exclusions": [],
+            "source_url": null,
+            "retrieved_at": null
+          }
+        ],
+        "purchases": [
+          {
+            "amount_usd": 10.1,
+            "date": "2026-12-29",
+            "completed_prior_steps": []
+          }
+        ]
+      },
+      "expected": {
+        "purchases": [
+          {
+            "selected_promo_id": "fixture-promo-A",
+            "savings_usd": 0.51,
+            "evaluations": {
+              "fixture-promo-A": {
+                "savings_usd": 0.51,
+                "reason": "ok",
+                "show_prior_step": false,
+                "conditional_savings_usd": null
+              }
+            }
+          }
+        ],
+        "total_savings_usd": 0.51
+      }
+    },
+    {
+      "id": "calc-28",
+      "fixture_only": true,
+      "name": "Round below half a cent down",
+      "tags": [
+        "rounding"
+      ],
+      "arithmetic": "$12.23 × 15% = $1.8345 → $1.83.",
+      "input": {
+        "promos": [
+          {
+            "id": "fixture-promo-A",
+            "fixture_only": true,
+            "bank": "TEST FIXTURE BANK",
+            "product": "TEST FIXTURE CARD",
+            "category": "test-fixture",
+            "merchant": "TEST FIXTURE MERCHANT",
+            "percent": 15,
+            "cap": null,
+            "minimum": null,
+            "days": null,
+            "valid_from": "2026-12-28",
+            "valid_to": "2027-01-31",
+            "prior_step": {
+              "type": "none",
+              "text": null
+            },
+            "exclusions": [],
+            "source_url": null,
+            "retrieved_at": null
+          }
+        ],
+        "purchases": [
+          {
+            "amount_usd": 12.23,
+            "date": "2026-12-29",
+            "completed_prior_steps": []
+          }
+        ]
+      },
+      "expected": {
+        "purchases": [
+          {
+            "selected_promo_id": "fixture-promo-A",
+            "savings_usd": 1.83,
+            "evaluations": {
+              "fixture-promo-A": {
+                "savings_usd": 1.83,
+                "reason": "ok",
+                "show_prior_step": false,
+                "conditional_savings_usd": null
+              }
+            }
+          }
+        ],
+        "total_savings_usd": 1.83
+      }
+    },
+    {
+      "id": "calc-29",
+      "fixture_only": true,
+      "name": "Round above half a cent up",
+      "tags": [
+        "rounding"
+      ],
+      "arithmetic": "$10.05 × 12.5% = $1.25625 → $1.26.",
+      "input": {
+        "promos": [
+          {
+            "id": "fixture-promo-A",
+            "fixture_only": true,
+            "bank": "TEST FIXTURE BANK",
+            "product": "TEST FIXTURE CARD",
+            "category": "test-fixture",
+            "merchant": "TEST FIXTURE MERCHANT",
+            "percent": 12.5,
+            "cap": null,
+            "minimum": null,
+            "days": null,
+            "valid_from": "2026-12-28",
+            "valid_to": "2027-01-31",
+            "prior_step": {
+              "type": "none",
+              "text": null
+            },
+            "exclusions": [],
+            "source_url": null,
+            "retrieved_at": null
+          }
+        ],
+        "purchases": [
+          {
+            "amount_usd": 10.05,
+            "date": "2026-12-29",
+            "completed_prior_steps": []
+          }
+        ]
+      },
+      "expected": {
+        "purchases": [
+          {
+            "selected_promo_id": "fixture-promo-A",
+            "savings_usd": 1.26,
+            "evaluations": {
+              "fixture-promo-A": {
+                "savings_usd": 1.26,
+                "reason": "ok",
+                "show_prior_step": false,
+                "conditional_savings_usd": null
+              }
+            }
+          }
+        ],
+        "total_savings_usd": 1.26
+      }
+    },
+    {
+      "id": "calc-30",
+      "fixture_only": true,
+      "name": "Rounded savings then limited by remaining cap",
+      "tags": [
+        "rounding",
+        "cap_per_period"
+      ],
+      "arithmetic": "$10.10 × 15% = $1.515 → $1.52; min($1.52, $1.50) = $1.50.",
+      "input": {
+        "promos": [
+          {
+            "id": "fixture-promo-A",
+            "fixture_only": true,
+            "bank": "TEST FIXTURE BANK",
+            "product": "TEST FIXTURE CARD",
+            "category": "test-fixture",
+            "merchant": "TEST FIXTURE MERCHANT",
+            "percent": 15,
+            "cap": {
+              "amount_usd": 1.5,
+              "period": "month"
+            },
+            "minimum": null,
+            "days": null,
+            "valid_from": "2026-12-28",
+            "valid_to": "2027-01-31",
+            "prior_step": {
+              "type": "none",
+              "text": null
+            },
+            "exclusions": [],
+            "source_url": null,
+            "retrieved_at": null
+          }
+        ],
+        "purchases": [
+          {
+            "amount_usd": 10.1,
+            "date": "2026-12-29",
+            "completed_prior_steps": []
+          }
+        ]
+      },
+      "expected": {
+        "purchases": [
+          {
+            "selected_promo_id": "fixture-promo-A",
+            "savings_usd": 1.5,
+            "evaluations": {
+              "fixture-promo-A": {
+                "savings_usd": 1.5,
+                "reason": "ok",
+                "show_prior_step": false,
+                "conditional_savings_usd": null
+              }
+            }
+          }
+        ],
+        "total_savings_usd": 1.5
+      }
+    },
+    {
+      "id": "calc-31",
+      "fixture_only": true,
+      "name": "Zero purchase amount",
+      "tags": [
+        "edge"
+      ],
+      "arithmetic": "$0 × 20% = $0.",
+      "input": {
+        "promos": [
+          {
+            "id": "fixture-promo-A",
+            "fixture_only": true,
+            "bank": "TEST FIXTURE BANK",
+            "product": "TEST FIXTURE CARD",
+            "category": "test-fixture",
+            "merchant": "TEST FIXTURE MERCHANT",
+            "percent": 20,
+            "cap": {
+              "amount_usd": 10,
+              "period": "transaction"
+            },
+            "minimum": null,
+            "days": null,
+            "valid_from": "2026-12-28",
+            "valid_to": "2027-01-31",
+            "prior_step": {
+              "type": "none",
+              "text": null
+            },
+            "exclusions": [],
+            "source_url": null,
+            "retrieved_at": null
+          }
+        ],
+        "purchases": [
+          {
+            "amount_usd": 0,
+            "date": "2026-12-29",
+            "completed_prior_steps": []
+          }
+        ]
+      },
+      "expected": {
+        "purchases": [
+          {
+            "selected_promo_id": null,
+            "savings_usd": 0,
+            "evaluations": {
+              "fixture-promo-A": {
+                "savings_usd": 0,
+                "reason": "ok",
+                "show_prior_step": false,
+                "conditional_savings_usd": null
+              }
+            }
+          }
+        ],
+        "total_savings_usd": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,2299 @@
+{
+  "promo-001": {
+    "method": "rendered",
+    "text_sha256": "2bb572b8beba9d83cee4c17ea8ee3f56eda35dcde255e193fb5b148f2017731e",
+    "segments": [
+      {
+        "length": 55,
+        "sha256": "b8c542dc6fb59be34ab2da6462b1f5538aa366df86c85bb8e7d728c663247d6a",
+        "rolling": 11144765721043049292
+      },
+      {
+        "length": 240,
+        "sha256": "bc2556f531339fb22e7ef2842bd966aeb1a9b8b66860d9d1a8f580de72b7bf71",
+        "rolling": 1295804860168650421
+      },
+      {
+        "length": 49,
+        "sha256": "076d9835562b97f3b0a8a287c9027cd2b309a2566c2939e88db7b811458e56ab",
+        "rolling": 11639625661599742120
+      },
+      {
+        "length": 607,
+        "sha256": "639f72eb453a9a2a8506412d879f34f659e0db242bcf4df194b5fb474979cb61",
+        "rolling": 4618447911701975649
+      }
+    ]
+  },
+  "promo-002": {
+    "method": "rendered",
+    "text_sha256": "50ac74ba4ab0eca8289bd1eebfa2621a2715de6a5b6a9cf24fdedab663726909",
+    "segments": [
+      {
+        "length": 54,
+        "sha256": "8f380910505ae58a1ce86eaf71a9579b3c4c11ec6ed21843e606e8b83e06695b",
+        "rolling": 15060173275810990024
+      },
+      {
+        "length": 200,
+        "sha256": "f3b2e2003d8fc761e0418a5fe6edc93725d337e1d71e3ddb32a9dd9acf71e791",
+        "rolling": 17043536857916726175
+      },
+      {
+        "length": 49,
+        "sha256": "79776948e3fb2fcd9bbe1a006cabde171be4fc650cfa45e8e05539ea0eb44153",
+        "rolling": 2133908794075063586
+      },
+      {
+        "length": 627,
+        "sha256": "ec4fb59b10b8945c471e73edafac4ce2412530dd2bcbb1131dfaeec039d9777b",
+        "rolling": 12861870427203308189
+      }
+    ]
+  },
+  "promo-003": {
+    "method": "rendered",
+    "text_sha256": "e9979e720e5ca11916e23eb6c19e71b390f9483515dee161a44d00f41ce20551",
+    "segments": [
+      {
+        "length": 71,
+        "sha256": "102b22b22ad21c528fa241f9110a61179a8ddef7831162e45f69b732c6e734ce",
+        "rolling": 17030220008351769141
+      },
+      {
+        "length": 250,
+        "sha256": "f28535cacab757542942b25335f26fb4047e2e1919050e475b6b2feab3e79791",
+        "rolling": 15350281619984029962
+      },
+      {
+        "length": 49,
+        "sha256": "1f337c670aa28382ad8192cc8af1d76f8fcb9682203d3908eb5d63fcbf50622c",
+        "rolling": 1229154383814289434
+      },
+      {
+        "length": 442,
+        "sha256": "806857075ebd555278c23634328587b84771000aa555f73efa17fe551e9d260a",
+        "rolling": 4009357635903790086
+      }
+    ]
+  },
+  "promo-004": {
+    "method": "rendered",
+    "text_sha256": "029bc61960faf9b3f434ca2b7436a4b7d43f7302eae2215feb9015a26f02e65f",
+    "segments": [
+      {
+        "length": 66,
+        "sha256": "20bc4b99978f188a6786f124a6537ef782e6cb5f32f31ce0bf21b6faba10176b",
+        "rolling": 7157371440803378429
+      },
+      {
+        "length": 827,
+        "sha256": "2e937efc738f0d56d20da40a59d48181df79b7b62c455b5e0849021ebc9a3084",
+        "rolling": 6184919464172191960
+      },
+      {
+        "length": 49,
+        "sha256": "692b2eb8d981f73a0241fc8188c4bcac7508440c16362450962b47c3e78d32b9",
+        "rolling": 1190908689578855139
+      },
+      {
+        "length": 569,
+        "sha256": "41276f5b9f08a54ce2d7f5a34df82c07966b2a82a4df1a8c36f80e06a2e9bbdc",
+        "rolling": 9417835807421190843
+      }
+    ]
+  },
+  "promo-005": {
+    "method": "rendered",
+    "text_sha256": "801f376662ecaa45cce6c776fc3766517de0af6e8f495d89a217abdcd4bdfc66",
+    "segments": [
+      {
+        "length": 41,
+        "sha256": "1fd26fe7fe32216119132a39e7565a38cc696c700c0d326c6e29c863b7225b4d",
+        "rolling": 17618889770637559182
+      },
+      {
+        "length": 222,
+        "sha256": "1f9357409109e3957ddf17522c3b9c9f9326a80a013d91e7d2575cb87d27c759",
+        "rolling": 7972326512421108236
+      },
+      {
+        "length": 49,
+        "sha256": "93602e6c337e4487ce946d4396946857e274133124be71317083063f3cfff854",
+        "rolling": 18383136925361434554
+      },
+      {
+        "length": 1195,
+        "sha256": "2c9573fd1dcabe187c882a6c587c9fb051655aa9ff7178bc8b1229aefe67e41b",
+        "rolling": 8007365430871780244
+      }
+    ]
+  },
+  "promo-006": {
+    "method": "rendered",
+    "text_sha256": "36bc2d2c40d42682d8051a449cebd538c5069b6d713d21e556247d3862994df9",
+    "segments": [
+      {
+        "length": 38,
+        "sha256": "2d8bebf3cbad94d4d7ecddf4c1a1c9db4ef0085a6e482142fe39f82ccea3ff45",
+        "rolling": 6661681121825053969
+      },
+      {
+        "length": 284,
+        "sha256": "f9c74f7fa6a08565980bae71780d79dae63ab175f415219e6b50051f33078e46",
+        "rolling": 14096193107891188905
+      },
+      {
+        "length": 49,
+        "sha256": "86ca6bacb3ffd04b047a73e4ed3630d31180ca92e4b3a28566030ddef7ad1778",
+        "rolling": 1821286178200599441
+      },
+      {
+        "length": 961,
+        "sha256": "97dc72a6ef1b4930f871cfd72ec8815c9dceee6e0aec97f3e52609a1c79fac9e",
+        "rolling": 10100736659394899524
+      }
+    ]
+  },
+  "promo-007": {
+    "method": "rendered",
+    "text_sha256": "34d2dc313b6c516d3a5f6336a510ebdb9ba5731b075a19e38e3a7b0d91fe1c92",
+    "segments": [
+      {
+        "length": 49,
+        "sha256": "39a5ad8ac88556ce8bbb0303fa6d3e529437ef348ee1c232001f86152c14728f",
+        "rolling": 8726739633545021275
+      },
+      {
+        "length": 194,
+        "sha256": "f59323f6b59345a76e9c448a7560e16146cfbce3794114f77ed13f7ae465f01d",
+        "rolling": 167605726389210065
+      },
+      {
+        "length": 49,
+        "sha256": "7766427af0a09e2830923d0be79a1f7c158306a303820cee48f11f9c33f24c27",
+        "rolling": 654685349453448950
+      },
+      {
+        "length": 665,
+        "sha256": "06ef2af9889cf274031e6ede91ac83416d1b6712cf16d8ccf3c6e3e7ebfb4da8",
+        "rolling": 5097372315099190170
+      }
+    ]
+  },
+  "promo-008": {
+    "method": "rendered",
+    "text_sha256": "74ea4abffe9bf55dade0db077329bc05874fb2235e06db8ff89d3cdc5efc5239",
+    "segments": [
+      {
+        "length": 55,
+        "sha256": "7356920fd8b3f96a11e4d5efd9f7a64108fc164a9f3232fa04ed82fadfd6422b",
+        "rolling": 8052454415838706827
+      },
+      {
+        "length": 322,
+        "sha256": "d69a16b801ff5e6c1b16de7ef90dce4befa8bc0a93dbb9505a6c19ed5a5ab887",
+        "rolling": 12161439314491768397
+      },
+      {
+        "length": 49,
+        "sha256": "86ca6bacb3ffd04b047a73e4ed3630d31180ca92e4b3a28566030ddef7ad1778",
+        "rolling": 1821286178200599441
+      },
+      {
+        "length": 707,
+        "sha256": "157af48bb8a0491f101868d4fa874cfec969c8b1d914fb578f8a77a9d8391522",
+        "rolling": 8026649770803011016
+      }
+    ]
+  },
+  "promo-009": {
+    "method": "rendered",
+    "text_sha256": "5579c1cc77b920e750ee5351dc98dbb485ce97f596dcce64c58cdffb8969551e",
+    "segments": [
+      {
+        "length": 41,
+        "sha256": "e8ed43b325fa9a4d20edcf78b8a62b91015e8df38b78ad511b5b2136409b0a94",
+        "rolling": 13895729103556562536
+      },
+      {
+        "length": 234,
+        "sha256": "3ab68e10ac6b31ad1c48d41123627e19355828d21ecc7ee00f4a1e9e9f8dc9f6",
+        "rolling": 130335804284071823
+      },
+      {
+        "length": 49,
+        "sha256": "85c143655c2c9c9dbc9cd3810197577658b955cae9479607f872a196bf655cfc",
+        "rolling": 4200085571054950746
+      },
+      {
+        "length": 1504,
+        "sha256": "e7ebe2d84d8be0aaf15d68f7a2ce5ec113a27ea87486f3b3bf585b500c545550",
+        "rolling": 3680755753109535055
+      }
+    ]
+  },
+  "promo-010": {
+    "method": "rendered",
+    "text_sha256": "8d057b3f6d707447901d2d1cacfc3bd3f129c669a6c795a6c34d042f311f7063",
+    "segments": [
+      {
+        "length": 80,
+        "sha256": "646220af5a8477731e7524ff77070c08c77703e6d98171bcbe6efb4f8b9e1d51",
+        "rolling": 9866053673746498407
+      },
+      {
+        "length": 290,
+        "sha256": "c6d383b7cc7afbc7b1e7bd8f46cf5f15c40067901f446d6c0a839e3ae1724e52",
+        "rolling": 13766788817890053260
+      },
+      {
+        "length": 49,
+        "sha256": "86ca6bacb3ffd04b047a73e4ed3630d31180ca92e4b3a28566030ddef7ad1778",
+        "rolling": 1821286178200599441
+      },
+      {
+        "length": 641,
+        "sha256": "c1f741379a9168e13b55921f93d2fcad71c63fbdfae630ca12da3ced711bc073",
+        "rolling": 15612566274972283054
+      }
+    ]
+  },
+  "promo-011": {
+    "method": "rendered",
+    "text_sha256": "da636ba2f9da62617f3deec0cecb43fa6d41b9b29459f7dd6f2753c5876deaf2",
+    "segments": [
+      {
+        "length": 66,
+        "sha256": "341613cba204281fe5d127f9128febaeeb3662b0a5e6ea0b6cf7dd852bddb697",
+        "rolling": 1218476368851679094
+      },
+      {
+        "length": 414,
+        "sha256": "1bbc31cd1220db04bc71caae8cdb8500311be5e833f125fc8c88242201588809",
+        "rolling": 16697591376913543867
+      },
+      {
+        "length": 49,
+        "sha256": "86ca6bacb3ffd04b047a73e4ed3630d31180ca92e4b3a28566030ddef7ad1778",
+        "rolling": 1821286178200599441
+      },
+      {
+        "length": 1154,
+        "sha256": "f40573072ced39ed8f385f5618f4bafb1b98477e46f905a7685d957ec3c992ae",
+        "rolling": 16831654885481973512
+      }
+    ]
+  },
+  "promo-012": {
+    "method": "cuscatlan",
+    "text_sha256": "dc009bc5f9a0942e8080c20b06082d32b0d8417425c64f23534f8a281923cbf2",
+    "segments": [
+      {
+        "length": 47,
+        "sha256": "b42afabf07c39e8df66b5e41066e70a92c2dcf18f466b409f4ebd5525affce52",
+        "rolling": 9532499218285428802
+      },
+      {
+        "length": 29,
+        "sha256": "6eef311b59e74f6360f7ede1986bac9b969e57c0e26c14d3c49b4d5bcfc21558",
+        "rolling": 2288037217971641179
+      },
+      {
+        "length": 55,
+        "sha256": "b180994356904bc39c784a2c4b1dd78843c73bc004ca6121ca6d069989a5d3bf",
+        "rolling": 16710959270814977759
+      },
+      {
+        "length": 64,
+        "sha256": "1d29396f5770fc9f8c1856b376d7432ce054282c2c4ed55387c454817a8eaf0b",
+        "rolling": 16281221934693839422
+      },
+      {
+        "length": 59,
+        "sha256": "3a53562226eaa0e03732efe349ac0ae0ad9d8e4b06795fba6c620113eba57f79",
+        "rolling": 903372958673335015
+      },
+      {
+        "length": 647,
+        "sha256": "78b109c563cc93ce6adc10f128efebc9ee4263b7d8d3b39e0e2fe9a683031e7a",
+        "rolling": 1527938871414808324
+      }
+    ]
+  },
+  "promo-013": {
+    "method": "cuscatlan",
+    "text_sha256": "a2399e5df74e0cbfcc097c3ae89af02a9810937d7ef3214a222f03fbbfa64148",
+    "segments": [
+      {
+        "length": 83,
+        "sha256": "8d43d4d31f2567180df9161dbb2e832c75c7ed380f24b059fa7a51002379360d",
+        "rolling": 12893946384933301656
+      },
+      {
+        "length": 31,
+        "sha256": "848c93a348a9ef16c96bed54872ecaf4e08cbd2ee039d008bcc581a79bff207c",
+        "rolling": 10459266628043135859
+      },
+      {
+        "length": 55,
+        "sha256": "b180994356904bc39c784a2c4b1dd78843c73bc004ca6121ca6d069989a5d3bf",
+        "rolling": 16710959270814977759
+      },
+      {
+        "length": 59,
+        "sha256": "4963ac4fcea369c3b6d015ee2710276362a8d2b15d19235b1a547a2e87866102",
+        "rolling": 14133351260026372766
+      },
+      {
+        "length": 55,
+        "sha256": "612061c7070a2f5961a2e1b770db725624592bc12f2b7de44f7c301b0a289761",
+        "rolling": 1891685121957489456
+      },
+      {
+        "length": 63,
+        "sha256": "17613ddf6139d489bc6a2d6fa7a4b12c7c9784497631d6a7e28a0446208dee40",
+        "rolling": 3710214881765794583
+      },
+      {
+        "length": 1709,
+        "sha256": "7348ba4fe9252de810cf5749d14c774c813d3aebfff6e4d65976309a49d06369",
+        "rolling": 435744983646846992
+      }
+    ]
+  },
+  "promo-014": {
+    "method": "cuscatlan",
+    "text_sha256": "7f731c7d3a38fb64aff84ac8f62b39d0bcda7a30b683690e37f6585ab6792925",
+    "segments": [
+      {
+        "length": 118,
+        "sha256": "0c8be15eaa59fe29042de53d7c056abf47454073d00b3efffa83d8fced96690e",
+        "rolling": 18107336353495395004
+      },
+      {
+        "length": 13,
+        "sha256": "09ff356826a788a76788ec8e8c44717768195de07992d0b18be88e856e485559",
+        "rolling": 580945678955925627
+      },
+      {
+        "length": 46,
+        "sha256": "20d1e486d180a0936b6fe7043ba8f24940eaeedef97aed4db9ca64dbced85190",
+        "rolling": 3997356469970730733
+      },
+      {
+        "length": 159,
+        "sha256": "25cac4b3c4c2a44487d5d147686a536266b24321d48761049561424e5c53f58f",
+        "rolling": 740458302037935083
+      },
+      {
+        "length": 175,
+        "sha256": "9ffe6f24ee28f71deea34c6afdb785761635687619310e686730b21f0c948bc9",
+        "rolling": 18221313453122300476
+      },
+      {
+        "length": 198,
+        "sha256": "c02c5361e10c4516372e5aca0d89f9aac5b9e03e5ccf71be1735f299d1b011e9",
+        "rolling": 7001058020051076649
+      },
+      {
+        "length": 1817,
+        "sha256": "d199ae916cd0a5041bead7b3e095aa62f2a4cb1bd8f596caf9bff0dc296f3238",
+        "rolling": 16234974347300742774
+      }
+    ]
+  },
+  "promo-015": {
+    "method": "cuscatlan",
+    "text_sha256": "2630c6646708e85be381f9a60054851e5c569951bbbc26c39828e78cfcaee66f",
+    "segments": [
+      {
+        "length": 74,
+        "sha256": "0867aec3b143301c311415a786cb3e07f26804fbca05632a5372ceeea59799ab",
+        "rolling": 5764919683157172263
+      },
+      {
+        "length": 55,
+        "sha256": "b180994356904bc39c784a2c4b1dd78843c73bc004ca6121ca6d069989a5d3bf",
+        "rolling": 16710959270814977759
+      },
+      {
+        "length": 101,
+        "sha256": "cfbf58ac55c607c6e858acc5c5b5c88ac212a642f4c8756a969c5526dd9cd082",
+        "rolling": 12345110255952969775
+      },
+      {
+        "length": 57,
+        "sha256": "4826a6277274cb9e745e2aeb1b977004845616b39bc9f4b7793957262563b25d",
+        "rolling": 6871538004077626628
+      },
+      {
+        "length": 798,
+        "sha256": "50e498dcb5a4f209683388455b78dcb3c014c4e61a10e589dd775b93ad87e39e",
+        "rolling": 1702185925377810610
+      }
+    ]
+  },
+  "promo-016": {
+    "method": "cuscatlan",
+    "text_sha256": "45a3c2567b14d96a49b6f761b8fd516e51c3876e401ac3572d8a42bcb3de9531",
+    "segments": [
+      {
+        "length": 59,
+        "sha256": "feda43539ae8117025c73d083842ed06b5e88c2ccd5c37c655ac8bad9c89ee0d",
+        "rolling": 3879630218606807725
+      },
+      {
+        "length": 60,
+        "sha256": "1d5fd1f370eabe36759262cb92f7d6df117418d2888b1c84692dce8f2b5f4d70",
+        "rolling": 8110489727605275660
+      },
+      {
+        "length": 43,
+        "sha256": "7bb41dd96ac6610e00d8903f563c760b4350fe830eb9d05a620c7875465939ba",
+        "rolling": 6424091386127237654
+      },
+      {
+        "length": 90,
+        "sha256": "35511dc27ee0756f0d8f1b598ee71a86fb8fe5f59cb80b870d84026313699ee6",
+        "rolling": 10775202083563873094
+      },
+      {
+        "length": 845,
+        "sha256": "5ad3b54ad6c42079cf0cdfb41f28a21eec26ee305b4e64d4d116fd611174228a",
+        "rolling": 1873780800732969598
+      }
+    ]
+  },
+  "promo-017": {
+    "method": "cuscatlan",
+    "text_sha256": "23477621f6d9d32337a0ba46afd4d7cca2969ee4a92a9021c1fc23d656aaf9fd",
+    "segments": [
+      {
+        "length": 62,
+        "sha256": "6d3341d85774c635a7998e9316ec2261830ea5e9dc098c1130f0286c7852ca48",
+        "rolling": 14577003191051934914
+      },
+      {
+        "length": 44,
+        "sha256": "2c68a4e4136d86e96dd2ec6377a2b48985308e43cbb9ee867ab0452bade4a7e4",
+        "rolling": 5122080632325372232
+      },
+      {
+        "length": 78,
+        "sha256": "97e1ba8827b6c4f62f1d44664a9636575026a27ff850e1ea34a3fa740d40ceaf",
+        "rolling": 13561878833379354397
+      },
+      {
+        "length": 40,
+        "sha256": "5973dd3e596f7e7c7f711b3218996c18004965233d8dbbaddc543eee8b23b9d2",
+        "rolling": 8364788428522728265
+      },
+      {
+        "length": 44,
+        "sha256": "ba25b74e3bf3efd621e80f5acc57cc709d0c608831a5a752e112cb1760f83ed6",
+        "rolling": 6550213571570529002
+      },
+      {
+        "length": 77,
+        "sha256": "208ed00afb1b2824d7a01c2eb3e64d17944ece474a9e9ef6acc4bbb5326bc9e4",
+        "rolling": 7701163179299047436
+      },
+      {
+        "length": 1936,
+        "sha256": "d7cdf81056e6b4984d400ca51d1f5df68a4c10093466feee221fb6a313669665",
+        "rolling": 3417848708825776067
+      }
+    ]
+  },
+  "promo-018": {
+    "method": "cuscatlan",
+    "text_sha256": "a2187c46917a0410e8fb0fe3ed7743032b78d544451cbea7f96e8e39647a1a00",
+    "segments": [
+      {
+        "length": 137,
+        "sha256": "4c7e9568d2f5b2f40691423ef7be82a8ce6ca81d128486a1a543561d8730816c",
+        "rolling": 11403567728059737181
+      },
+      {
+        "length": 48,
+        "sha256": "d22c76d97467dc82716277e0ce7cdc5303a66ed3849604753101ffc71858e032",
+        "rolling": 9097373082208826090
+      },
+      {
+        "length": 37,
+        "sha256": "6d5fdefd2a3ba1e03ef461fc50b950131e0c54c94c8c48d52fa881028960e899",
+        "rolling": 13334103081394767745
+      },
+      {
+        "length": 82,
+        "sha256": "60d9258a363a631ae4f721c52efa744ebaaba6d456ccfa066516d3204ccfeb2a",
+        "rolling": 7999088043835248125
+      },
+      {
+        "length": 41,
+        "sha256": "764a298f81fc2c51a9530431bfeb8dd5b2c10a1ca68bb80555b10a3f0469d131",
+        "rolling": 13593668769421285083
+      },
+      {
+        "length": 76,
+        "sha256": "77e0def54507064b68aa3f7d8f580e6777485af96ef7af7d37a2590a49de14b0",
+        "rolling": 2251738949415292638
+      },
+      {
+        "length": 3804,
+        "sha256": "6c23f916afb931169c229890720f0c84b36c08d7c64642b62e36bf21525c2944",
+        "rolling": 8373085172354395730
+      }
+    ]
+  },
+  "promo-019": {
+    "method": "cuscatlan",
+    "text_sha256": "376e90c1b0e21f8ed111de72aab9674d0c3160d4e98137a935ae9ec39a973ef1",
+    "segments": [
+      {
+        "length": 74,
+        "sha256": "3f31c4f6b6305d40c3955c46d60dd00c535e6a9c9527850814cf41e9b2d116b7",
+        "rolling": 10341336107259839134
+      },
+      {
+        "length": 55,
+        "sha256": "1d0c0928532f99b5b063d6199736ced9a4581889619b276c48019cceb7dec7f0",
+        "rolling": 12445607325241363327
+      },
+      {
+        "length": 46,
+        "sha256": "e5a0ca6d9b3f8fa4aa9b1aa880d3052299ed84373a80967a9e019e155cdf9aeb",
+        "rolling": 4328711155465628647
+      },
+      {
+        "length": 90,
+        "sha256": "0b74fccc8bbd559d8136f120958bb3b3290512e8175858f9397cdc2d32ae4675",
+        "rolling": 12273018356855112141
+      },
+      {
+        "length": 44,
+        "sha256": "d18949d2074e41a8e90454c151f23ebf9c387749dbff53aaa0b8bb35ec744000",
+        "rolling": 15826255210745520548
+      },
+      {
+        "length": 58,
+        "sha256": "fe48a4100dcc077befe63b45cb7b4d744eb9ad87e5c37bbd2c9e443aebfdc0b6",
+        "rolling": 8272751283022538362
+      },
+      {
+        "length": 1583,
+        "sha256": "68cb302cbbec65f62efa15b8bb9593e84bd8962e8a6b17954655a6d759a643d0",
+        "rolling": 15741125861634889479
+      }
+    ]
+  },
+  "promo-020": {
+    "method": "html",
+    "text_sha256": "5783903a26b3874b5532aae51197e6b393d78cee07b350e6597ce055e44e5cae",
+    "segments": [
+      {
+        "length": 25,
+        "sha256": "cf6056a004658f2c0ffa24653e3a384a06815681565de4a6f5b20aafd073ff40",
+        "rolling": 1189990739635746952
+      },
+      {
+        "length": 140,
+        "sha256": "1955e960bcaefaa0c4788d04ed1d2461cf971c686aacd0f7b91ffe2d137a61df",
+        "rolling": 2044357208288275219
+      },
+      {
+        "length": 781,
+        "sha256": "37edda960fc4806156dc9becaf8011d39e196ab92715ecdc323ef22ee78c30e4",
+        "rolling": 18206650063250177376
+      }
+    ]
+  },
+  "promo-021": {
+    "method": "html",
+    "text_sha256": "455699a5d51d64eb01d6cbf8d211e637524ead96f22a5352705593cc7e295dd8",
+    "segments": [
+      {
+        "length": 6,
+        "sha256": "b30fe988768a5fe676b3b79af5d7b78a365e1ac8e925939a822bbaf31736ffca",
+        "rolling": 7844588969952779810
+      },
+      {
+        "length": 77,
+        "sha256": "93e1c5dcf4d56340a2771cf2aa1d9bda546a85caaeb9fcc20139f26ce302e549",
+        "rolling": 14759766019364784487
+      },
+      {
+        "length": 307,
+        "sha256": "69ae1f2f96888394cda965a9137a9c36ab1eb4f7b474032f7354c313ec37cb25",
+        "rolling": 3643197261476189891
+      }
+    ]
+  },
+  "promo-022": {
+    "method": "html",
+    "text_sha256": "15eeb958c050fcdaa083c9a0ccad26b02f3cda4b7f4d9ed9b64324574bf97f70",
+    "segments": [
+      {
+        "length": 14,
+        "sha256": "ad0d8e4eee343e295f72157fd31673e2494b369d495c45461a665858b09ed5e3",
+        "rolling": 16945494442691994809
+      },
+      {
+        "length": 72,
+        "sha256": "081997fbd3fb7e05d53d95c9c5ab4bd6a65286a1622438eb38819502d7a8e14a",
+        "rolling": 17974402836548463158
+      },
+      {
+        "length": 552,
+        "sha256": "656e7d7a8376940e8dfce12100fd5949bc23249c7997fe9e33e1c20eae86f3b0",
+        "rolling": 8630291744081768630
+      }
+    ]
+  },
+  "promo-023": {
+    "method": "html",
+    "text_sha256": "85e87f82d0a5a0550fbf25b92529bf2bd75b5e7e38ccc869d95b4b67a6d5643f",
+    "segments": [
+      {
+        "length": 5,
+        "sha256": "e3116d1b3cd82ca1eaff97ed05a7f0ddddd568c78fef3e3ee196e525d322b30b",
+        "rolling": 18268074637456886667
+      },
+      {
+        "length": 106,
+        "sha256": "c8f87579de67ea9a20348bec867fba81f37719f0d40653d8c0b05e32ef9047f7",
+        "rolling": 1102630642315795820
+      },
+      {
+        "length": 716,
+        "sha256": "aad0e02db2eadea47f5b9cda670e7c670034976bb55ffb87b97e5dc944b110e9",
+        "rolling": 12007487119492248258
+      }
+    ]
+  },
+  "promo-024": {
+    "method": "html",
+    "text_sha256": "834ea796b22db93eac2bdef49d296b56254dd3ac10a3ea32a2a660ce376ce75a",
+    "segments": [
+      {
+        "length": 9,
+        "sha256": "91bc9552dc2969f4829304d8f282e30a290f83ca6d9c1dd164b3ceba1fb2fbb0",
+        "rolling": 5796174663438269599
+      },
+      {
+        "length": 45,
+        "sha256": "9218d2fb541d286e518d701712f49f29b17c6f77e7086b9a13cdca63bb5e58ec",
+        "rolling": 12316789037520721831
+      },
+      {
+        "length": 754,
+        "sha256": "92bdbe800054b008c5a7dae09bdc1334646ea08e5d841f8621cc21f9b315a4cc",
+        "rolling": 7723104748186005234
+      }
+    ]
+  },
+  "promo-025": {
+    "method": "html",
+    "text_sha256": "4ee4b9c3204197cb5ba4aaa11b547a24d43a6f06368cfb8caa1b00e21f6dfc9f",
+    "segments": [
+      {
+        "length": 7,
+        "sha256": "c1eb73d47bd8bde00d0b73a29b9a8bca336e326ef52214b399fb3f2ad2e0bcb4",
+        "rolling": 5897086792021280527
+      },
+      {
+        "length": 76,
+        "sha256": "bf362c5e8058f413cfebfdb6bef2e59c11510d0beea2d8ac4bc0d302c2c72a02",
+        "rolling": 3378705869510948038
+      },
+      {
+        "length": 588,
+        "sha256": "e71d15ca6a9ab6262cb5202b7fb13d93cf8eb8d74f9c052aed9f4c12a15ed7f2",
+        "rolling": 2521986137112176962
+      }
+    ]
+  },
+  "promo-026": {
+    "method": "html",
+    "text_sha256": "c83352f7230f652282603399b8ca57d0d885041b12d8b0a8b00cd5fdfd823d9f",
+    "segments": [
+      {
+        "length": 21,
+        "sha256": "200c97a83052a371d2b355a84ae1ba00e7e20c3d60671b889d519e80080ab3d1",
+        "rolling": 9554028805765682604
+      },
+      {
+        "length": 105,
+        "sha256": "826998d7884df22176dddc954b94caba5503ed6b727fa8e105e451628b856edd",
+        "rolling": 14542026114399958776
+      },
+      {
+        "length": 397,
+        "sha256": "37dd1a815cbc90cd01a0ce482f61c9c9baa909a195d544d940705ad24cbbdee6",
+        "rolling": 14714033563042165227
+      }
+    ]
+  },
+  "promo-027": {
+    "method": "html",
+    "text_sha256": "e55ca1d880cf66df0ce771ad926b488fced9d99c6e00e4482931244f69139c6a",
+    "segments": [
+      {
+        "length": 16,
+        "sha256": "753fd60475d58c6e2fa12fb6e1949de82ca45459de23e9f51f59221c40ded001",
+        "rolling": 11493760253681090063
+      },
+      {
+        "length": 114,
+        "sha256": "cd013c6c687a7ede43eed5edcf78d33ef1681880722ba6a86dbbfea9562223b3",
+        "rolling": 1393934284479986321
+      },
+      {
+        "length": 656,
+        "sha256": "af05e8b8695be4d6bf7608e4a642f908d56eb3bc84063d2deef9ebed7d5e7541",
+        "rolling": 1896349728891747308
+      }
+    ]
+  },
+  "promo-028": {
+    "method": "html",
+    "text_sha256": "9a1ed569fa32a2ca34a03bff2b3858a28574803076c32837f6deb9a9a88fca7a",
+    "segments": [
+      {
+        "length": 820,
+        "sha256": "9a1ed569fa32a2ca34a03bff2b3858a28574803076c32837f6deb9a9a88fca7a",
+        "rolling": 4981145846093660584
+      }
+    ]
+  },
+  "promo-029": {
+    "method": "html",
+    "text_sha256": "6601e4a9edc29833b0b0e8f28d1bd4d797b71f192bfe3c056bc5981c3c8ca5e5",
+    "segments": [
+      {
+        "length": 30,
+        "sha256": "746f8a4114f771e2e0292538d25ae09a82a599deb0eab56584ea48a69901ef2c",
+        "rolling": 12781764136374947733
+      },
+      {
+        "length": 515,
+        "sha256": "d26512cd5b753c977953ea45b4b9e640868a1d19400efb9a87badd73cbfd6981",
+        "rolling": 12483661777697625732
+      }
+    ]
+  },
+  "promo-030": {
+    "method": "html",
+    "text_sha256": "4edb8f00795b615e8ad11ba70cdeb61f6109423b26ea98ea5b1c22753c71d6c7",
+    "segments": [
+      {
+        "length": 19,
+        "sha256": "0cdaf3e4dff72435863351786961573bbe912c6314b05857ed04926936eeced4",
+        "rolling": 1952624006563348720
+      },
+      {
+        "length": 114,
+        "sha256": "e7d47fa8e94eceb63c2b28f02c5d360410a0cd462c60fe356c3e81a053e48a81",
+        "rolling": 16252648251830261562
+      },
+      {
+        "length": 445,
+        "sha256": "b0368d7fcea4aee2f155eb51023bd1c28b32f0410c0911585b88151fba049a61",
+        "rolling": 3689338265061696093
+      }
+    ]
+  },
+  "promo-031": {
+    "method": "rendered",
+    "text_sha256": "79268b3eed17682bc4031e94bb7f4d3e853171d112072a26cfc97ce2ac20b1fd",
+    "segments": [
+      {
+        "length": 1273,
+        "sha256": "79268b3eed17682bc4031e94bb7f4d3e853171d112072a26cfc97ce2ac20b1fd",
+        "rolling": 11802970705868831675
+      }
+    ]
+  },
+  "promo-032": {
+    "method": "rendered",
+    "text_sha256": "7c4f4302bed7fdd5bdf9fd988210070c23f61e12a3c9ece274db0c9d1c137489",
+    "segments": [
+      {
+        "length": 41,
+        "sha256": "c117c377b2864922a5329b8201f40020b46f3f83046b00e3527465673308cfac",
+        "rolling": 191769497765937772
+      },
+      {
+        "length": 204,
+        "sha256": "ee79d3024d41e7ef78c5cd17ecfe6e6b9699092ce71c65cba526356117376ae1",
+        "rolling": 3547104740951391428
+      },
+      {
+        "length": 49,
+        "sha256": "5008971349d9405b6ce67e44345b9a2926ebab04b08ba449a53b793cb93e161e",
+        "rolling": 12537107552509351105
+      },
+      {
+        "length": 990,
+        "sha256": "2bde412feb4ff4ca6d1e5079ccb68356fff94090d59dd6cc51f78a7a86fbf02c",
+        "rolling": 15698684115663763933
+      }
+    ]
+  },
+  "promo-033": {
+    "method": "rendered",
+    "text_sha256": "00494b592d8f4af14b922a53c07bd476853a665a46a30f58562482c32004959c",
+    "segments": [
+      {
+        "length": 54,
+        "sha256": "d57b6dafe458d93a2cf833de2b27effd6a5e1f4042abaf9610dae9c1f0a8a9cc",
+        "rolling": 986409901376511469
+      },
+      {
+        "length": 295,
+        "sha256": "ad6005a51320af7d58df097a9ced88f0046a9e17ad7e6115ef1e1484e7fe9f5a",
+        "rolling": 9955097009504058326
+      },
+      {
+        "length": 1521,
+        "sha256": "c86f0c8730435b223a3806e4114beb36e1fea5033bd37482938dbbd304247d06",
+        "rolling": 6921958884765282379
+      }
+    ]
+  },
+  "promo-034": {
+    "method": "rendered",
+    "text_sha256": "2b6eee8e09ee3e0cd2c5328763dd9d194ce53d8bf147f653b1a09a49893c32c1",
+    "segments": [
+      {
+        "length": 1503,
+        "sha256": "2b6eee8e09ee3e0cd2c5328763dd9d194ce53d8bf147f653b1a09a49893c32c1",
+        "rolling": 14642657223133449970
+      }
+    ]
+  },
+  "promo-035": {
+    "method": "rendered",
+    "text_sha256": "484abf0dda32abea540955391c8ad28b96fe8393d8f46b7cfdab68d451acea88",
+    "segments": [
+      {
+        "length": 44,
+        "sha256": "abce096ea2f585235b1f8d3420852c092f43b1c284140c802dcb1ef758b1588e",
+        "rolling": 3914712445407503530
+      },
+      {
+        "length": 260,
+        "sha256": "d75749149f1595bf3e679e4fde31ae0b4225c7cb187578580e6f4759f5b5bd3f",
+        "rolling": 8992080950337931815
+      },
+      {
+        "length": 49,
+        "sha256": "86ca6bacb3ffd04b047a73e4ed3630d31180ca92e4b3a28566030ddef7ad1778",
+        "rolling": 1821286178200599441
+      },
+      {
+        "length": 1251,
+        "sha256": "75a0c28011c673b6fe36349426c3b268504cd394a7ff9660082d9e0c5564a1a7",
+        "rolling": 17819562774826242432
+      }
+    ]
+  },
+  "promo-036": {
+    "method": "rendered",
+    "text_sha256": "2aa6621a4058f5bf88e2babb09beb63703ce475aa488e28cc09a38e26dacad3d",
+    "segments": [
+      {
+        "length": 83,
+        "sha256": "b5b2221efba748f897edd8d2cac1ab6f7271e607b4ef28e7b74595e19e5238ee",
+        "rolling": 15497038126090817162
+      },
+      {
+        "length": 249,
+        "sha256": "3b6966584acaf7d0b84c819d0aca9a05bdb4c00155357247bd7ef22ddd17dedf",
+        "rolling": 8960396294924224084
+      },
+      {
+        "length": 49,
+        "sha256": "fc6f71ea2890c57adfb2f70b271f55e2c39147ed980c9461b5e23a271afc426a",
+        "rolling": 12768527669988098165
+      },
+      {
+        "length": 1147,
+        "sha256": "3456d01acd0d655a2a7436f881ea8c815bb4545a472d18c92e01d3e6fb2efb5d",
+        "rolling": 612289946516824249
+      }
+    ]
+  },
+  "promo-037": {
+    "method": "rendered",
+    "text_sha256": "b7a6f017e5d204c092eac46af9620ef4c92514819df981948b2ec24e7711b2b9",
+    "segments": [
+      {
+        "length": 84,
+        "sha256": "349808a12afcc3708445cddb38649bf8f8a042b329967955ff620283afcf20dc",
+        "rolling": 6090272528642587850
+      },
+      {
+        "length": 236,
+        "sha256": "bd4fd2ad549b0fcd04fc0f67c8b73ddbd3e3540fa7348349b0a9e341485ceea1",
+        "rolling": 8508192156973160138
+      },
+      {
+        "length": 49,
+        "sha256": "7766427af0a09e2830923d0be79a1f7c158306a303820cee48f11f9c33f24c27",
+        "rolling": 654685349453448950
+      },
+      {
+        "length": 1160,
+        "sha256": "cea9f0cbb984be3cf3dd02ebb43d7d6384426130bc4813a218a61a01ce94bb91",
+        "rolling": 13347400181690267518
+      }
+    ]
+  },
+  "promo-038": {
+    "method": "cuscatlan",
+    "text_sha256": "ea9037c1a7d3ef0f5968db378c28f1aaea1a85dece344bacbc8274aa1225068a",
+    "segments": [
+      {
+        "length": 85,
+        "sha256": "ddb243afb26fa60106a134dd7fa7aacf2e837f2309605b5a616dd56fb540f7a9",
+        "rolling": 12315448308244035745
+      },
+      {
+        "length": 49,
+        "sha256": "c7cfa05035f3d3c685663ae835be63d096b0f13741c3cfd5d4d732b9fbb5a91f",
+        "rolling": 4748850742374410740
+      },
+      {
+        "length": 55,
+        "sha256": "b180994356904bc39c784a2c4b1dd78843c73bc004ca6121ca6d069989a5d3bf",
+        "rolling": 16710959270814977759
+      },
+      {
+        "length": 62,
+        "sha256": "2a2e06f07df706c8514e3a24045ad93f40c9da8503249902ea27edd06fed267f",
+        "rolling": 9017526224703613093
+      },
+      {
+        "length": 62,
+        "sha256": "c0dce4c0d7d6d75b4373ae6af6f8a4884e3b7fd5ea63b0eb987621174bad3602",
+        "rolling": 16877636667968588989
+      },
+      {
+        "length": 398,
+        "sha256": "8d42ee3e009d52fcf69b254922ad41ef651b2b0b70eb28a4b02ea45a7fe2d89a",
+        "rolling": 11836346875089408289
+      }
+    ]
+  },
+  "promo-039": {
+    "method": "cuscatlan",
+    "text_sha256": "261017bb92b0da1dd36e8a51563c452421a1c7029b644707c98c43ec4bde7bd2",
+    "segments": [
+      {
+        "length": 59,
+        "sha256": "7062163bd5a8024df33798ef40ba9166e76c57623870c809b57a758c631a50a7",
+        "rolling": 5600831903163467262
+      },
+      {
+        "length": 37,
+        "sha256": "95fc2eed81c150dc5c3f98435aeba176a934ab6b640e63dbc38343fdb25299d0",
+        "rolling": 17669132633392789527
+      },
+      {
+        "length": 56,
+        "sha256": "627161266391017ea645be938bdcb8d0f71da05d4ceef83b26fa60465f6e9ac6",
+        "rolling": 1792532456454306193
+      },
+      {
+        "length": 58,
+        "sha256": "49d1d30e3427b8947f1c44d115442f096703c2269367e2db5176efcff04b4d47",
+        "rolling": 10025479947163999090
+      },
+      {
+        "length": 1503,
+        "sha256": "e928fac7dd29c6d48495aa3f0330c2a3aa8555393448fa0ffb57deca20ea67fc",
+        "rolling": 10694819117577667452
+      }
+    ]
+  },
+  "promo-040": {
+    "method": "cuscatlan",
+    "text_sha256": "71e3eef643f2aef8d6ae8ce332cfc53c3d137f5a104995b0d2c8e09156dd75da",
+    "segments": [
+      {
+        "length": 79,
+        "sha256": "9057236c70d26ab45e389dd1e791bd2c2c17552f67d30224463d1aef42f0254b",
+        "rolling": 14514303541256943075
+      },
+      {
+        "length": 48,
+        "sha256": "6989572204fd69228e28d3f4eb1b386eb12fd9c8c8e53ec7d4e849314f17ff15",
+        "rolling": 18245605994792650970
+      },
+      {
+        "length": 46,
+        "sha256": "e5a0ca6d9b3f8fa4aa9b1aa880d3052299ed84373a80967a9e019e155cdf9aeb",
+        "rolling": 4328711155465628647
+      },
+      {
+        "length": 51,
+        "sha256": "df444b533c9a71bee65729828a61dc0de88015ba66ef4dde16779849c0a8625b",
+        "rolling": 17903800257095313254
+      },
+      {
+        "length": 67,
+        "sha256": "9418da0c5d819324ea85a6e5a51423313169348fa0456c4e86bae815defa096e",
+        "rolling": 2298745111223207472
+      },
+      {
+        "length": 52,
+        "sha256": "0c06ad1bd07b9c18cd26ae7d65143740eb8a2e452de72fb4c939ea7b8a91c85a",
+        "rolling": 8678960549761038633
+      },
+      {
+        "length": 923,
+        "sha256": "41958459dac7557d5066dcf5ea0da1161a76deb749d690d6f137bb7d81c70623",
+        "rolling": 7719770606121390154
+      }
+    ]
+  },
+  "promo-041": {
+    "method": "cuscatlan",
+    "text_sha256": "11fffcd42e518b476a9ef8d4f229b2cfddae4a9bca1a367e96f69e187738b8ab",
+    "segments": [
+      {
+        "length": 35,
+        "sha256": "877203221304743942ba95651570f06a81b734276a6240d7d81e81cad5ed267c",
+        "rolling": 220144223231972414
+      },
+      {
+        "length": 36,
+        "sha256": "85a870b8599d24207871e3081372a983d98d8f078eba5c8d6a3b91712647f94e",
+        "rolling": 3951685609494261489
+      },
+      {
+        "length": 60,
+        "sha256": "53c6cbf106572e1213b2d89ba6e6559f70a3b8f79891a4574af709fbc303b144",
+        "rolling": 5799119473138085640
+      },
+      {
+        "length": 109,
+        "sha256": "bbb93290e468a389642f8f8716e07f537b775260ae01943743bfb07bd5baa9df",
+        "rolling": 16917869629672549562
+      },
+      {
+        "length": 67,
+        "sha256": "ef8e413860f2c22a476e92e3f8ad11cfe4526205546d80f5f07523eaf552e389",
+        "rolling": 10356983580606081779
+      },
+      {
+        "length": 48,
+        "sha256": "cae70bc62cc7787061e76f83b0e2b4d57ba0637793a02f2870d2b3e8bff03d14",
+        "rolling": 6959412338466518865
+      },
+      {
+        "length": 951,
+        "sha256": "c3b23a14e31d1240533ac82879bdb604eeadbcb0afdc3319812c1bbe952ea825",
+        "rolling": 2655175168271961117
+      }
+    ]
+  },
+  "promo-042": {
+    "method": "cuscatlan",
+    "text_sha256": "b67ff655f8ac85d8e09728cc11b97774e3a7ab412de4769efc67cdd644723eef",
+    "segments": [
+      {
+        "length": 86,
+        "sha256": "c98e0b022af059ae15df04d4d27f79000fe77d96d03a4fc1d5639b001015dd74",
+        "rolling": 1713896532488079481
+      },
+      {
+        "length": 40,
+        "sha256": "13c79a46900d6dde42cf2e8a240c8ffb883048bb0e7c715eb651b7b3829f4c27",
+        "rolling": 17215882486841570526
+      },
+      {
+        "length": 46,
+        "sha256": "e5a0ca6d9b3f8fa4aa9b1aa880d3052299ed84373a80967a9e019e155cdf9aeb",
+        "rolling": 4328711155465628647
+      },
+      {
+        "length": 48,
+        "sha256": "7aeab148ad33d7750713d236d495667d29647e2cb33fc9bdda44bac51f741909",
+        "rolling": 2261931841603488160
+      },
+      {
+        "length": 89,
+        "sha256": "b03b97ecf44f26b99efabc220e9c18e0873d2bcd00809260752ef93c18835ea0",
+        "rolling": 12280028417652344405
+      },
+      {
+        "length": 62,
+        "sha256": "421377b6a55f0e453b37ec2e6e3366d23eb6c36cb13bba76fad8b68a74426359",
+        "rolling": 14358406682399707532
+      },
+      {
+        "length": 1053,
+        "sha256": "aa2d7cb0afb895812c1a6a939aa716c81a74441a9c599de6a38744e9b738bd90",
+        "rolling": 14005693681695474989
+      }
+    ]
+  },
+  "promo-043": {
+    "method": "cuscatlan",
+    "text_sha256": "230bd795cde5c07cdc592079d3cb215d81566751e331b31f0356bba38aca604f",
+    "segments": [
+      {
+        "length": 46,
+        "sha256": "51319f28d740668972a59cfb1e83233d3ac2985b0a07a3dbe124bc3b217fe8df",
+        "rolling": 17569627088585091768
+      },
+      {
+        "length": 39,
+        "sha256": "1b4daec73cdb80f2d5ab8f386194db50c6cb0d8a731d00666427c0ef7faa0c21",
+        "rolling": 5498226383350216480
+      },
+      {
+        "length": 37,
+        "sha256": "6d5fdefd2a3ba1e03ef461fc50b950131e0c54c94c8c48d52fa881028960e899",
+        "rolling": 13334103081394767745
+      },
+      {
+        "length": 67,
+        "sha256": "ef8e413860f2c22a476e92e3f8ad11cfe4526205546d80f5f07523eaf552e389",
+        "rolling": 10356983580606081779
+      },
+      {
+        "length": 43,
+        "sha256": "73b65130e405b4770ce1d21355e55778fbb02e3873c83564194ec8267122f1a6",
+        "rolling": 15184498354785768937
+      },
+      {
+        "length": 49,
+        "sha256": "acc84992a8ffde26b22a5c479c9bc7df88e7710d80ceba55faad838b9b8584d5",
+        "rolling": 9095408894313419481
+      },
+      {
+        "length": 924,
+        "sha256": "086458736e3513107c42f9fcedf5cfa11dfb0e06a79678afbe4f3e0c60e3a8fc",
+        "rolling": 14367837967448988278
+      }
+    ]
+  },
+  "promo-044": {
+    "method": "html",
+    "text_sha256": "0f7e3a2892249067294d60df0da52d5f0aae583ba00d660ed0dcf2403d825815",
+    "segments": [
+      {
+        "length": 19,
+        "sha256": "d3ab90c85b3c9da66cdc75664562918346a8c162790255d0d30da9f6459b7866",
+        "rolling": 13818759242128119058
+      },
+      {
+        "length": 71,
+        "sha256": "60a94524253f1de302284936572389ce510e07457a12b5adfa3236616a3bbcf7",
+        "rolling": 13277740607394384305
+      },
+      {
+        "length": 313,
+        "sha256": "ccc629dfecaa88d9c304b8d594e7ba47e6cee1e867ae52fedda609e6fff151bf",
+        "rolling": 2225148165051740119
+      }
+    ]
+  },
+  "promo-045": {
+    "method": "html",
+    "text_sha256": "ef61aa2a42f25a94afb28d55161d9d4112a571c2cfc039a8f848906a0432b201",
+    "segments": [
+      {
+        "length": 9,
+        "sha256": "529bd0f828b43e86c716a0768df9dc5d68e59fa74d9d639bd136e8af14270928",
+        "rolling": 15427065196272376562
+      },
+      {
+        "length": 149,
+        "sha256": "e59ad5647a260fb0627815bff6809831509e1176622c2575da5363d801cc9cff",
+        "rolling": 3422020015550962316
+      },
+      {
+        "length": 472,
+        "sha256": "89e9836893208bbf238199096b1693b13cb8f2d00f195ccf41c1740340fa7f7e",
+        "rolling": 431949671542008613
+      }
+    ]
+  },
+  "promo-046": {
+    "method": "html",
+    "text_sha256": "18033309f7bbe501008a754293f6c79e0eb3dc4c33fa4b610ceffbeebffeaafa",
+    "segments": [
+      {
+        "length": 12,
+        "sha256": "11517c1b6cdf0ce0f44ca8f546b7578f3754a6047ef248bd98a071d9381d144f",
+        "rolling": 11264593606453566920
+      },
+      {
+        "length": 77,
+        "sha256": "a1581a9f4c61da64ae814678c9d13e0b4aad62be3181cdfb629f832b33324f63",
+        "rolling": 17955328460217557515
+      },
+      {
+        "length": 378,
+        "sha256": "0a24c5a06e75f578ae3902eb6bc25c102a9733bb7a8d8231d5d6dda72a2d3fe7",
+        "rolling": 13042572081949950236
+      }
+    ]
+  },
+  "promo-047": {
+    "method": "html",
+    "text_sha256": "6d76872360ca1295bb1606479856ac429ab968605d69c9bca54d3c270c3faa63",
+    "segments": [
+      {
+        "length": 33,
+        "sha256": "83e130602c8935e875ccb00f4159c6f96f4424ca51ed95ba800c8bf182b91f02",
+        "rolling": 9176661975025860722
+      },
+      {
+        "length": 77,
+        "sha256": "a6789d555622ac81b84b1cf085fbb299414243abe9c5fd64f44e8d0d7511347e",
+        "rolling": 2273168905713991119
+      },
+      {
+        "length": 798,
+        "sha256": "11cba0f0e369c06f173e933859b69600da9ed247a76d18d8a538b7a8d6363d85",
+        "rolling": 2465377325667876331
+      }
+    ]
+  },
+  "promo-048": {
+    "method": "html",
+    "text_sha256": "b5dd47fb88726ae8bfc610166690d28a0e9a1709706404d6a819676a380a2e71",
+    "segments": [
+      {
+        "length": 22,
+        "sha256": "f56813acef947f1964cbb07768b8bf80ad010f9da3369f1b7d870c8583cda63c",
+        "rolling": 3254677009696210621
+      },
+      {
+        "length": 113,
+        "sha256": "6c117dcb85c64b2c7de057ce5ddf154e4cb6cd088bcfc290c8d4d2e188f08c56",
+        "rolling": 18417024739243967813
+      },
+      {
+        "length": 536,
+        "sha256": "6b44dce23ed2fde7b830a5d9171f8b26ffe5f70b3d2b2b063025af889e0279f9",
+        "rolling": 10333758346288794475
+      }
+    ]
+  },
+  "promo-049": {
+    "method": "html",
+    "text_sha256": "77664c57795edc71bbf89e13fb8b179fdeb834e35b7f7286058fb931207ed2ca",
+    "segments": [
+      {
+        "length": 21,
+        "sha256": "973853422481582e3b91661173d9dc8350d137eeb5e739a39118f5e0d3724f34",
+        "rolling": 5346918280431059387
+      },
+      {
+        "length": 81,
+        "sha256": "1972f351d27c02244ad83758e2b11bf39b9b18f105d5e5c8d242cb01a9409ccd",
+        "rolling": 1894618309971643596
+      },
+      {
+        "length": 703,
+        "sha256": "bc2e1b47871bb33bd7e16e444ae5027386bb678636c9d8063ee04723a1fc5753",
+        "rolling": 12563918297026808710
+      }
+    ]
+  },
+  "promo-050": {
+    "method": "html",
+    "text_sha256": "3770cda6e4aa0e80eafa78a89b0aa086ec3fd235baae5d55ddc2a25fe245c947",
+    "segments": [
+      {
+        "length": 19,
+        "sha256": "6d0c155e27321054eb3d421fcc014b9e2b8e7fa1350e91f6268dae3db497be14",
+        "rolling": 16147174787687952171
+      },
+      {
+        "length": 123,
+        "sha256": "b44f557451d08cdc10b3d79e69cc31a4f795871f75e8c76f82a8b459bcddc8aa",
+        "rolling": 5284167089267425254
+      },
+      {
+        "length": 539,
+        "sha256": "0a0f4a6ffec29c38d0c00f1ba8dcd420c6bcfee9f2ccf767992841525226be4e",
+        "rolling": 14718955874507632181
+      }
+    ]
+  },
+  "promo-051": {
+    "method": "html",
+    "text_sha256": "a09f10d951b926e5dca27de5b9d0ed8388754e165aa39d08123afbb0a682a168",
+    "segments": [
+      {
+        "length": 11,
+        "sha256": "b9efb709ae148a2ff5881cf6fd354daaef091ce6e21284c1477f1f8c5817581a",
+        "rolling": 7044692031085580168
+      },
+      {
+        "length": 68,
+        "sha256": "06d008e1d5332f8ecf78fbcc266d09da312dadd55c28a455bbf3b6406842ef14",
+        "rolling": 12977546321238410999
+      },
+      {
+        "length": 336,
+        "sha256": "736b5d38039e25cac07b4c1973b8b8fc02b7c420821ca96e05b718eb487c7887",
+        "rolling": 14293857443941142048
+      }
+    ]
+  },
+  "agricola-1009-diparvel-baterias": {
+    "method": "agricola",
+    "normalized": true,
+    "detail_url": "https://www.bancoagricola.com/com/promociones/promociones_get?segmento=principal",
+    "text_sha256": "545dec2e4049b984e4b0bc0572def25a093c7a864dffbb32d85fd4e5d3b49c54",
+    "segments": [
+      {
+        "length": 134,
+        "sha256": "825732aae8c31e92e30c20ad8db42b4bc69919fe0a08a7ce51f95176b0c420c9",
+        "lookup_sha256": "825732aae8c31e92e30c20ad8db42b4bc69919fe0a08a7ce51f95176b0c420c9",
+        "rolling": 16103142282067618973
+      },
+      {
+        "length": 70,
+        "sha256": "2e27ae58853a51929ea24872578b28f03ab1887de5af1523d1b8bef016521581",
+        "lookup_sha256": "2e27ae58853a51929ea24872578b28f03ab1887de5af1523d1b8bef016521581",
+        "rolling": 2658394462897891675
+      }
+    ]
+  },
+  "agricola-1009-diparvel-llantas-bfc": {
+    "method": "agricola",
+    "normalized": true,
+    "detail_url": "https://www.bancoagricola.com/com/promociones/promociones_get?segmento=principal",
+    "text_sha256": "2f735907f0c54a160bc259fe44a09acc8f9c899f6780a6e54fb94de74ab02de7",
+    "segments": [
+      {
+        "length": 133,
+        "sha256": "d66b173be73d4b8cad4cb364dd43cf67feae4a14e5e66ef5d0da51f4a5fabaf1",
+        "lookup_sha256": "d66b173be73d4b8cad4cb364dd43cf67feae4a14e5e66ef5d0da51f4a5fabaf1",
+        "rolling": 15060093860488602680
+      },
+      {
+        "length": 70,
+        "sha256": "2e27ae58853a51929ea24872578b28f03ab1887de5af1523d1b8bef016521581",
+        "lookup_sha256": "2e27ae58853a51929ea24872578b28f03ab1887de5af1523d1b8bef016521581",
+        "rolling": 2658394462897891675
+      }
+    ]
+  },
+  "agricola-1009-diparvel-llantas-fortune": {
+    "method": "agricola",
+    "normalized": true,
+    "detail_url": "https://www.bancoagricola.com/com/promociones/promociones_get?segmento=principal",
+    "text_sha256": "d361eb8341e1e028b5e3054bb26e93a50284a1c6ca1028e1d151ee09bc3a9e29",
+    "segments": [
+      {
+        "length": 73,
+        "sha256": "595333b12aca7e23765aedf9f6117234dca84a00b94e2a62b0e32263795cee83",
+        "lookup_sha256": "595333b12aca7e23765aedf9f6117234dca84a00b94e2a62b0e32263795cee83",
+        "rolling": 5146306842085148912
+      },
+      {
+        "length": 70,
+        "sha256": "2e27ae58853a51929ea24872578b28f03ab1887de5af1523d1b8bef016521581",
+        "lookup_sha256": "2e27ae58853a51929ea24872578b28f03ab1887de5af1523d1b8bef016521581",
+        "rolling": 2658394462897891675
+      }
+    ]
+  },
+  "agricola-1009-diparvel-pista": {
+    "method": "agricola",
+    "normalized": true,
+    "detail_url": "https://www.bancoagricola.com/com/promociones/promociones_get?segmento=principal",
+    "text_sha256": "ff0ef4d6faa8109890af11afa57306da5d3baa97183c48810f3c794de5b5d8a6",
+    "segments": [
+      {
+        "length": 317,
+        "sha256": "85c7e29f950bef0de07688224206f6532699603645b21ca334d6b9f14cdc34fb",
+        "lookup_sha256": "85c7e29f950bef0de07688224206f6532699603645b21ca334d6b9f14cdc34fb",
+        "rolling": 15655754817714366209
+      },
+      {
+        "length": 70,
+        "sha256": "2e27ae58853a51929ea24872578b28f03ab1887de5af1523d1b8bef016521581",
+        "lookup_sha256": "2e27ae58853a51929ea24872578b28f03ab1887de5af1523d1b8bef016521581",
+        "rolling": 2658394462897891675
+      }
+    ]
+  },
+  "agricola-1009-diparvel-repsol": {
+    "method": "agricola",
+    "normalized": true,
+    "detail_url": "https://www.bancoagricola.com/com/promociones/promociones_get?segmento=principal",
+    "text_sha256": "774d4f4734bdb7f4f02c390598bc5e34001ed5ad4398e088b976eb6be4f31e7d",
+    "segments": [
+      {
+        "length": 51,
+        "sha256": "ab749156950e37de0353bbc9340d87ff2b29614fd02dacf92c899d959391ee32",
+        "lookup_sha256": "ab749156950e37de0353bbc9340d87ff2b29614fd02dacf92c899d959391ee32",
+        "rolling": 8443078260896032519
+      },
+      {
+        "length": 70,
+        "sha256": "2e27ae58853a51929ea24872578b28f03ab1887de5af1523d1b8bef016521581",
+        "lookup_sha256": "2e27ae58853a51929ea24872578b28f03ab1887de5af1523d1b8bef016521581",
+        "rolling": 2658394462897891675
+      }
+    ]
+  },
+  "agricola-1249-optica-la-joya-black-infinite": {
+    "method": "agricola",
+    "normalized": true,
+    "detail_url": "https://www.bancoagricola.com/com/promociones/promociones_get?segmento=principal",
+    "text_sha256": "7606a5fb39218f7533cb75051c7f082c97d551edcd281e62f4727d60fda0c077",
+    "segments": [
+      {
+        "length": 343,
+        "sha256": "7606a5fb39218f7533cb75051c7f082c97d551edcd281e62f4727d60fda0c077",
+        "lookup_sha256": "7606a5fb39218f7533cb75051c7f082c97d551edcd281e62f4727d60fda0c077",
+        "rolling": 16848314202589698879
+      }
+    ]
+  },
+  "agricola-1249-optica-la-joya-demas": {
+    "method": "agricola",
+    "normalized": true,
+    "detail_url": "https://www.bancoagricola.com/com/promociones/promociones_get?segmento=principal",
+    "text_sha256": "7606a5fb39218f7533cb75051c7f082c97d551edcd281e62f4727d60fda0c077",
+    "segments": [
+      {
+        "length": 343,
+        "sha256": "7606a5fb39218f7533cb75051c7f082c97d551edcd281e62f4727d60fda0c077",
+        "lookup_sha256": "7606a5fb39218f7533cb75051c7f082c97d551edcd281e62f4727d60fda0c077",
+        "rolling": 16848314202589698879
+      }
+    ]
+  },
+  "cuscatlan-cuponera-p03-krisppys": {
+    "method": "pdf",
+    "normalized": true,
+    "text_sha256": "7892d8a56d802ebc8c4f304d51659810f67a7af1eae07e1d19d00755d0c655d2",
+    "segments": [
+      {
+        "length": 106,
+        "sha256": "3f597c8d39168031f0e6a7bea4d95d2d537d1511c620f01e1b5f6e8ecbe1d6d8",
+        "lookup_sha256": "3f597c8d39168031f0e6a7bea4d95d2d537d1511c620f01e1b5f6e8ecbe1d6d8",
+        "rolling": 12099642316211963206
+      },
+      {
+        "length": 55,
+        "sha256": "13c9a8f40e4d61c33ee4b8c33c76ed9f7770475974f302b9a4e2ad538852593e",
+        "lookup_sha256": "13c9a8f40e4d61c33ee4b8c33c76ed9f7770475974f302b9a4e2ad538852593e",
+        "rolling": 1165364458999792032
+      },
+      {
+        "length": 69,
+        "sha256": "7fbe50ee958e66830b105fa707b8c9339234a37b335a36aa4ef4ba2edca50c1a",
+        "lookup_sha256": "7fbe50ee958e66830b105fa707b8c9339234a37b335a36aa4ef4ba2edca50c1a",
+        "rolling": 14334976492412789077
+      }
+    ]
+  },
+  "cuscatlan-cuponera-p04-tacology": {
+    "method": "pdf",
+    "normalized": true,
+    "text_sha256": "ad4e3ba4ff2cec839fa3bbb916eb9a12b78dfb5511a566bc9f23f718e8c77c4e",
+    "segments": [
+      {
+        "length": 55,
+        "sha256": "6c4b2264bc58b171566971612ff60ed25a4702e66de9a02b8d7c8b486a86976f",
+        "lookup_sha256": "6c4b2264bc58b171566971612ff60ed25a4702e66de9a02b8d7c8b486a86976f",
+        "rolling": 14124046892500968994
+      },
+      {
+        "length": 201,
+        "sha256": "e63aec1f5e9a1d1421ea352f620f03526494f46c23c213e911c246593b0bb356",
+        "lookup_sha256": "e63aec1f5e9a1d1421ea352f620f03526494f46c23c213e911c246593b0bb356",
+        "rolling": 7636795885616694548
+      }
+    ]
+  },
+  "cuscatlan-cuponera-p05-olive-garden": {
+    "method": "pdf",
+    "normalized": true,
+    "text_sha256": "5a0811573bb23fee5f3d9b8bf325374db6a23bfa23f22765ca45420eed5be762",
+    "segments": [
+      {
+        "length": 44,
+        "sha256": "b86799b156a5f967ad19c0b470aa4e2b09ec38d8c0bbc3bb93273a6c1b87ab1e",
+        "lookup_sha256": "b86799b156a5f967ad19c0b470aa4e2b09ec38d8c0bbc3bb93273a6c1b87ab1e",
+        "rolling": 11066424121449112845
+      },
+      {
+        "length": 74,
+        "sha256": "7b3e24513e5c656d30f799b898db4f0f07369f8aee72be942076ee100658b806",
+        "lookup_sha256": "7b3e24513e5c656d30f799b898db4f0f07369f8aee72be942076ee100658b806",
+        "rolling": 2481495737427426196
+      },
+      {
+        "length": 45,
+        "sha256": "e4a62c0a8cac810cf884a9a2567be8944fbd89c5a1b49957af73129a1cef8a6d",
+        "lookup_sha256": "e4a62c0a8cac810cf884a9a2567be8944fbd89c5a1b49957af73129a1cef8a6d",
+        "rolling": 8798361826444838800
+      }
+    ]
+  },
+  "cuscatlan-cuponera-p06-papa-johns": {
+    "method": "pdf",
+    "normalized": true,
+    "text_sha256": "83b3a57cf8950a013f04cf493d3d6baf097eb1880a60989bb5ec83d941439634",
+    "segments": [
+      {
+        "length": 74,
+        "sha256": "d19c9e236c16d210209b5c9ae3d86c259d85873e6bfdb385f2e6330688d3852f",
+        "lookup_sha256": "d19c9e236c16d210209b5c9ae3d86c259d85873e6bfdb385f2e6330688d3852f",
+        "rolling": 8314639646950281709
+      },
+      {
+        "length": 199,
+        "sha256": "3134beca7413c640f3cfb25e36ffa26368a2cbfc56fab9c2210a028455397448",
+        "lookup_sha256": "3134beca7413c640f3cfb25e36ffa26368a2cbfc56fab9c2210a028455397448",
+        "rolling": 17584818420569530801
+      }
+    ]
+  },
+  "cuscatlan-cuponera-p07-sal-y-pimienta": {
+    "method": "pdf",
+    "normalized": true,
+    "text_sha256": "47bc435f0f236b6093aef50aba8363796111ccf9e09c2f79294118b0f8bbce35",
+    "segments": [
+      {
+        "length": 54,
+        "sha256": "afeb391a29d326ba0d68ae50e2534735e1ca6cefbca14882dfefc10112047e61",
+        "lookup_sha256": "afeb391a29d326ba0d68ae50e2534735e1ca6cefbca14882dfefc10112047e61",
+        "rolling": 6795499704812380786
+      },
+      {
+        "length": 136,
+        "sha256": "cf5e287076d7e7085f971207e84e358631d6df73bca995180f2f8b884601626f",
+        "lookup_sha256": "cf5e287076d7e7085f971207e84e358631d6df73bca995180f2f8b884601626f",
+        "rolling": 8483298729416728330
+      },
+      {
+        "length": 31,
+        "sha256": "54ca40d2cbdcc74b6e1f821df9f28407db14aa65da4669b75c3aaf576c50e7ca",
+        "lookup_sha256": "54ca40d2cbdcc74b6e1f821df9f28407db14aa65da4669b75c3aaf576c50e7ca",
+        "rolling": 4346392969998758887
+      }
+    ]
+  },
+  "cuscatlan-cuponera-p08-cilantro": {
+    "method": "pdf",
+    "normalized": true,
+    "text_sha256": "1a04a6bd7aaef2f44f6e7f16a844997c104a819d0059e4c22902f6b5f33e973b",
+    "segments": [
+      {
+        "length": 29,
+        "sha256": "3c64b4a1f3a24fdc1677b678600ba266b99be298c6f8b92f93e16e8680a93f87",
+        "lookup_sha256": "3c64b4a1f3a24fdc1677b678600ba266b99be298c6f8b92f93e16e8680a93f87",
+        "rolling": 12633514473415481076
+      },
+      {
+        "length": 40,
+        "sha256": "485970da94a79ba0ece66260fd1ff6d463d01797ca4824e7f557f8d9f8ac5479",
+        "lookup_sha256": "485970da94a79ba0ece66260fd1ff6d463d01797ca4824e7f557f8d9f8ac5479",
+        "rolling": 7133552240715463521
+      },
+      {
+        "length": 174,
+        "sha256": "960f1ed793cda3a69e16e72d0a69b2318de8624fabd299be43d4f7ceec1d41ab",
+        "lookup_sha256": "960f1ed793cda3a69e16e72d0a69b2318de8624fabd299be43d4f7ceec1d41ab",
+        "rolling": 14779394951484369775
+      }
+    ]
+  },
+  "cuscatlan-cuponera-p09-la-pampa": {
+    "method": "pdf",
+    "normalized": true,
+    "text_sha256": "f4ad4618d0f1a19c558a10ef3c66b6f38c3290adec9bf42e305c49b7fc71999c",
+    "segments": [
+      {
+        "length": 54,
+        "sha256": "afeb391a29d326ba0d68ae50e2534735e1ca6cefbca14882dfefc10112047e61",
+        "lookup_sha256": "afeb391a29d326ba0d68ae50e2534735e1ca6cefbca14882dfefc10112047e61",
+        "rolling": 6795499704812380786
+      },
+      {
+        "length": 151,
+        "sha256": "c1b09bd520362a4ce1d684809dc3da6dd35ddadbd71da4c9936a26df5bfca3d3",
+        "lookup_sha256": "c1b09bd520362a4ce1d684809dc3da6dd35ddadbd71da4c9936a26df5bfca3d3",
+        "rolling": 12648739622980965893
+      }
+    ]
+  },
+  "cuscatlan-cuponera-p10-super-marino": {
+    "method": "pdf",
+    "normalized": true,
+    "text_sha256": "d4c081fcd3261be7df000fdcf108f93c0ba153b6e2fe020aeb057c2118fd8464",
+    "segments": [
+      {
+        "length": 62,
+        "sha256": "5968281335464e8b1c935790e8e6a8526c8d5eee1fb7badf195e9557be389ea9",
+        "lookup_sha256": "5968281335464e8b1c935790e8e6a8526c8d5eee1fb7badf195e9557be389ea9",
+        "rolling": 15518797261387490857
+      },
+      {
+        "length": 114,
+        "sha256": "8dd7559919debcf75c485420c2f2bdc80d3ac1caf72567863cab22c80956be41",
+        "lookup_sha256": "8dd7559919debcf75c485420c2f2bdc80d3ac1caf72567863cab22c80956be41",
+        "rolling": 15014202212155269246
+      },
+      {
+        "length": 71,
+        "sha256": "5ebe833384a9c12159de1001dbb8fc47f8f818ee00b1098001df33899f36788f",
+        "lookup_sha256": "5ebe833384a9c12159de1001dbb8fc47f8f818ee00b1098001df33899f36788f",
+        "rolling": 1234529334425125494
+      }
+    ]
+  },
+  "cuscatlan-cuponera-p11-soho": {
+    "method": "pdf",
+    "normalized": true,
+    "text_sha256": "5a0811573bb23fee5f3d9b8bf325374db6a23bfa23f22765ca45420eed5be762",
+    "segments": [
+      {
+        "length": 44,
+        "sha256": "b86799b156a5f967ad19c0b470aa4e2b09ec38d8c0bbc3bb93273a6c1b87ab1e",
+        "lookup_sha256": "b86799b156a5f967ad19c0b470aa4e2b09ec38d8c0bbc3bb93273a6c1b87ab1e",
+        "rolling": 11066424121449112845
+      },
+      {
+        "length": 74,
+        "sha256": "7b3e24513e5c656d30f799b898db4f0f07369f8aee72be942076ee100658b806",
+        "lookup_sha256": "7b3e24513e5c656d30f799b898db4f0f07369f8aee72be942076ee100658b806",
+        "rolling": 2481495737427426196
+      },
+      {
+        "length": 45,
+        "sha256": "e4a62c0a8cac810cf884a9a2567be8944fbd89c5a1b49957af73129a1cef8a6d",
+        "lookup_sha256": "e4a62c0a8cac810cf884a9a2567be8944fbd89c5a1b49957af73129a1cef8a6d",
+        "rolling": 8798361826444838800
+      }
+    ]
+  },
+  "cuscatlan-cuponera-p12-ribs-and-bones": {
+    "method": "pdf",
+    "normalized": true,
+    "text_sha256": "847c526e5a642b4cc985d819ea6ec15123c9f05a20042e65e9a239b54741b771",
+    "segments": [
+      {
+        "length": 44,
+        "sha256": "b86799b156a5f967ad19c0b470aa4e2b09ec38d8c0bbc3bb93273a6c1b87ab1e",
+        "lookup_sha256": "b86799b156a5f967ad19c0b470aa4e2b09ec38d8c0bbc3bb93273a6c1b87ab1e",
+        "rolling": 11066424121449112845
+      },
+      {
+        "length": 74,
+        "sha256": "7b3e24513e5c656d30f799b898db4f0f07369f8aee72be942076ee100658b806",
+        "lookup_sha256": "7b3e24513e5c656d30f799b898db4f0f07369f8aee72be942076ee100658b806",
+        "rolling": 2481495737427426196
+      },
+      {
+        "length": 32,
+        "sha256": "6e9454fc1995f5aeb447d639a1294966ffe5f1b400095a0c00fb11b4a1a35c7d",
+        "lookup_sha256": "6e9454fc1995f5aeb447d639a1294966ffe5f1b400095a0c00fb11b4a1a35c7d",
+        "rolling": 7605542827002573004
+      }
+    ]
+  },
+  "cuscatlan-cuponera-p13-wings": {
+    "method": "pdf",
+    "normalized": true,
+    "text_sha256": "a5952afcbef08ebf5a7294025e64a7430728ac00c989c431e688cee10aeab72f",
+    "segments": [
+      {
+        "length": 44,
+        "sha256": "b86799b156a5f967ad19c0b470aa4e2b09ec38d8c0bbc3bb93273a6c1b87ab1e",
+        "lookup_sha256": "b86799b156a5f967ad19c0b470aa4e2b09ec38d8c0bbc3bb93273a6c1b87ab1e",
+        "rolling": 11066424121449112845
+      },
+      {
+        "length": 74,
+        "sha256": "7b3e24513e5c656d30f799b898db4f0f07369f8aee72be942076ee100658b806",
+        "lookup_sha256": "7b3e24513e5c656d30f799b898db4f0f07369f8aee72be942076ee100658b806",
+        "rolling": 2481495737427426196
+      },
+      {
+        "length": 25,
+        "sha256": "47df283c25cc5147fe498db153ed0afafb4d8aa04a1cd25a8f6bcb1f1a52d81c",
+        "lookup_sha256": "47df283c25cc5147fe498db153ed0afafb4d8aa04a1cd25a8f6bcb1f1a52d81c",
+        "rolling": 2417549067143742947
+      }
+    ]
+  },
+  "cuscatlan-cuponera-p14-benihana": {
+    "method": "pdf",
+    "normalized": true,
+    "text_sha256": "6a0632f7518be76c842415d9fd1900e03af4fa7a6fa2a4f3560a7f4b029829fd",
+    "segments": [
+      {
+        "length": 44,
+        "sha256": "b86799b156a5f967ad19c0b470aa4e2b09ec38d8c0bbc3bb93273a6c1b87ab1e",
+        "lookup_sha256": "b86799b156a5f967ad19c0b470aa4e2b09ec38d8c0bbc3bb93273a6c1b87ab1e",
+        "rolling": 11066424121449112845
+      },
+      {
+        "length": 74,
+        "sha256": "7b3e24513e5c656d30f799b898db4f0f07369f8aee72be942076ee100658b806",
+        "lookup_sha256": "7b3e24513e5c656d30f799b898db4f0f07369f8aee72be942076ee100658b806",
+        "rolling": 2481495737427426196
+      },
+      {
+        "length": 28,
+        "sha256": "b7cf97783f2decc45fc75f5014155f1f3de15970fa0c3bd5b3792daa3ab0bae7",
+        "lookup_sha256": "b7cf97783f2decc45fc75f5014155f1f3de15970fa0c3bd5b3792daa3ab0bae7",
+        "rolling": 2396950155370525643
+      }
+    ]
+  },
+  "cuscatlan-cuponera-p15-coffee-cup": {
+    "method": "pdf",
+    "normalized": true,
+    "text_sha256": "77780394c6786c1700e7494e13042ec83bfbe067a8af78b919c10bee2288f60c",
+    "segments": [
+      {
+        "length": 73,
+        "sha256": "f0115353e79c387d9404780ac07edaccefaaa1175f1e614678c0e8ed7f750b0a",
+        "lookup_sha256": "f0115353e79c387d9404780ac07edaccefaaa1175f1e614678c0e8ed7f750b0a",
+        "rolling": 8990335727337194515
+      },
+      {
+        "length": 236,
+        "sha256": "e09c0459d6df90a6f701dccefd5f1bf255195c36ea16b0c93b87733f65acb273",
+        "lookup_sha256": "e09c0459d6df90a6f701dccefd5f1bf255195c36ea16b0c93b87733f65acb273",
+        "rolling": 6602742250048566535
+      }
+    ]
+  },
+  "cuscatlan-cuponera-p16-la-burrata": {
+    "method": "pdf",
+    "normalized": true,
+    "text_sha256": "d99501a4f92f906ac8b19c9d9359383b41f908dc89a49ea520eca4d77a316018",
+    "segments": [
+      {
+        "length": 55,
+        "sha256": "b64c28b7af7b593d350b33b3bd7e571368328fd42ebe1fe080aa7d5079019283",
+        "lookup_sha256": "b64c28b7af7b593d350b33b3bd7e571368328fd42ebe1fe080aa7d5079019283",
+        "rolling": 211325007524626592
+      },
+      {
+        "length": 156,
+        "sha256": "57dadd1052f1e936d16128387f0aa80f91808c414566a0faa0219fbc1b88ecb3",
+        "lookup_sha256": "57dadd1052f1e936d16128387f0aa80f91808c414566a0faa0219fbc1b88ecb3",
+        "rolling": 8690271239964416279
+      }
+    ]
+  },
+  "cuscatlan-cuponera-p17-bennigans": {
+    "method": "pdf",
+    "normalized": true,
+    "text_sha256": "75a910d1f8ae1958a7c9077a76493bd787e5635f329d2ef2cbd25f7d1ca8303a",
+    "segments": [
+      {
+        "length": 44,
+        "sha256": "b86799b156a5f967ad19c0b470aa4e2b09ec38d8c0bbc3bb93273a6c1b87ab1e",
+        "lookup_sha256": "b86799b156a5f967ad19c0b470aa4e2b09ec38d8c0bbc3bb93273a6c1b87ab1e",
+        "rolling": 11066424121449112845
+      },
+      {
+        "length": 74,
+        "sha256": "7b3e24513e5c656d30f799b898db4f0f07369f8aee72be942076ee100658b806",
+        "lookup_sha256": "7b3e24513e5c656d30f799b898db4f0f07369f8aee72be942076ee100658b806",
+        "rolling": 2481495737427426196
+      },
+      {
+        "length": 30,
+        "sha256": "699e7ab849da97f651203a9e52c56fc747a7a1867ec705057420434c5398108c",
+        "lookup_sha256": "699e7ab849da97f651203a9e52c56fc747a7a1867ec705057420434c5398108c",
+        "rolling": 18104633964994009777
+      }
+    ]
+  },
+  "cuscatlan-cuponera-p18-los-ranchos": {
+    "method": "pdf",
+    "normalized": true,
+    "text_sha256": "88220b5143762f63946c27e882da5416341f6ac8276d703510d6e00034546711",
+    "segments": [
+      {
+        "length": 49,
+        "sha256": "f0ef336e928ba18e17635f66b1d8a85dd7aa85ded9bb9a70b00d1d90461b9fb9",
+        "lookup_sha256": "f0ef336e928ba18e17635f66b1d8a85dd7aa85ded9bb9a70b00d1d90461b9fb9",
+        "rolling": 5481901859397640190
+      },
+      {
+        "length": 303,
+        "sha256": "4e36de10e65140c4a6dda54fdad2eb1ce3ac0ce7e9563d45a36f71a426cb25e6",
+        "lookup_sha256": "4e36de10e65140c4a6dda54fdad2eb1ce3ac0ce7e9563d45a36f71a426cb25e6",
+        "rolling": 6682553679850941555
+      }
+    ]
+  },
+  "cuscatlan-cuponera-p21-tony-romas": {
+    "method": "pdf",
+    "normalized": true,
+    "text_sha256": "0aa3127a4df99ff3d9ad6b1f2bdbde330ea764816f61219052a766266c11d6a2",
+    "segments": [
+      {
+        "length": 44,
+        "sha256": "b86799b156a5f967ad19c0b470aa4e2b09ec38d8c0bbc3bb93273a6c1b87ab1e",
+        "lookup_sha256": "b86799b156a5f967ad19c0b470aa4e2b09ec38d8c0bbc3bb93273a6c1b87ab1e",
+        "rolling": 11066424121449112845
+      },
+      {
+        "length": 74,
+        "sha256": "7b3e24513e5c656d30f799b898db4f0f07369f8aee72be942076ee100658b806",
+        "lookup_sha256": "7b3e24513e5c656d30f799b898db4f0f07369f8aee72be942076ee100658b806",
+        "rolling": 2481495737427426196
+      },
+      {
+        "length": 31,
+        "sha256": "25101e05b7c3a479a8188c45d8a755c0c86bba557e335f67e01605fc23ec6d5f",
+        "lookup_sha256": "25101e05b7c3a479a8188c45d8a755c0c86bba557e335f67e01605fc23ec6d5f",
+        "rolling": 12160843970987190898
+      }
+    ]
+  },
+  "cuscatlan-cuponera-p22-april-store": {
+    "method": "pdf",
+    "normalized": true,
+    "text_sha256": "21050326a45e796e5a7d64ec3b4c05aa1ff53b6aac45b4c3cbac539e92caaea7",
+    "segments": [
+      {
+        "length": 87,
+        "sha256": "38c4d5d5aa0e79d702080297465ff40ba476d75688e315c770c625389ea1ffa3",
+        "lookup_sha256": "38c4d5d5aa0e79d702080297465ff40ba476d75688e315c770c625389ea1ffa3",
+        "rolling": 10778638444505934518
+      },
+      {
+        "length": 151,
+        "sha256": "c28d2d6f7cb2a7a49cfe83c46d09904bb76f9046e7000f93b20f95b23c4ac746",
+        "lookup_sha256": "c28d2d6f7cb2a7a49cfe83c46d09904bb76f9046e7000f93b20f95b23c4ac746",
+        "rolling": 8502535632915619755
+      }
+    ]
+  },
+  "cuscatlan-cuponera-p23-payless": {
+    "method": "pdf",
+    "normalized": true,
+    "text_sha256": "1e9603364c66c47e7922c1b5779990d77a171aae8a4c68b9aecccacd5b110bb4",
+    "segments": [
+      {
+        "length": 29,
+        "sha256": "0226f1d65643da305f953dbfbc450872533c4e01d4ecaa290af6d068ad8dd609",
+        "lookup_sha256": "0226f1d65643da305f953dbfbc450872533c4e01d4ecaa290af6d068ad8dd609",
+        "rolling": 12160259872478247717
+      },
+      {
+        "length": 21,
+        "sha256": "957ae1aed5cffc74ddd87fbd3a808335a97b76abe00e55b874b78d479b491485",
+        "lookup_sha256": "957ae1aed5cffc74ddd87fbd3a808335a97b76abe00e55b874b78d479b491485",
+        "rolling": 13521580904808407197
+      },
+      {
+        "length": 134,
+        "sha256": "9deabb64a7fcb849ed20c0112acc8947cbbe46cb9ebafa29c801dae5163e8d26",
+        "lookup_sha256": "9deabb64a7fcb849ed20c0112acc8947cbbe46cb9ebafa29c801dae5163e8d26",
+        "rolling": 901047813538775246
+      }
+    ]
+  },
+  "cuscatlan-cuponera-p24-luho": {
+    "method": "pdf",
+    "normalized": true,
+    "text_sha256": "1b30acf6c8a3eca1eeff9fc47c8b8503aaf39128634a03a638a368ddc95a75c1",
+    "segments": [
+      {
+        "length": 29,
+        "sha256": "3c64b4a1f3a24fdc1677b678600ba266b99be298c6f8b92f93e16e8680a93f87",
+        "lookup_sha256": "3c64b4a1f3a24fdc1677b678600ba266b99be298c6f8b92f93e16e8680a93f87",
+        "rolling": 12633514473415481076
+      },
+      {
+        "length": 179,
+        "sha256": "3eeb2012892ef182dfc6cb25f35fe1f7fd7348c2f1f152cc41bddcb379daded6",
+        "lookup_sha256": "3eeb2012892ef182dfc6cb25f35fe1f7fd7348c2f1f152cc41bddcb379daded6",
+        "rolling": 11140819147603378568
+      }
+    ]
+  },
+  "cuscatlan-cuponera-p25-dilipic-10": {
+    "method": "pdf",
+    "normalized": true,
+    "text_sha256": "16255e3a3514f99f509a1658f1dd10c17409bedd7b3dbfcabc8e216a6edb437b",
+    "segments": [
+      {
+        "length": 136,
+        "sha256": "4328eea627830f539b57d921ace4fcb29dc0aac30fcd614c68360d1ad3bd5373",
+        "lookup_sha256": "4328eea627830f539b57d921ace4fcb29dc0aac30fcd614c68360d1ad3bd5373",
+        "rolling": 15751507527503180176
+      },
+      {
+        "length": 311,
+        "sha256": "ebd9dd1a83ffa2f145c2910af83dd9e090ea7ad3950cb69f59da363e36ff098e",
+        "lookup_sha256": "ebd9dd1a83ffa2f145c2910af83dd9e090ea7ad3950cb69f59da363e36ff098e",
+        "rolling": 14820900214820588054
+      }
+    ]
+  },
+  "cuscatlan-cuponera-p25-dilipic-20": {
+    "method": "pdf",
+    "normalized": true,
+    "text_sha256": "16255e3a3514f99f509a1658f1dd10c17409bedd7b3dbfcabc8e216a6edb437b",
+    "segments": [
+      {
+        "length": 136,
+        "sha256": "4328eea627830f539b57d921ace4fcb29dc0aac30fcd614c68360d1ad3bd5373",
+        "lookup_sha256": "4328eea627830f539b57d921ace4fcb29dc0aac30fcd614c68360d1ad3bd5373",
+        "rolling": 15751507527503180176
+      },
+      {
+        "length": 311,
+        "sha256": "ebd9dd1a83ffa2f145c2910af83dd9e090ea7ad3950cb69f59da363e36ff098e",
+        "lookup_sha256": "ebd9dd1a83ffa2f145c2910af83dd9e090ea7ad3950cb69f59da363e36ff098e",
+        "rolling": 14820900214820588054
+      }
+    ]
+  },
+  "cuscatlan-cuponera-p26-lili-pink": {
+    "method": "pdf",
+    "normalized": true,
+    "text_sha256": "9a677a58195b89ddb5a24781cca701e93bbe5c79fc17da209296695ecc40fab3",
+    "segments": [
+      {
+        "length": 59,
+        "sha256": "e28664b2e16c1bceae57e7e600a2b2f94f2d9303b0a7968841ba150275353903",
+        "lookup_sha256": "e28664b2e16c1bceae57e7e600a2b2f94f2d9303b0a7968841ba150275353903",
+        "rolling": 10290750269877920673
+      },
+      {
+        "length": 127,
+        "sha256": "1448dbf7011f89f0e5e7e1591b5b8445566dcdc730285c95be43b85db56a1931",
+        "lookup_sha256": "1448dbf7011f89f0e5e7e1591b5b8445566dcdc730285c95be43b85db56a1931",
+        "rolling": 17426802670329760002
+      },
+      {
+        "length": 32,
+        "sha256": "6f7ae888abec80b7083b5e1e9069bf75ea086c266502253805eddf81147201e7",
+        "lookup_sha256": "6f7ae888abec80b7083b5e1e9069bf75ea086c266502253805eddf81147201e7",
+        "rolling": 17696714097810857804
+      }
+    ]
+  },
+  "cuscatlan-cuponera-p29-bnatural-15": {
+    "method": "pdf",
+    "normalized": true,
+    "text_sha256": "6c08327c7a529f645e9cac849c32a92ed1881f0fb542a4d4976eb0b07bb0aef4",
+    "segments": [
+      {
+        "length": 114,
+        "sha256": "2773b5b8c91982cf071e3953bd2f0e1453dddf305d3a59112937b0a61dfd4dd9",
+        "lookup_sha256": "2773b5b8c91982cf071e3953bd2f0e1453dddf305d3a59112937b0a61dfd4dd9",
+        "rolling": 7621766683385413595
+      },
+      {
+        "length": 241,
+        "sha256": "fae8dc20dc6bb625ab05f034e0e13341799c55541d4ff5a1b39a59414a1dae03",
+        "lookup_sha256": "fae8dc20dc6bb625ab05f034e0e13341799c55541d4ff5a1b39a59414a1dae03",
+        "rolling": 8674605297444371797
+      },
+      {
+        "length": 33,
+        "sha256": "0c09785708b691ffed13c6c37d3b5a5d7be4c5d2cc358bac1d3040b3a6ba58df",
+        "lookup_sha256": "0c09785708b691ffed13c6c37d3b5a5d7be4c5d2cc358bac1d3040b3a6ba58df",
+        "rolling": 9769991135007702354
+      }
+    ]
+  },
+  "cuscatlan-cuponera-p29-bnatural-20": {
+    "method": "pdf",
+    "normalized": true,
+    "text_sha256": "6c08327c7a529f645e9cac849c32a92ed1881f0fb542a4d4976eb0b07bb0aef4",
+    "segments": [
+      {
+        "length": 114,
+        "sha256": "2773b5b8c91982cf071e3953bd2f0e1453dddf305d3a59112937b0a61dfd4dd9",
+        "lookup_sha256": "2773b5b8c91982cf071e3953bd2f0e1453dddf305d3a59112937b0a61dfd4dd9",
+        "rolling": 7621766683385413595
+      },
+      {
+        "length": 241,
+        "sha256": "fae8dc20dc6bb625ab05f034e0e13341799c55541d4ff5a1b39a59414a1dae03",
+        "lookup_sha256": "fae8dc20dc6bb625ab05f034e0e13341799c55541d4ff5a1b39a59414a1dae03",
+        "rolling": 8674605297444371797
+      },
+      {
+        "length": 33,
+        "sha256": "0c09785708b691ffed13c6c37d3b5a5d7be4c5d2cc358bac1d3040b3a6ba58df",
+        "lookup_sha256": "0c09785708b691ffed13c6c37d3b5a5d7be4c5d2cc358bac1d3040b3a6ba58df",
+        "rolling": 9769991135007702354
+      }
+    ]
+  },
+  "cuscatlan-cuponera-p30-petite": {
+    "method": "pdf",
+    "normalized": true,
+    "text_sha256": "79ed65f6b33808cbe13d9cdc6fd6f28d77954f2579124950a0ad68f41d6d217a",
+    "segments": [
+      {
+        "length": 29,
+        "sha256": "6eef311b59e74f6360f7ede1986bac9b969e57c0e26c14d3c49b4d5bcfc21558",
+        "lookup_sha256": "6eef311b59e74f6360f7ede1986bac9b969e57c0e26c14d3c49b4d5bcfc21558",
+        "rolling": 2288037217971641179
+      },
+      {
+        "length": 52,
+        "sha256": "2831e10b5a63d713e588bc6b7ec77858c8589a87a42d3250e78d52f824b681ac",
+        "lookup_sha256": "2831e10b5a63d713e588bc6b7ec77858c8589a87a42d3250e78d52f824b681ac",
+        "rolling": 2826049081660405877
+      },
+      {
+        "length": 112,
+        "sha256": "b1279f731ca54aa16064a2a486eefc9cb68cf8b3bf5c32761a08d3dfceec6d5e",
+        "lookup_sha256": "b1279f731ca54aa16064a2a486eefc9cb68cf8b3bf5c32761a08d3dfceec6d5e",
+        "rolling": 14656529697752316803
+      }
+    ]
+  },
+  "cuscatlan-cuponera-p32-body-impact-matricula": {
+    "method": "pdf",
+    "normalized": true,
+    "text_sha256": "196a7c0fd8cf86d8cbc6503ae5d04b2236a7f4c8d9368150f654a6eb703f7a66",
+    "segments": [
+      {
+        "length": 131,
+        "sha256": "170e581a8cafac161640c4fae77f6700f82629d0adefc728fa230c2c3c24f0a9",
+        "lookup_sha256": "170e581a8cafac161640c4fae77f6700f82629d0adefc728fa230c2c3c24f0a9",
+        "rolling": 2019368139703213711
+      },
+      {
+        "length": 114,
+        "sha256": "737f90b77699634543ccd497bfbf306a535ab3b26c759d08d9a8c06b32493db5",
+        "lookup_sha256": "737f90b77699634543ccd497bfbf306a535ab3b26c759d08d9a8c06b32493db5",
+        "rolling": 13047337993101509933
+      }
+    ]
+  },
+  "cuscatlan-cuponera-p32-body-impact-max": {
+    "method": "pdf",
+    "normalized": true,
+    "text_sha256": "196a7c0fd8cf86d8cbc6503ae5d04b2236a7f4c8d9368150f654a6eb703f7a66",
+    "segments": [
+      {
+        "length": 131,
+        "sha256": "170e581a8cafac161640c4fae77f6700f82629d0adefc728fa230c2c3c24f0a9",
+        "lookup_sha256": "170e581a8cafac161640c4fae77f6700f82629d0adefc728fa230c2c3c24f0a9",
+        "rolling": 2019368139703213711
+      },
+      {
+        "length": 114,
+        "sha256": "737f90b77699634543ccd497bfbf306a535ab3b26c759d08d9a8c06b32493db5",
+        "lookup_sha256": "737f90b77699634543ccd497bfbf306a535ab3b26c759d08d9a8c06b32493db5",
+        "rolling": 13047337993101509933
+      }
+    ]
+  },
+  "cuscatlan-cuponera-p32-body-impact-start": {
+    "method": "pdf",
+    "normalized": true,
+    "text_sha256": "196a7c0fd8cf86d8cbc6503ae5d04b2236a7f4c8d9368150f654a6eb703f7a66",
+    "segments": [
+      {
+        "length": 131,
+        "sha256": "170e581a8cafac161640c4fae77f6700f82629d0adefc728fa230c2c3c24f0a9",
+        "lookup_sha256": "170e581a8cafac161640c4fae77f6700f82629d0adefc728fa230c2c3c24f0a9",
+        "rolling": 2019368139703213711
+      },
+      {
+        "length": 114,
+        "sha256": "737f90b77699634543ccd497bfbf306a535ab3b26c759d08d9a8c06b32493db5",
+        "lookup_sha256": "737f90b77699634543ccd497bfbf306a535ab3b26c759d08d9a8c06b32493db5",
+        "rolling": 13047337993101509933
+      }
+    ]
+  },
+  "cuscatlan-cuponera-p33-revolution-pilates": {
+    "method": "pdf",
+    "normalized": true,
+    "text_sha256": "a8b54018ec0595530f7c20aa565a887f35e3e75b7642be31179ca6674adb2c6a",
+    "segments": [
+      {
+        "length": 90,
+        "sha256": "80e56f4ea23f07deb3e7857f84eb7bfbf390abcef2451ec06b4e51cd9b6a1571",
+        "lookup_sha256": "80e56f4ea23f07deb3e7857f84eb7bfbf390abcef2451ec06b4e51cd9b6a1571",
+        "rolling": 10929073503837677801
+      },
+      {
+        "length": 115,
+        "sha256": "2f30ffb8d53f08c618d1135307befdeb8acf51ab6b1bc40d2c4163c964e99ad7",
+        "lookup_sha256": "2f30ffb8d53f08c618d1135307befdeb8acf51ab6b1bc40d2c4163c964e99ad7",
+        "rolling": 14850166817949317832
+      }
+    ]
+  },
+  "cuscatlan-cuponera-p37-tupreciosv": {
+    "method": "pdf",
+    "normalized": true,
+    "text_sha256": "e6cb5c8234eacdb4c8c8d94fb9ef9d3559d35c804d5a8bdc8d327f52e369a8fd",
+    "segments": [
+      {
+        "length": 69,
+        "sha256": "79309ba7ae6856643701a7acebfbb797cdd59eebc8fd2aea51ceee9ece50c2b3",
+        "lookup_sha256": "79309ba7ae6856643701a7acebfbb797cdd59eebc8fd2aea51ceee9ece50c2b3",
+        "rolling": 17039185962181959928
+      },
+      {
+        "length": 188,
+        "sha256": "d695caf611549354d1c1b9eef815a23f97643792b7ceb2b6389ddd54abe974f7",
+        "lookup_sha256": "d695caf611549354d1c1b9eef815a23f97643792b7ceb2b6389ddd54abe974f7",
+        "rolling": 607584068775512140
+      }
+    ]
+  },
+  "cuscatlan-cuponera-p38-1961-hotel": {
+    "method": "pdf",
+    "normalized": true,
+    "text_sha256": "03a64799dc69ab318445bab93b28eeb48d7e949ef8b3cd23fcbb8b5dc8eb56dc",
+    "segments": [
+      {
+        "length": 113,
+        "sha256": "3c89fcc58ca0bcb96edfadd17bf7854277e4034b06663f9ab41c0db99c153e83",
+        "lookup_sha256": "3c89fcc58ca0bcb96edfadd17bf7854277e4034b06663f9ab41c0db99c153e83",
+        "rolling": 4487790548044123951
+      },
+      {
+        "length": 218,
+        "sha256": "3f3000893d7f2644ce03e8759bdb541861bc237500251c4bfc8e5c4599e233ea",
+        "lookup_sha256": "3f3000893d7f2644ce03e8759bdb541861bc237500251c4bfc8e5c4599e233ea",
+        "rolling": 7757262349609291974
+      }
+    ]
+  },
+  "cuscatlan-cuponera-p38-1961-restaurante": {
+    "method": "pdf",
+    "normalized": true,
+    "text_sha256": "03a64799dc69ab318445bab93b28eeb48d7e949ef8b3cd23fcbb8b5dc8eb56dc",
+    "segments": [
+      {
+        "length": 113,
+        "sha256": "3c89fcc58ca0bcb96edfadd17bf7854277e4034b06663f9ab41c0db99c153e83",
+        "lookup_sha256": "3c89fcc58ca0bcb96edfadd17bf7854277e4034b06663f9ab41c0db99c153e83",
+        "rolling": 4487790548044123951
+      },
+      {
+        "length": 218,
+        "sha256": "3f3000893d7f2644ce03e8759bdb541861bc237500251c4bfc8e5c4599e233ea",
+        "lookup_sha256": "3f3000893d7f2644ce03e8759bdb541861bc237500251c4bfc8e5c4599e233ea",
+        "rolling": 7757262349609291974
+      }
+    ]
+  },
+  "cuscatlan-cuponera-p39-alla-arriba-restaurante": {
+    "method": "pdf",
+    "normalized": true,
+    "text_sha256": "194fe80b759875b8121f90dbf1a4fefc3c900c8f7513197a383560e5b7082bd1",
+    "segments": [
+      {
+        "length": 122,
+        "sha256": "64205b9e42c55c09dde77c86a56566aef371adea244b6e54805dc62dde63de25",
+        "lookup_sha256": "64205b9e42c55c09dde77c86a56566aef371adea244b6e54805dc62dde63de25",
+        "rolling": 17210945070056860410
+      },
+      {
+        "length": 327,
+        "sha256": "b38dfdaaaff0b218aef8b1cf8358ab95822e13630e8896db276dcbf69b92a577",
+        "lookup_sha256": "b38dfdaaaff0b218aef8b1cf8358ab95822e13630e8896db276dcbf69b92a577",
+        "rolling": 4660634722151129996
+      }
+    ]
+  },
+  "cuscatlan-cuponera-p41-koncepto-muebles": {
+    "method": "pdf",
+    "normalized": true,
+    "text_sha256": "3a5be62e4a559cb854a44331eb88596a1b69cd1cdaab8dcef51d2ae5da200f17",
+    "segments": [
+      {
+        "length": 110,
+        "sha256": "5096c0f5a2ea4a20318fd7a0242b32f0d9e748b01d85dffb5b4be5b4a03512c8",
+        "lookup_sha256": "5096c0f5a2ea4a20318fd7a0242b32f0d9e748b01d85dffb5b4be5b4a03512c8",
+        "rolling": 3936856821506355296
+      },
+      {
+        "length": 113,
+        "sha256": "7328f1aae70f49fd23e881a931f463cd69f3d061794a37add49ea7d895700510",
+        "lookup_sha256": "7328f1aae70f49fd23e881a931f463cd69f3d061794a37add49ea7d895700510",
+        "rolling": 6056745918146990964
+      },
+      {
+        "length": 179,
+        "sha256": "1c42d7fd0322fb162642e12fd90906b1ab505bb348aadc2a4f921f657b65cdec",
+        "lookup_sha256": "1c42d7fd0322fb162642e12fd90906b1ab505bb348aadc2a4f921f657b65cdec",
+        "rolling": 15777974551730433328
+      }
+    ]
+  },
+  "cuscatlan-cuponera-p41-koncepto-tienda": {
+    "method": "pdf",
+    "normalized": true,
+    "text_sha256": "3a5be62e4a559cb854a44331eb88596a1b69cd1cdaab8dcef51d2ae5da200f17",
+    "segments": [
+      {
+        "length": 110,
+        "sha256": "5096c0f5a2ea4a20318fd7a0242b32f0d9e748b01d85dffb5b4be5b4a03512c8",
+        "lookup_sha256": "5096c0f5a2ea4a20318fd7a0242b32f0d9e748b01d85dffb5b4be5b4a03512c8",
+        "rolling": 3936856821506355296
+      },
+      {
+        "length": 113,
+        "sha256": "7328f1aae70f49fd23e881a931f463cd69f3d061794a37add49ea7d895700510",
+        "lookup_sha256": "7328f1aae70f49fd23e881a931f463cd69f3d061794a37add49ea7d895700510",
+        "rolling": 6056745918146990964
+      },
+      {
+        "length": 179,
+        "sha256": "1c42d7fd0322fb162642e12fd90906b1ab505bb348aadc2a4f921f657b65cdec",
+        "lookup_sha256": "1c42d7fd0322fb162642e12fd90906b1ab505bb348aadc2a4f921f657b65cdec",
+        "rolling": 15777974551730433328
+      }
+    ]
+  },
+  "cuscatlan-cuponera-p42-peckes": {
+    "method": "pdf",
+    "normalized": true,
+    "text_sha256": "1e504ec549c30a51fef57a79ac6129ee7fdf8a5e552360f0f04403c33073bb01",
+    "segments": [
+      {
+        "length": 84,
+        "sha256": "9fed3a1520fefe6517269270b772ffb4fdeb1694485726850b4969417c908056",
+        "lookup_sha256": "9fed3a1520fefe6517269270b772ffb4fdeb1694485726850b4969417c908056",
+        "rolling": 15311331260086820814
+      },
+      {
+        "length": 178,
+        "sha256": "44a0fba0b89bb95fb064824466ae9d79ce233a7b29ea35361f6a00751e643e64",
+        "lookup_sha256": "61cf6a50191afbd1ed33ca47056bd1be18c9ec1a1915f99c1d6f7bdb4f5da07f",
+        "rolling": 403300653418547599
+      }
+    ],
+    "restore_text": [
+      {
+        "start": 255,
+        "end": 256,
+        "original": "ª"
+      }
+    ]
+  }
+}

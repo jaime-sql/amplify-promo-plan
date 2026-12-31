@@ -1,0 +1,18 @@
+{
+  "created_at": "2026-12-29T00:58:55-06:00",
+  "model": "gemini-3.5-flash-lite",
+  "provider": "vertex",
+  "prompt": "prompts/v2.txt",
+  "calls": 44,
+  "estimated_input_tokens": 63180,
+  "max_output_tokens": 13200,
+  "pricing_usd_per_million": {
+    "input": 0.3,
+    "output": 2.5
+  },
+  "estimated_upper_usd": 0.051954,
+  "previous_usd": 0.046566,
+  "budget_usd": 5,
+  "assumptions": "UTF-8 bytes / 3 + 50 input tokens per call; 300 output tokens per call; one pass.",
+  "within_budget": true
+}

@@ -1,0 +1,17 @@
+{
+  "frozen_at": "2026-12-29T00:46:03-06:00",
+  "provider": "vertex",
+  "model": "gemini-3.5-flash-lite",
+  "location": "global",
+  "temperature": 0,
+  "max_output_tokens": 300,
+  "thinking_budget": 0,
+  "prompt": "prompts/v2.txt",
+  "prompt_sha256": "174843139c7e1abea68038276fece896247e9086f15f10bb28b3e1a4d4f4eb1e",
+  "baseline_sha256": "6977a35cfdf6d94499def6d40e55329b3f9276739b69a745f0f077e3b4b2036f",
+  "schema_sha256": "8243e86f17dfd8c5126079787432f359cd525b989232439cc2cad5fd66e30b50",
+  "test_sha256": "09ecbc909025c040e720a6da19c058b2ec84469df893c2334a75556d9c262075",
+  "dev_sha256": "96f116921679b5b1ad8c7080c5e463980b35a28ee617dd09e6e3bd3a2b293cdb",
+  "selected_dev_run": "dev-v2",
+  "selection_reason": "v2 improved dev results over v1."
+}
