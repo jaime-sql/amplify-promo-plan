@@ -4,6 +4,7 @@ import { bestDayVerdict, bestDayWeek } from './calculator/bestDay';
 import { calculatePlan } from './calculator/calculate';
 import { normalizeRule } from './data/normalize';
 import { t } from './i18n';
+import { displayItemScope } from './itemScope';
 
 function rule(partial: Partial<PromoRule> & Pick<PromoRule, 'id' | 'percent'>): PromoRule {
   return normalizeRule({
@@ -96,8 +97,12 @@ describe('item scope', () => {
     expect(verdict).not.toContain('$20');
   });
 
-  it('renders the Solo label with the bank scope text unchanged', () => {
-    expect(t('es', 'itemScopeOnly', { scope: 'solo inscripción anual' })).toBe('Solo: solo inscripción anual');
-    expect(t('en', 'itemScopeOnly', { scope: 'solo inscripción anual' })).toBe('Only: solo inscripción anual');
+  it('strips a leading solo from the label and keeps the stored scope verbatim', () => {
+    const stored = 'solo inscripción anual';
+    expect(scoped[0].item_scope).toBe(stored);
+    expect(t('es', 'itemScopeOnly', { scope: displayItemScope(stored) })).toBe('Solo: inscripción anual');
+    expect(t('en', 'itemScopeOnly', { scope: displayItemScope(stored) })).toBe('Only: inscripción anual');
+    expect(displayItemScope('Sólo plan Max')).toBe('plan Max');
+    expect(displayItemScope('plan Start')).toBe('plan Start');
   });
 });

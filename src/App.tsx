@@ -32,6 +32,7 @@ import { t } from './i18n';
 import { useLanguage } from './i18n/language-context';
 import { loadSavedState, saveState } from './storage';
 import { alsoTodayPreview } from './alsoToday';
+import { displayItemScope } from './itemScope';
 import { formatCalendarDate } from './calculator';
 
 const loaded = loadDataset();
@@ -848,7 +849,7 @@ function PurchaseRow({
             <b>{formatDayShort(purchase.date, lang)}</b>
             {purchase.date === today ? ` · ${t(lang, 'today')}` : ''}
             {alternative ? ` · ${t(lang, 'alternative')}` : ''}
-            {purchase.itemScope ? ` · ${t(lang, 'itemScopeOnly', { scope: purchase.itemScope })}` : ''}
+            {purchase.itemScope ? ` · ${t(lang, 'itemScopeOnly', { scope: displayItemScope(purchase.itemScope) })}` : ''}
           </span>
           <span className="cat">
             <span className={`rankdot${purchase.rank === 1 && purchase.savings > 0 ? ' best' : ''}`} title={t(lang, 'rankTitle')}>
@@ -926,7 +927,7 @@ function PurchaseRow({
       {open ? (
         <div className="detail">
           <p className="mer-full">{purchase.merchant}</p>
-          {purchase.itemScope ? <p className="scope-label">{t(lang, 'itemScopeOnly', { scope: purchase.itemScope })}</p> : null}
+          {purchase.itemScope ? <p className="scope-label">{t(lang, 'itemScopeOnly', { scope: displayItemScope(purchase.itemScope) })}</p> : null}
           {rule ? <BestDayGrid rule={rule} amount={purchase.amount} today={today} lang={lang} /> : null}
           <div className="calc fine-block">
             <div className="k">{t(lang, 'finePrint')}</div>
