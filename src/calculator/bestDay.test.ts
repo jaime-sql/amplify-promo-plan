@@ -91,8 +91,8 @@ describe('best day week', () => {
       100,
       '2027-01-18',
     );
-    expect(bestDayVerdict(cells, 'es')).toBe('Pagá el lunes o martes: ahorrás $25. El miércoles: $0.');
-    expect(bestDayVerdict(cells, 'en')).toBe('Pay Monday or Tuesday: save $25. Wednesday: $0.');
+    expect(bestDayVerdict(cells, 'es')).toBe('Pagá el lunes o martes: ahorrás $25.\nEl miércoles: $0.');
+    expect(bestDayVerdict(cells, 'en')).toBe('Pay Monday or Tuesday: save $25.\nWednesday: $0.');
   });
 });
 

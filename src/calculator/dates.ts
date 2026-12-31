@@ -78,12 +78,21 @@ function monthLabel(date: Date, lang: Lang): string {
 
 export function formatDayLong(iso: string, lang: Lang = 'es'): string {
   const date = parseISODate(iso);
+  if (lang === 'en') return `${weekdayLabel(date, lang)}, ${monthLabel(date, lang)} ${date.getDate()}`;
   return `${weekdayLabel(date, lang)} ${date.getDate()} ${monthLabel(date, lang)}`;
 }
 
 export function formatDayShort(iso: string, lang: Lang = 'es'): string {
   const date = parseISODate(iso);
+  if (lang === 'en') return `${weekdayLabel(date, lang).slice(0, 3)}, ${monthLabel(date, lang)} ${date.getDate()}`;
   return `${weekdayLabel(date, lang).slice(0, 3)} ${date.getDate()} ${monthLabel(date, lang)}`;
+}
+
+/** Calendar date without a weekday. es: "22 sep 2026". en: "Sep 22, 2026". */
+export function formatCalendarDate(iso: string, lang: Lang = 'es'): string {
+  const date = parseISODate(iso.slice(0, 10));
+  if (lang === 'en') return `${monthLabel(date, lang)} ${date.getDate()}, ${date.getFullYear()}`;
+  return `${date.getDate()} ${monthLabel(date, lang)} ${date.getFullYear()}`;
 }
 
 export function formatHeroEyebrow(iso: string, lang: Lang = 'es'): string {

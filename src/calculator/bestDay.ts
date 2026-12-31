@@ -88,7 +88,7 @@ export function bestDayVerdict(cells: BestDayCell[], lang: Lang): string {
           amount,
         });
   if (!zero) return lead;
-  return `${lead} ${t(lang, 'bestDayZero', { day: weekdayWord(zero.weekday, lang) })}`;
+  return `${lead}\n${t(lang, 'bestDayZero', { day: weekdayWord(zero.weekday, lang) })}`;
 }
 
 export function bestDayWhy(rule: PromoRule, cells: BestDayCell[], lang: Lang): string {

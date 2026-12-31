@@ -70,6 +70,8 @@ export interface PlanResult {
   purchases: RankedPurchase[];
   totalSavings: number;
   uncappedTotal: number;
+  /** Purchase ids that count toward the weekly total: one best purchase per category. */
+  bestPurchaseIds: string[];
   hero: RankedPurchase | null;
   todayOthers: RankedPurchase[];
   nextPurchase: RankedPurchase | null;

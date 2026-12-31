@@ -31,6 +31,8 @@ import {
 import { t } from './i18n';
 import { useLanguage } from './i18n/language-context';
 import { loadSavedState, saveState } from './storage';
+import { alsoTodayPreview } from './alsoToday';
+import { formatCalendarDate } from './calculator';
 
 const loaded = loadDataset();
 const loadedProducts = loadProducts();
@@ -229,7 +231,7 @@ export default function App() {
           <span className="top-end">
             <span className="country">
               <span className="sv">SV</span>
-              {t('country')}
+              <span className="country-name">{t('country')}</span>
             </span>
             <span className="lang" role="group" aria-label={t('langGroup')}>
               <button type="button" aria-pressed={lang === 'es'} onClick={() => setLang('es')}>
@@ -517,6 +519,7 @@ function PlanSection({
                 example={example}
                 lang={lang}
                 rule={ruleForPurchase(rules, purchase)}
+                alternative={!plan.bestPurchaseIds.includes(purchase.id)}
                 open={openRow === purchase.id}
                 editing={editing === purchase.id}
                 draft={draft}
@@ -556,7 +559,7 @@ function PlanSection({
                           {rule.exclusions.join(' · ')}
                           {lang === 'en' ? ` ${t(lang, 'bankSpanish')}` : ''}
                         </p>
-                        <p className="fine">{t(lang, 'validity', { from: rule.valid_from, to: rule.valid_to })}</p>
+                        <p className="fine">{t(lang, 'validity', { from: formatCalendarDate(rule.valid_from, lang), to: formatCalendarDate(rule.valid_to, lang) })}</p>
                         <p className="fine">
                           {t(lang, 'source')}
                           <a href={rule.source_url} target="_blank" rel="noreferrer">
@@ -571,7 +574,7 @@ function PlanSection({
                             </>
                           ) : null}
                           {' · '}
-                          {rule.retrieved_at}
+                          {formatCalendarDate(rule.retrieved_at, lang)}
                         </p>
                       </div>
                     </div>
@@ -665,6 +668,22 @@ function EmptyPlan({
   );
 }
 
+function AlsoToday({ items, lang }: { items: RankedPurchase[]; lang: 'es' | 'en' }) {
+  const preview = alsoTodayPreview(items);
+  return (
+    <p className="more">
+      {t(lang, 'alsoToday')}
+      {preview.shown.map((item, index) => (
+        <span key={item.merchant}>
+          {index ? '; ' : ''}
+          {t(lang, 'alsoTodayItem', { merchant: item.merchant, amount: plainMoney(item.savings) })}
+        </span>
+      ))}
+      {preview.more ? ` ${t(lang, 'alsoTodayMore', { count: preview.more })}` : '.'}
+    </p>
+  );
+}
+
 function Hero({
   plan,
   today,
@@ -746,17 +765,7 @@ function Hero({
             </div>
           ) : null}
           {plan.todayOthers.length ? (
-            <p className="more">
-              {t(lang, 'alsoToday')}
-              {plan.todayOthers.map((other, index) => (
-                <span key={other.id}>
-                  {index ? '; ' : ''}
-                  {t(lang, 'alsoTodayItem', { category: categoryLabel(other.category, lang).toLowerCase(), product: cardDisplayName(other.product) })}
-                  <b>{plainMoney(other.savings)}</b>
-                </span>
-              ))}
-              .
-            </p>
+            <AlsoToday items={plan.todayOthers} lang={lang} />
           ) : null}
         </div>
       </div>
@@ -767,6 +776,7 @@ function Hero({
 function PurchaseRow({
   purchase,
   rule,
+  alternative,
   today,
   example,
   lang,
@@ -783,6 +793,7 @@ function PurchaseRow({
 }: {
   purchase: RankedPurchase;
   rule: PromoRule | undefined;
+  alternative: boolean;
   today: string;
   example: boolean;
   lang: 'es' | 'en';
@@ -800,7 +811,6 @@ function PurchaseRow({
   const belowMin = purchase.limitingCondition === 'minimum';
   const prior = priorStepLabel(purchase.priorStep, lang);
   const limit = limitCopy(purchase, lang);
-  const dayName = formatDayLong(purchase.date, lang).split(' ')[0];
   const bankNote = lang === 'en' ? ` ${t(lang, 'bankSpanish')}` : '';
 
   return (
@@ -826,11 +836,9 @@ function PurchaseRow({
         />
         <span className="what">
           <span className="daytag">
-            <b>
-              {dayName.slice(0, 3)} {formatDayShort(purchase.date, lang).split(' ')[1]}
-            </b>{' '}
-            {formatDayShort(purchase.date, lang).split(' ').slice(2).join(' ')}
+            <b>{formatDayShort(purchase.date, lang)}</b>
             {purchase.date === today ? ` · ${t(lang, 'today')}` : ''}
+            {alternative ? ` · ${t(lang, 'alternative')}` : ''}
           </span>
           <span className="cat">
             <span className={`rankdot${purchase.rank === 1 && purchase.savings > 0 ? ' best' : ''}`} title={t(lang, 'rankTitle')}>
@@ -936,7 +944,7 @@ function PurchaseRow({
               {example ? t(lang, 'typicalExample') : t(lang, 'typical')}: {plainMoney(purchase.defaultAmount)}
               {t(lang, 'tapAmount')}
             </p>
-            <p className="fine">{t(lang, 'validity', { from: purchase.validFrom, to: purchase.validTo })}</p>
+            <p className="fine">{t(lang, 'validity', { from: formatCalendarDate(purchase.validFrom, lang), to: formatCalendarDate(purchase.validTo, lang) })}</p>
             <p className="fine">
               {t(lang, 'source')}
               <a href={purchase.sourceUrl} target="_blank" rel="noreferrer">
@@ -951,7 +959,7 @@ function PurchaseRow({
                 </>
               ) : null}
               {' · '}
-              {purchase.retrievedAt}
+              {formatCalendarDate(purchase.retrievedAt, lang)}
             </p>
           </div>
           <div className="payline">

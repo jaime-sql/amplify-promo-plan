@@ -3,6 +3,7 @@ export { evaluatePromo, finePrintFor, isDateInRange, isValidWeekday } from './ev
 export { roundCents, percentOf } from './money';
 export {
   addDays,
+  formatCalendarDate,
   formatDayLong,
   formatDayShort,
   formatHeroEyebrow,
