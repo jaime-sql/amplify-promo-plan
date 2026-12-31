@@ -180,3 +180,31 @@ No schema change. When `data/products.json` is absent, the picker adds `Otra tar
 
 Added a hand-rolled ES/EN dictionary and an ES | EN toggle in the header. The default language uses the browser time zone and `navigator.language`. A first-party `lang` cookie stores the choice for one year. Bank fine print, exclusions, and eligibility text stay in Spanish. English mode shows “From the bank, in Spanish.” next to them. No geolocation and no runtime translation.
 
+## 2026-12-31 — Mobile layout, best day to pay, and plain card fronts
+
+The 390px layout wraps the bank chips, keeps the merchant name on the collapsed row, and keeps the amount box at a fixed width. Each expanded promo shows the next 7 real dates, with `$0` on days the promo does not apply. `excluded_dates` zero those dates. `blackout_unparsed` shows `?` and asks the reader to check with the bank. A purchase amount of 0 or less is rejected, and the amount is capped at 100000. Card fronts are the plain template only. `data/promos.json` and `data/products.json` were replaced byte-identical with the verified v3 export.
+
+## Agent Toolkit proof (aws-amplify skill)
+
+```
+$ aws agent-toolkit add-skill --skill-name aws-amplify --region us-east-1
+  aws-amplify is already installed (v3) at /home/box/.agents/skills/aws-amplify. Run "aws agent-toolkit update-skill --skill-name aws-amplify" to update, or remove it first to reinstall.
+  aws-amplify is already installed (v3) at /home/box/.cursor/skills/aws-amplify. Run "aws agent-toolkit update-skill --skill-name aws-amplify" to update, or remove it first to reinstall.
+
+$ aws agent-toolkit list-installed-skills --region us-east-1 (aws-amplify entries)
+{'agent': 'Universal (Codex, Devin, Gemini CLI, OpenCode, Windsurf)', 'name': 'aws-amplify', 'path': '/home/box/.agents/skills/aws-amplify/SKILL.md'}
+{'agent': 'Cursor', 'name': 'aws-amplify', 'path': '/home/box/.cursor/skills/aws-amplify/SKILL.md'}
+
+$ aws agent-toolkit check-skill-updates --all --region us-east-1 (aws-amplify entries)
+{'agent': 'Universal (Codex, Devin, Gemini CLI, OpenCode, Windsurf)', 'name': 'aws-amplify', 'path': '/home/box/.agents/skills/aws-amplify/SKILL.md', 'installedVersion': 'v3', 'latestVersion': 'v3', 'updateAvailable': False}
+{'agent': 'Cursor', 'name': 'aws-amplify', 'path': '/home/box/.cursor/skills/aws-amplify/SKILL.md', 'installedVersion': 'v3', 'latestVersion': 'v3', 'updateAvailable': False}
+
+Installed files:
+/home/box/.agents/skills/aws-amplify  metadata={"version": "v3"}  references=98  installed=2026-12-18 14:32:02 SV
+/home/box/.cursor/skills/aws-amplify  metadata={"version": "v3"}  references=98  installed=2026-12-18 14:32:02 SV
+
+sha256 of SKILL.md:
+14ff3d0279a0b3cd783ef6f13881cd97fbfe05a9ff7fe2bf0679a6974cfff551  /home/box/.agents/skills/aws-amplify/SKILL.md
+14ff3d0279a0b3cd783ef6f13881cd97fbfe05a9ff7fe2bf0679a6974cfff551  /home/box/.cursor/skills/aws-amplify/SKILL.md
+```
+

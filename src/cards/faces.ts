@@ -1,15 +1,10 @@
-import { canonicalProduct, isGenericCreditProduct } from './aliases';
+import { canonicalProduct } from './aliases';
 
-/** Exact product names that may show a verified card front from the v4 handoff. */
-export const VERIFIED_FACES: Record<string, string> = {
-  'Promerica Libre Gold Visa': '/card-faces/promerica-libre-gold-visa.svg',
-  'BAC Visa Clásica': '/card-faces/bac-credomatic-visa-clasica.svg',
-  'Cuscatlán Cash Back Mastercard': '/card-faces/cuscatlan-cashback-mastercard.svg',
-};
+/** No verified card fronts. Every card uses the plain template. */
+export const VERIFIED_FACES: Record<string, string> = {};
 
 export function verifiedFaceSrc(bank: string, product: string): string | null {
-  if (isGenericCreditProduct(product)) return null;
-  return VERIFIED_FACES[canonicalProduct(bank, product)] ?? VERIFIED_FACES[product] ?? null;
+  return VERIFIED_FACES[`${bank}::${product}`] ?? null;
 }
 
 export function shortBank(bank: string): string {
@@ -26,7 +21,7 @@ export function productChipLabel(bank: string, product: string): string {
   for (const prefix of prefixes) {
     if (canonical.startsWith(prefix)) return canonical.slice(prefix.length);
   }
-  return product;
+  return canonical;
 }
 
 export function cardDisplayName(product: string): string {

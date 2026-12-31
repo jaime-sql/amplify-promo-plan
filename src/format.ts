@@ -116,7 +116,7 @@ export function limitCopy(
   if (purchase.limitingCondition === 'cap' && purchase.cap != null) {
     return { text: t(lang, 'limitCap', { amount: plainMoney(purchase.cap) }), kind: 'warn' };
   }
-  if (purchase.limitingCondition === 'wrong_day') {
+  if (purchase.limitingCondition === 'wrong_day' || purchase.limitingCondition === 'excluded') {
     return { text: t(lang, 'limitDay'), kind: 'bad' };
   }
   if (purchase.days.length === 1) {

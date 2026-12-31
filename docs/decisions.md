@@ -50,3 +50,10 @@ Short log of decisions already recorded in [build-journal.md](build-journal.md) 
 - Decision: Add an ES | EN toggle. UI copy comes from a hand-rolled dictionary. The default is Spanish when the browser time zone is in the listed Spanish-speaking zones or `navigator.language` starts with `es`; otherwise English. A first-party `lang` cookie and the manual toggle win over that default.
 - Why: The app copy was Spanish only. The toggle keeps that Spanish text and adds an English dictionary, with no runtime translation and no geolocation.
 - Trade-off: Bank fine print, exclusions, and eligibility text stay in Spanish. English mode shows “From the bank, in Spanish.” next to them. There is no IP geolocation.
+
+## 8. No third-party trademarks in the UI
+
+- Date: 2026-12-31
+- Decision: Show every card with the plain template. Do not ship bank, network, or merchant card-front images. Display names come from `data/products.json`: Cuscatlán Cash Back, BAC Clásica, and Promerica Libre Gold. Older names stay as aliases so a saved card still resolves.
+- Why: The contest rule bars third-party trademarks in the video.
+- Trade-off: The picker no longer shows a photographed or drawn card front. Bank fine print and data aliases can still quote the bank's own wording.

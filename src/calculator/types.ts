@@ -1,6 +1,6 @@
 import type { PriorStep, PriorStepTiming, PromoCap, PromoRule, SelectedCard, TypicalAmounts } from '../../data/schema/promo';
 
-export type LimitingCondition = 'cap' | 'minimum' | 'wrong_day' | 'none';
+export type LimitingCondition = 'cap' | 'minimum' | 'wrong_day' | 'excluded' | 'none';
 
 export interface CalculatorInput {
   rules: PromoRule[];

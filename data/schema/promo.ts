@@ -21,6 +21,13 @@ export interface PromoCap {
   period: CapPeriod;
 }
 
+export interface ExcludedDateRange {
+  /** Inclusive start date, YYYY-MM-DD. */
+  from: string;
+  /** Inclusive end date, YYYY-MM-DD. */
+  to: string;
+}
+
 export interface PromoEligibility {
   /** True only when the bank page says the promo covers every card. */
   all_cards: boolean;
@@ -59,6 +66,10 @@ export interface PromoRule {
   /** `before` or `after` paying. Missing timing uses the step default. */
   prior_step_timing?: PriorStepTiming | null;
   exclusions: string[];
+  /** Inclusive blackout ranges. On these dates savings are $0. Missing means none. */
+  excluded_dates?: ExcludedDateRange[];
+  /** True when the bank text has blackout dates that were not fully parsed. Missing means false. */
+  blackout_unparsed?: boolean;
   source_url: string;
   /** Optional bank page that links to the source. Must be an https URL when present. */
   linked_from_url?: string;

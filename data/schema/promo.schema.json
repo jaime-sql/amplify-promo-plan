@@ -111,6 +111,23 @@
           "type": "array",
           "items": { "type": "string" }
         },
+        "excluded_dates": {
+          "type": "array",
+          "description": "Inclusive blackout ranges. On these dates the calculator and the best-day view show $0.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["from", "to"],
+            "properties": {
+              "from": { "type": "string", "format": "date" },
+              "to": { "type": "string", "format": "date" }
+            }
+          }
+        },
+        "blackout_unparsed": {
+          "type": "boolean",
+          "description": "True when exclusions may hide blackout dates that were not parsed. Missing means false."
+        },
         "source_url": { "type": "string", "minLength": 1 },
         "linked_from_url": {
           "type": "string",

@@ -1,16 +1,22 @@
 import { useEffect, useMemo, useRef, useState, type MutableRefObject } from 'react';
-import type { SelectedCard } from '../data/schema/promo';
+import type { PromoRule, SelectedCard } from '../data/schema/promo';
+import { parsePurchaseAmount } from './amount';
+import { BestDayGrid } from './BestDayGrid';
 import { CardFace } from './cards/CardFace';
+import { bankKey, canonicalProduct, promoAppliesToCard } from './cards/aliases';
 import { buildCatalog } from './cards/catalog';
 import { cardDisplayName, productChipLabel, shortBank } from './cards/faces';
 import {
+  addDays,
   calculatePlan,
   formatDayLong,
   formatDayShort,
   formatHeroEyebrow,
+  parseISODate,
   relativeDayLabel,
   toISODate,
 } from './calculator';
+import { ruleForPurchase } from './calculator/bestDay';
 import type { RankedPurchase } from './calculator';
 import { loadDataset, loadProducts } from './data/loadDataset';
 import {
@@ -34,7 +40,11 @@ function localToday(): string {
 }
 
 function sameCard(a: SelectedCard, b: SelectedCard): boolean {
-  return a.bank === b.bank && a.product === b.product;
+  return a.bank === b.bank && canonicalProduct(a.bank, a.product) === canonicalProduct(b.bank, b.product);
+}
+
+function resolveSavedCard(card: SelectedCard): SelectedCard {
+  return { bank: card.bank, product: canonicalProduct(card.bank, card.product) };
 }
 
 function Money({ value, className }: { value: number; className?: string }) {
@@ -123,12 +133,13 @@ export default function App() {
   const today = localToday();
   const catalog = useMemo(() => buildCatalog(loaded.dataset.promos, loadedProducts), []);
   const saved = useMemo(() => loadSavedState(), []);
-  const [cards, setCards] = useState<SelectedCard[]>(saved.cards);
+  const [cards, setCards] = useState<SelectedCard[]>(() => saved.cards.map(resolveSavedCard));
   const [amounts, setAmounts] = useState(saved.amounts);
   const [openBank, setOpenBank] = useState<string | null>(null);
   const [openRow, setOpenRow] = useState<string | null>(null);
   const [editing, setEditing] = useState<string | null>(null);
   const [draft, setDraft] = useState('');
+  const [amountError, setAmountError] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
@@ -148,11 +159,11 @@ export default function App() {
 
   const liveAmounts = useMemo(() => {
     if (!editing) return amounts;
-    const parsed = parseFloat(draft.replace(/,/g, ''));
+    const parsed = parsePurchaseAmount(draft);
     const next = { ...amounts };
     const purchaseCategory = editing.split('|')[1];
-    if (purchaseCategory) {
-      next[purchaseCategory] = Number.isNaN(parsed) || parsed < 0 ? 0 : parsed;
+    if (purchaseCategory && parsed.ok) {
+      next[purchaseCategory] = parsed.value;
     }
     return next;
   }, [amounts, draft, editing]);
@@ -175,17 +186,25 @@ export default function App() {
   function commitEdit() {
     if (!editing) return;
     const category = editing.split('|')[1];
-    const parsed = parseFloat(draft.replace(/,/g, ''));
-    if (category && !Number.isNaN(parsed) && parsed >= 0) {
-      setAmounts((current) => ({ ...current, [category]: Math.round(parsed * 100) / 100 }));
+    const parsed = parsePurchaseAmount(draft);
+    if (!parsed.ok) {
+      const key =
+        parsed.reason === 'not_positive' ? 'amountNotPositive' : parsed.reason === 'too_large' ? 'amountTooLarge' : 'amountInvalid';
+      setAmountError(t(key));
+      return;
+    }
+    if (category) {
+      setAmounts((current) => ({ ...current, [category]: parsed.value }));
     }
     setEditing(null);
     setDraft('');
+    setAmountError(null);
   }
 
   function cancelEdit() {
     setEditing(null);
     setDraft('');
+    setAmountError(null);
   }
 
   useEffect(() => {
@@ -371,12 +390,15 @@ export default function App() {
             cards={cards}
             catalog={catalog}
             plan={plan}
+            rules={loaded.dataset.promos}
+            amounts={liveAmounts}
             today={today}
             example={example}
             lang={lang}
             openRow={openRow}
             editing={editing}
             draft={draft}
+            amountError={amountError}
             inputRef={inputRef}
             onToggle={(id) => {
               if (editing) commitEdit();
@@ -385,8 +407,9 @@ export default function App() {
             onEdit={(purchase) => {
               setEditing(purchase.id);
               setDraft(String(liveAmounts[purchase.category] ?? purchase.amount));
+              setAmountError(null);
             }}
-            onDraft={(value) => setDraft(value.replace(/[^0-9.,]/g, ''))}
+            onDraft={(value) => setDraft(value.replace(/[^0-9.,-]/g, ''))}
             onCommit={commitEdit}
             onCancel={cancelEdit}
           />
@@ -400,12 +423,15 @@ function PlanSection({
   cards,
   catalog,
   plan,
+  rules,
+  amounts,
   today,
   example,
   lang,
   openRow,
   editing,
   draft,
+  amountError,
   inputRef,
   onToggle,
   onEdit,
@@ -416,12 +442,15 @@ function PlanSection({
   cards: SelectedCard[];
   catalog: { bank: string; products: string[] }[];
   plan: ReturnType<typeof calculatePlan>;
+  rules: PromoRule[];
+  amounts: Record<string, number>;
   today: string;
   example: boolean;
   lang: 'es' | 'en';
   openRow: string | null;
   editing: string | null;
   draft: string;
+  amountError: string | null;
   inputRef: MutableRefObject<HTMLInputElement | null>;
   onToggle: (id: string) => void;
   onEdit: (purchase: RankedPurchase) => void;
@@ -436,7 +465,17 @@ function PlanSection({
       </section>
     );
   }
-  if (!plan.purchases.length) {
+  const listed = new Set(
+    plan.purchases.map((purchase) => `${bankKey(purchase.bank)}::${purchase.merchant}::${purchase.category}`),
+  );
+  const horizonEnd = toISODate(addDays(parseISODate(today), 6));
+  const otherPromos = rules.filter((rule) => {
+    if (!cards.some((card) => promoAppliesToCard(rule, card))) return false;
+    if (listed.has(`${bankKey(rule.bank)}::${rule.merchant}::${rule.category}`)) return false;
+    return rule.valid_from <= horizonEnd && rule.valid_to >= today;
+  });
+
+  if (!plan.purchases.length && !otherPromos.length) {
     return (
       <section className="plan-sec" aria-label={t(lang, 'yourPlan')}>
         <EmptyPlan catalog={catalog} lang={lang} message={t(lang, 'noPurchasesForCards')} />
@@ -477,9 +516,11 @@ function PlanSection({
                 today={today}
                 example={example}
                 lang={lang}
+                rule={ruleForPurchase(rules, purchase)}
                 open={openRow === purchase.id}
                 editing={editing === purchase.id}
                 draft={draft}
+                amountError={amountError}
                 inputRef={inputRef}
                 onToggle={() => onToggle(purchase.id)}
                 onEdit={() => onEdit(purchase)}
@@ -490,6 +531,56 @@ function PlanSection({
             ))}
           </div>
         ))}
+        {otherPromos.length ? (
+          <div className="other-promos">
+            <h3>{t(lang, 'otherPromos')}</h3>
+            <p className="muted">{t(lang, 'otherPromosHint')}</p>
+            {otherPromos.map((rule) => {
+              const id = `other|${rule.bank}|${rule.merchant}|${rule.category}`;
+              const open = openRow === id;
+              const card = cards.find((item) => promoAppliesToCard(rule, item));
+              const amount = amounts[rule.category] ?? 40;
+              return (
+                <div className={`row${open ? ' open' : ''}`} key={id}>
+                  <button type="button" className="other-row" aria-expanded={open} onClick={() => onToggle(id)}>
+                    <span className="mer-full">{rule.merchant}</span>
+                    <span className="muted">{categoryLabel(rule.category, lang)}</span>
+                  </button>
+                  {open && card ? (
+                    <div className="detail">
+                      <p className="mer-full">{rule.merchant}</p>
+                      <BestDayGrid rule={rule} amount={amount} today={today} lang={lang} />
+                      <div className="calc">
+                        <div className="k">{t(lang, 'finePrint')}</div>
+                        <p className="fine" style={{ marginTop: 6 }}>
+                          {rule.exclusions.join(' · ')}
+                          {lang === 'en' ? ` ${t(lang, 'bankSpanish')}` : ''}
+                        </p>
+                        <p className="fine">{t(lang, 'validity', { from: rule.valid_from, to: rule.valid_to })}</p>
+                        <p className="fine">
+                          {t(lang, 'source')}
+                          <a href={rule.source_url} target="_blank" rel="noreferrer">
+                            {rule.source_url}
+                          </a>
+                          {rule.linked_from_url ? (
+                            <>
+                              {' · '}
+                              <a href={rule.linked_from_url} target="_blank" rel="noreferrer">
+                                {t(lang, 'bankPage')}
+                              </a>
+                            </>
+                          ) : null}
+                          {' · '}
+                          {rule.retrieved_at}
+                        </p>
+                      </div>
+                    </div>
+                  ) : null}
+                </div>
+              );
+            })}
+          </div>
+        ) : null}
         <div className="week-foot">
           <span>
             {plan.purchases.length}{' '}
@@ -675,12 +766,14 @@ function Hero({
 
 function PurchaseRow({
   purchase,
+  rule,
   today,
   example,
   lang,
   open,
   editing,
   draft,
+  amountError,
   inputRef,
   onToggle,
   onEdit,
@@ -689,12 +782,14 @@ function PurchaseRow({
   onCancel,
 }: {
   purchase: RankedPurchase;
+  rule: PromoRule | undefined;
   today: string;
   example: boolean;
   lang: 'es' | 'en';
   open: boolean;
   editing: boolean;
   draft: string;
+  amountError: string | null;
   inputRef: MutableRefObject<HTMLInputElement | null>;
   onToggle: () => void;
   onEdit: () => void;
@@ -741,7 +836,7 @@ function PurchaseRow({
             <span className={`rankdot${purchase.rank === 1 && purchase.savings > 0 ? ' best' : ''}`} title={t(lang, 'rankTitle')}>
               {purchase.rank}
             </span>
-            {categoryLabel(purchase.category, lang)}
+            <span className="cat-label">{categoryLabel(purchase.category, lang)}</span>
           </span>
           <span className="mer">{purchase.merchant}</span>
           {belowMin && purchase.minimum != null ? (
@@ -752,12 +847,19 @@ function PurchaseRow({
         <span className="amt">
           <span className="k">{t(lang, 'purchase')}</span>
           {editing ? (
+            <>
+            <label className="sr" htmlFor={`amount-${purchase.id.replace(/[^a-zA-Z0-9_-]/g, '-')}`}>
+              {t(lang, 'amountAria', { category: categoryLabel(purchase.category, lang) })}
+            </label>
             <input
               ref={inputRef}
+              id={`amount-${purchase.id.replace(/[^a-zA-Z0-9_-]/g, '-')}`}
+              name="purchase-amount"
               className="amt-in"
               type="text"
               inputMode="decimal"
               value={draft}
+              aria-invalid={amountError ? true : undefined}
               aria-label={t(lang, 'amountAria', { category: categoryLabel(purchase.category, lang) })}
               onClick={(event) => event.stopPropagation()}
               onChange={(event) => onDraft(event.target.value)}
@@ -773,6 +875,7 @@ function PurchaseRow({
                 }
               }}
             />
+            </>
           ) : (
             <button
               type="button"
@@ -787,6 +890,7 @@ function PurchaseRow({
               <Icon name="pen" />
             </button>
           )}
+          {editing && amountError ? <span className="why">{amountError}</span> : null}
         </span>
         <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
           <span className="sv">
@@ -803,6 +907,53 @@ function PurchaseRow({
       </div>
       {open ? (
         <div className="detail">
+          <p className="mer-full">{purchase.merchant}</p>
+          {rule ? <BestDayGrid rule={rule} amount={purchase.amount} today={today} lang={lang} /> : null}
+          <div className="calc fine-block">
+            <div className="k">{t(lang, 'finePrint')}</div>
+            <p className="fine" style={{ marginTop: 6 }}>
+              {purchase.finePrint.join(' · ')}.{bankNote}
+            </p>
+            {purchase.creditCardNote ? (
+              <p className="fine">
+                {lang === 'en' ? t(lang, 'creditNote', { bank: purchase.bank }) : purchase.creditCardNote}
+              </p>
+            ) : null}
+            {purchase.eligibilityText ? (
+              <p className="fine">
+                {t(lang, 'eligibility')}
+                {purchase.eligibilityText}
+                {bankNote}
+              </p>
+            ) : null}
+            {purchase.limitingCondition === 'cap' ? (
+              <p className="fine">
+                {t(lang, 'withoutCap')}
+                <s>{plainMoney(purchase.rawSavings)}</s>.
+              </p>
+            ) : null}
+            <p className="fine">
+              {example ? t(lang, 'typicalExample') : t(lang, 'typical')}: {plainMoney(purchase.defaultAmount)}
+              {t(lang, 'tapAmount')}
+            </p>
+            <p className="fine">{t(lang, 'validity', { from: purchase.validFrom, to: purchase.validTo })}</p>
+            <p className="fine">
+              {t(lang, 'source')}
+              <a href={purchase.sourceUrl} target="_blank" rel="noreferrer">
+                {purchase.sourceUrl}
+              </a>
+              {purchase.linkedFromUrl ? (
+                <>
+                  {' · '}
+                  <a href={purchase.linkedFromUrl} target="_blank" rel="noreferrer">
+                    {t(lang, 'bankPage')}
+                  </a>
+                </>
+              ) : null}
+              {' · '}
+              {purchase.retrievedAt}
+            </p>
+          </div>
           <div className="payline">
             <span className="k">{t(lang, 'payWith')}</span>
             <CardFace
@@ -867,53 +1018,6 @@ function PurchaseRow({
               </li>
             </ol>
             <span className={`limit${limit.kind === 'ok' ? ' ok' : limit.kind === 'bad' ? ' bad' : ''}`}>{limit.text}</span>
-          </div>
-          <div>
-            <div className="calc">
-              <div className="k">{t(lang, 'finePrint')}</div>
-              <p className="fine" style={{ marginTop: 6 }}>
-                {purchase.finePrint.join(' · ')}.{bankNote}
-              </p>
-              {purchase.creditCardNote ? (
-                <p className="fine">
-                  {lang === 'en' ? t(lang, 'creditNote', { bank: purchase.bank }) : purchase.creditCardNote}
-                </p>
-              ) : null}
-              {purchase.eligibilityText ? (
-                <p className="fine">
-                  {t(lang, 'eligibility')}
-                  {purchase.eligibilityText}
-                  {bankNote}
-                </p>
-              ) : null}
-              {purchase.limitingCondition === 'cap' ? (
-                <p className="fine">
-                  {t(lang, 'withoutCap')}
-                  <s>{plainMoney(purchase.rawSavings)}</s>.
-                </p>
-              ) : null}
-              <p className="fine">
-                {example ? t(lang, 'typicalExample') : t(lang, 'typical')}: {plainMoney(purchase.defaultAmount)}
-                {t(lang, 'tapAmount')}
-              </p>
-              <p className="fine">{t(lang, 'validity', { from: purchase.validFrom, to: purchase.validTo })}</p>
-              <p className="fine">
-                {t(lang, 'source')}
-                <a href={purchase.sourceUrl} target="_blank" rel="noreferrer">
-                  {purchase.sourceUrl}
-                </a>
-                {purchase.linkedFromUrl ? (
-                  <>
-                    {' · '}
-                    <a href={purchase.linkedFromUrl} target="_blank" rel="noreferrer">
-                      {t(lang, 'bankPage')}
-                    </a>
-                  </>
-                ) : null}
-                {' · '}
-                {purchase.retrievedAt}
-              </p>
-            </div>
           </div>
         </div>
       ) : null}
