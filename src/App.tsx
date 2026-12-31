@@ -14,6 +14,7 @@ import {
 import type { RankedPurchase } from './calculator';
 import { loadDataset, loadProducts } from './data/loadDataset';
 import {
+  categoryLabel,
   categoryPhrase,
   limitCopy,
   moneyParts,
@@ -659,7 +660,7 @@ function Hero({
               {plan.todayOthers.map((other, index) => (
                 <span key={other.id}>
                   {index ? '; ' : ''}
-                  {t(lang, 'alsoTodayItem', { category: other.category.toLowerCase(), product: cardDisplayName(other.product) })}
+                  {t(lang, 'alsoTodayItem', { category: categoryLabel(other.category, lang).toLowerCase(), product: cardDisplayName(other.product) })}
                   <b>{plainMoney(other.savings)}</b>
                 </span>
               ))}
@@ -740,7 +741,7 @@ function PurchaseRow({
             <span className={`rankdot${purchase.rank === 1 && purchase.savings > 0 ? ' best' : ''}`} title={t(lang, 'rankTitle')}>
               {purchase.rank}
             </span>
-            {purchase.category}
+            {categoryLabel(purchase.category, lang)}
           </span>
           <span className="mer">{purchase.merchant}</span>
           {belowMin && purchase.minimum != null ? (
@@ -757,7 +758,7 @@ function PurchaseRow({
               type="text"
               inputMode="decimal"
               value={draft}
-              aria-label={t(lang, 'amountAria', { category: purchase.category })}
+              aria-label={t(lang, 'amountAria', { category: categoryLabel(purchase.category, lang) })}
               onClick={(event) => event.stopPropagation()}
               onChange={(event) => onDraft(event.target.value)}
               onBlur={onCommit}
@@ -776,7 +777,7 @@ function PurchaseRow({
             <button
               type="button"
               className="amt-btn"
-              aria-label={t(lang, 'typicalAria', { category: purchase.category, amount: plainMoney(purchase.amount) })}
+              aria-label={t(lang, 'typicalAria', { category: categoryLabel(purchase.category, lang), amount: plainMoney(purchase.amount) })}
               onClick={(event) => {
                 event.stopPropagation();
                 onEdit();

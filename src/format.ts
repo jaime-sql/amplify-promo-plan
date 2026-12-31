@@ -32,10 +32,40 @@ const PHRASE_KEYS: Record<string, MessageKey> = {
   Cafetería: 'phraseCafe',
 };
 
+const LABEL_KEYS: Record<string, MessageKey> = {
+  restaurantes: 'catRestaurantes',
+  ropa: 'catRopa',
+  calzado: 'catCalzado',
+  belleza: 'catBelleza',
+  automotriz: 'catAutomotriz',
+  gimnasio: 'catGimnasio',
+  salud: 'catSalud',
+  hogar: 'catHogar',
+  entretenimiento: 'catEntretenimiento',
+  telecomunicaciones: 'catTelecomunicaciones',
+  librerias: 'catLibrerias',
+  cafeteria: 'catCafeteria',
+  hoteles: 'catHoteles',
+  floristeria: 'catFloristeria',
+  otros: 'catOtros',
+  Súper: 'catSuper',
+  Farmacia: 'catFarmacia',
+  Combustible: 'catCombustible',
+  Restaurantes: 'catRestaurantes',
+  Cafetería: 'catCafeteria',
+};
+
+export function categoryLabel(category: string, lang: Lang = 'es'): string {
+  const key = LABEL_KEYS[category];
+  if (key) return t(lang, key);
+  return t(lang, 'catOtros');
+}
+
 export function categoryPhrase(category: string, lang: Lang = 'es'): string {
   const key = PHRASE_KEYS[category];
   if (key) return t(lang, key);
-  return t(lang, 'phraseOther', { category: category.toLowerCase() });
+  const label = categoryLabel(category, lang).toLowerCase();
+  return t(lang, 'phraseOther', { category: label });
 }
 
 export function priorStepTimingWord(

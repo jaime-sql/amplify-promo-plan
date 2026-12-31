@@ -88,10 +88,12 @@ export function formatDayShort(iso: string, lang: Lang = 'es'): string {
 
 export function formatHeroEyebrow(iso: string, lang: Lang = 'es'): string {
   const date = parseISODate(iso);
+  const weekday = weekdayLabel(date, lang);
+  const month = monthLabel(date, lang);
   return t(lang, 'heroEyebrow', {
-    weekday: weekdayLabel(date, lang).toUpperCase(),
+    weekday: lang === 'en' ? weekday : weekday.toUpperCase(),
     day: date.getDate(),
-    month: monthLabel(date, lang).toUpperCase(),
+    month: lang === 'en' ? month : month.toUpperCase(),
   });
 }
 
